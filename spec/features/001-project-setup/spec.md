@@ -1,6 +1,6 @@
 # 001 · project-setup
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
