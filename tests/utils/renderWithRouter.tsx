@@ -3,17 +3,33 @@ import type { ReactElement } from 'react';
 import { createMemoryRouter, type RouteObject } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 
-interface RenderWithRouterOptions {
+interface RenderRoutesOptions {
   /** Initial history entries, as full pathnames (including the basename). */
   readonly initialEntries?: readonly string[];
   readonly basename?: string;
+}
+
+interface RenderWithRouterOptions extends RenderRoutesOptions {
   /** Full route tree. When omitted, `ui` is rendered for every path. */
   readonly routes?: RouteObject[];
 }
 
-type RenderWithRouterResult = RenderResult & {
+type RenderRoutesResult = RenderResult & {
   readonly router: ReturnType<typeof createMemoryRouter>;
 };
+
+/** Renders a route tree inside a real data router kept in memory. */
+export function renderRoutes(
+  routes: RouteObject[],
+  { initialEntries = ['/'], basename }: RenderRoutesOptions = {},
+): RenderRoutesResult {
+  const router = createMemoryRouter(routes, {
+    initialEntries: [...initialEntries],
+    ...(basename === undefined ? {} : { basename }),
+  });
+
+  return { router, ...render(<RouterProvider router={router} />) };
+}
 
 /**
  * Renders `ui` inside a real data router kept in memory, so components that use
@@ -21,12 +37,7 @@ type RenderWithRouterResult = RenderResult & {
  */
 export function renderWithRouter(
   ui: ReactElement,
-  { initialEntries = ['/'], basename, routes }: RenderWithRouterOptions = {},
-): RenderWithRouterResult {
-  const router = createMemoryRouter(routes ?? [{ path: '*', element: ui }], {
-    initialEntries: [...initialEntries],
-    ...(basename === undefined ? {} : { basename }),
-  });
-
-  return { router, ...render(<RouterProvider router={router} />) };
+  { routes, ...options }: RenderWithRouterOptions = {},
+): RenderRoutesResult {
+  return renderRoutes(routes ?? [{ path: '*', element: ui }], options);
 }
