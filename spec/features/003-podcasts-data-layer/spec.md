@@ -1,6 +1,6 @@
 # 003 · podcasts-data-layer
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
