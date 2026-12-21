@@ -69,7 +69,7 @@ SPA de podcasts musicales (top 100 de iTunes) con tres vistas y una cabecera com
 | API | iTunes en llamada directa (tiene CORS `*`); proxy allorigins opcional en el adaptador (a fecha 2026-12-21 no responde) |
 | Episodios | `limit=200` (máximo de la API, sin soporte de `offset`); paginación en cliente de 20 por página con `?page=N`; "Episodes: N" muestra `trackCount` |
 | Tests | Unitarios con RTL y Vitest; integración con Vitest, RTL y MSW; E2E con Playwright; cobertura mínima del 80 % en la CI |
-| Calidad | ESLint (flat, type-checked) y Prettier. **Sin** Husky ni commitlint: la CI hace de puerta de calidad |
+| Calidad | ESLint (flat, type-checked) y Prettier. commitlint en la CI, template de PR y protección de `main`/`develop`. **Sin** Husky ni hooks locales: la CI es la puerta de calidad |
 | Git | Gitflow (`main`, `develop`, `feature/NNN-slug`, `release/x.y.z`, `hotfix/*`); PR con merge `--no-ff`; tags semver por hito |
 | CI/CD | GitHub Actions: en cada PR lint, typecheck, tests y cobertura, E2E y build; despliegue en GitHub Pages desde `main` |
 | Idioma | Código, commits y ramas en inglés; docs (README, specs, AGENTS.md) en español |

@@ -14,6 +14,10 @@ Incluye:
 - **Tests:** Vitest con React Testing Library (unitarios), MSW y estructura `tests/` para la integración, Playwright para E2E, y cobertura con umbral del 80 %.
 - **Estilos base:** tokens en variables CSS (`:root`), un reset mínimo y CSS Modules operativos.
 - **CI:** workflow de GitHub Actions con lint, typecheck, tests con cobertura, E2E y build en cada PR.
+- **Gobernanza de Git:**
+  - Template de PR (`.github/pull_request_template.md`) con el checklist de criterios de aceptación del `spec.md`.
+  - Commitlint (Conventional Commits) ejecutado en la CI sobre los commits de la PR, sin hooks locales.
+  - Protección de `main` y `develop`: solo por PR, con los checks de la CI obligatorios y merge sin force-push. Se aplica con `gh` **después** del primer run de la CI, porque los checks tienen que existir para poder exigirse.
 - **Documentación:** README inicial con cómo ejecutar los dos modos y los comandos, y `.nvmrc` con Node 24.
 
 ## Por qué
@@ -32,6 +36,9 @@ Todas las features siguientes dependen de esta base. Si la calidad (lint, tipos,
 - [ ] Los CSS Modules y las variables CSS funcionan y están cubiertos por el componente de ejemplo.
 - [ ] La estructura de carpetas hexagonal existe, y una regla de lint impide que `domain` importe de `infrastructure` o `ui` (y que `ui` importe de `infrastructure`).
 - [ ] El workflow de CI se ejecuta en la PR de esta feature y queda en verde.
+- [ ] La CI falla si algún commit de la PR no cumple Conventional Commits (commitlint).
+- [ ] Existe el template de PR y aparece al abrir una PR.
+- [ ] `main` y `develop` están protegidas: no se puede hacer push directo y la PR exige la CI en verde.
 - [ ] El README explica cómo ejecutar los modos dev y production.
 - [ ] Esta feature se cierra con la release `v0.1.0` (tag en `main`).
 
@@ -42,5 +49,5 @@ Todas las features siguientes dependen de esta base. Si la calidad (lint, tipos,
 - Cualquier componente de producto (tarjetas, filtro, tablas…) → features 004-006.
 - Despliegue en GitHub Pages → feature 007.
 - README completo (arquitectura, decisiones, caché) → feature 008.
-- Husky, lint-staged y commitlint: la CI es la puerta de calidad.
-- Protección de ramas en GitHub y templates de PR.
+- Husky y lint-staged: se descartan, la CI es la puerta de calidad.
+- Templates de issues (solo se añade el de PR).
