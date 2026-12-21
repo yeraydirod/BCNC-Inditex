@@ -16,7 +16,8 @@ SPA de podcasts musicales (top 100 de iTunes) con tres vistas y una cabecera com
 2. **SDD estricto:** ningún código sin `spec.md` → `plan.md` → `tasks.md` aprobados por el autor, en `spec/features/NNN-slug/` (plantilla en `spec/features/_template/`).
 3. **Una feature cada vez**, en su rama `feature/NNN-slug` creada desde `develop`.
 4. **La constitución manda:** si una feature choca con ella, se replantea la feature, no la constitución.
-5. Una feature solo se da por terminada cuando sus criterios de aceptación están marcados `[x]`, `lint`, `typecheck`, los tests y el `build` pasan, la consola está limpia y el roadmap está actualizado.
+5. **Componentes pequeños y testeables:** cada componente tiene una sola responsabilidad y es de presentación pura; la lógica va en custom hooks o funciones puras. Cada pieza lleva su test unitario (Vitest y RTL) y cada vista su test de integración (Vitest, RTL y MSW). Detalle en los principios transversales del roadmap.
+6. Una feature solo se da por terminada cuando sus criterios de aceptación están marcados `[x]`, `lint`, `typecheck`, los tests y el `build` pasan, la consola está limpia y el roadmap está actualizado.
 
 ## 3. Requisitos funcionales (fuente: enunciado)
 
