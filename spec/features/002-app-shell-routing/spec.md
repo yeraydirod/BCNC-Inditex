@@ -1,6 +1,6 @@
 # 002 · app-shell-routing
 
-**Estado:** aprobado
+**Estado:** implementado (pendiente de release v0.2.0)
 
 ## Qué hace
 
@@ -24,16 +24,16 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 
 ## Criterios de aceptación
 
-- [ ] `/`, `/podcast/:podcastId` y `/podcast/:podcastId/episode/:episodeId` renderizan su página placeholder, y la URL no contiene `#`.
-- [ ] Una URL que no existe (por ejemplo `/nada-por-aqui`) muestra la página «Not found» con la cabecera, sin errores en la consola, y su botón GO HOME navega a `/`.
-- [ ] La cabecera con el título «Podcaster» aparece en las tres vistas, y el título es un enlace a `/`.
-- [ ] Navegar entre vistas no recarga el documento (verificado en E2E).
-- [ ] Al iniciarse una navegación aparece el indicador arriba a la derecha, y desaparece al terminar la transición. Es accesible (`role="status"` con texto para lectores de pantalla) y respeta `prefers-reduced-motion`.
-- [ ] La base se configura con una sola variable de entorno (`VITE_BASE_PATH`, que fija `base` en Vite) y el router usa `import.meta.env.BASE_URL` como `basename`. Las rutas funcionan con `/` y con `/BCNC-Inditex/` (test de integración) y una base inválida falla con un error claro.
-- [ ] Recargar o abrir directamente una URL profunda (por ejemplo `/podcast/123`) funciona en `dev` y en `preview`.
-- [ ] El layout y la cabecera siguen los mockups del enunciado y usan solo variables CSS de `tokens.css` (CSS desde cero, sin librerías).
-- [ ] Cada componente y hook nuevo tiene su test unitario, y hay un test de integración de la navegación entre las tres rutas con el indicador y el `basename`.
-- [ ] Consola limpia (sin errores ni avisos) en `dev` y en producción.
+- [x] `/`, `/podcast/:podcastId` y `/podcast/:podcastId/episode/:episodeId` renderizan su página placeholder, y la URL no contiene `#`.
+- [x] Una URL que no existe (por ejemplo `/nada-por-aqui`) muestra la página «Not found» con la cabecera, sin errores en la consola, y su botón GO HOME navega a `/`.
+- [x] La cabecera con el título «Podcaster» aparece en las tres vistas, y el título es un enlace a `/`.
+- [x] Navegar entre vistas no recarga el documento (verificado en E2E).
+- [x] Al iniciarse una navegación aparece el indicador arriba a la derecha, y desaparece al terminar la transición. Es accesible (`role="status"` con texto para lectores de pantalla) y respeta `prefers-reduced-motion`.
+- [x] La base se configura con una sola variable de entorno (`VITE_BASE_PATH`, que fija `base` en Vite) y el router usa `import.meta.env.BASE_URL` como `basename`. Las rutas funcionan con `/` y con `/BCNC-Inditex/` (test de integración) y una base inválida falla con un error claro.
+- [x] Recargar o abrir directamente una URL profunda (por ejemplo `/podcast/123`) funciona en `dev` y en `preview`.
+- [x] El layout y la cabecera siguen los mockups del enunciado y usan solo variables CSS de `tokens.css` (CSS desde cero, sin librerías).
+- [x] Cada componente y hook nuevo tiene su test unitario, y hay un test de integración de la navegación entre las tres rutas con el indicador y el `basename`.
+- [x] Consola limpia (sin errores ni avisos) en `dev` y en producción.
 - [ ] `lint` (0 avisos), `typecheck`, `test:coverage` (umbral 80 %), `test:e2e` y `build` pasan, y la CI de la PR queda en verde.
 - [ ] Esta feature se cierra con la release `v0.2.0` (tag en `main`).
 
