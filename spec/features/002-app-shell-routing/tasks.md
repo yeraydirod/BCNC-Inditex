@@ -78,11 +78,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## L. PR y release
 
-- [ ] Abrir la PR `feature/002-app-shell-routing` → `develop` y comprobar que la CI queda en verde.
-- [ ] Fusionar con merge commit (`--no-ff`).
-- [ ] `release/0.2.0` → PR a `main`, tag `v0.2.0` y back-merge a `develop`.
+- [x] Abrir la PR `feature/002-app-shell-routing` → `develop` y comprobar que la CI queda en verde.
+- [x] Fusionar con merge commit (`--no-ff`).
+- [x] `release/0.2.0` → PR a `main`, tag `v0.2.0` y back-merge a `develop`.
 
 ## Cierre
 
-- [ ] Validar contra los criterios de aceptación de `spec.md` y marcarlos `[x]`.
+- [x] Validar contra los criterios de aceptación de `spec.md` y marcarlos `[x]`.
 - [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.

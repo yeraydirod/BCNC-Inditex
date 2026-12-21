@@ -1,6 +1,6 @@
 # 002 · app-shell-routing
 
-**Estado:** implementado (pendiente de release v0.2.0)
+**Estado:** implementado ✅ (v0.2.0)
 
 ## Qué hace
 
@@ -34,8 +34,8 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 - [x] El layout y la cabecera siguen los mockups del enunciado y usan solo variables CSS de `tokens.css` (CSS desde cero, sin librerías).
 - [x] Cada componente y hook nuevo tiene su test unitario, y hay un test de integración de la navegación entre las tres rutas con el indicador y el `basename`.
 - [x] Consola limpia (sin errores ni avisos) en `dev` y en producción.
-- [ ] `lint` (0 avisos), `typecheck`, `test:coverage` (umbral 80 %), `test:e2e` y `build` pasan, y la CI de la PR queda en verde.
-- [ ] Esta feature se cierra con la release `v0.2.0` (tag en `main`).
+- [x] `lint` (0 avisos), `typecheck`, `test:coverage` (umbral 80 %), `test:e2e` y `build` pasan, y la CI de la PR queda en verde.
+- [x] Esta feature se cierra con la release `v0.2.0` (tag en `main`).
 
 ## Decisiones cerradas
 
