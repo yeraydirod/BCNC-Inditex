@@ -1,6 +1,6 @@
 # 002 · app-shell-routing — Plan
 
-**Estado:** propuesta (pendiente de aprobación). Respeta `constitution/` y el `spec.md` aprobado.
+**Estado:** aprobado. Respeta `constitution/` y el `spec.md` aprobado.
 
 ## Enfoque
 
