@@ -8,7 +8,7 @@
 
 1. **Componentes pequeños, de una sola responsabilidad.**
    - Un componente hace una cosa y se entiende en menos de un minuto.
-   - Los componentes de presentación son puros: reciben props y no conocen SWR, repositorios ni el router.
+   - Los componentes de presentación son puros: reciben props y no conocen TanStack Query, repositorios ni el router.
    - Toda la lógica vive en custom hooks o en funciones puras de `domain`/`application`, y no dentro del JSX.
    - Si un componente supera ~80 líneas o mezcla dos responsabilidades, se divide.
 2. **Tests unitarios por pieza** (Vitest y React Testing Library, junto al archivo).
@@ -31,8 +31,8 @@
 
 3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y capa de datos, sin UI.
    - Entidades y puerto `PodcastRepository`.
-   - Adaptador iTunes (DTOs, mappers, proxy opcional).
-   - Cache provider persistente de SWR con TTL de 24 h y control de cuota.
+   - Adaptador iTunes (DTOs, mappers y validación), sin proxy.
+   - TanStack Query con persistencia en localStorage y TTL de 24 h.
    - DI por Context y fixtures con handlers MSW.
    - **Tests unitarios:**
      - mappers
@@ -95,4 +95,4 @@
 ## Backlog / ideas 💡
 
 - **Build de desarrollo sin minificar** (`build:dev`): artefacto estático sin minimizar, además del dev server.
-- **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en SWR.
+- **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en TanStack Query.

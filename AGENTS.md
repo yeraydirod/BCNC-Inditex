@@ -62,25 +62,25 @@ SPA de podcasts musicales (top 100 de iTunes) con tres vistas y una cabecera com
 
 ## 4. Decisiones acordadas (resumen)
 
-| Tema              | Decisión                                                                                                                                                                    |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Base              | Vite + React SPA + TypeScript strict                                                                                                                                        |
-| Router            | React Router v7, data router; `basename` por env (`/` en local, `/BCNC-Inditex/` en Pages)                                                                                  |
-| Datos y caché     | SWR con cache provider persistente propio (localStorage, TTL de 24 h, desalojo por cuota); solo se guardan modelos de dominio                                               |
-| Indicador         | Los loaders de ruta precargan en SWR; el indicador lee `useNavigation()`                                                                                                    |
-| Estado            | Context API para la DI de repositorios y el estado global de UI                                                                                                             |
-| Arquitectura      | Hexagonal por módulos: `domain`, `application`, `infrastructure`, `ui`; composition root en `src/app`                                                                       |
-| CSS               | CSS Modules con variables CSS (tokens en `:root`)                                                                                                                           |
-| HTML de episodios | DOMPurify y después `dangerouslySetInnerHTML`                                                                                                                               |
-| API               | iTunes en llamada directa (tiene CORS `*`); proxy allorigins opcional en el adaptador (a fecha 2026-12-21 no responde)                                                      |
-| Episodios         | `limit=200` (máximo de la API, sin soporte de `offset`); paginación en cliente de 20 por página con `?page=N`; "Episodes: N" muestra `trackCount`                           |
-| Tests             | Unitarios con RTL y Vitest; integración con Vitest, RTL y MSW; E2E con Playwright; cobertura mínima del 80 % en la CI                                                       |
-| Calidad           | ESLint (flat, type-checked) y Prettier. commitlint en la CI, template de PR y protección de `main`/`develop`. **Sin** Husky ni hooks locales: la CI es la puerta de calidad |
-| Git               | Gitflow (`main`, `develop`, `feature/NNN-slug`, `release/x.y.z`, `hotfix/*`); PR con merge `--no-ff`; tags semver por hito                                                  |
-| CI/CD             | GitHub Actions: en cada PR lint, typecheck, tests y cobertura, E2E y build; despliegue en GitHub Pages desde `main`                                                         |
-| Idioma            | Código, commits y ramas en inglés; docs (README, specs, AGENTS.md) en español                                                                                               |
-| Paquetes          | npm, Node 24 LTS                                                                                                                                                            |
-| Repositorio       | GitHub `yeraydirod/BCNC-Inditex` (público). En local vive en `BCNC-INDITEX/podcaster/`; los PDF y RTF de la prueba quedan **fuera** del repo                                |
+| Tema              | Decisión                                                                                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base              | Vite + React SPA + TypeScript strict                                                                                                                                         |
+| Router            | React Router v8, data router; `basename` por env (`/` en local, `/BCNC-Inditex/` en Pages)                                                                                   |
+| Datos y caché     | TanStack Query con persistencia en localStorage (`staleTime` y `maxAge` de 24 h desde la última descarga, sin reintentos ni revalidación automática); sin desalojo por cuota |
+| Indicador         | Los loaders de ruta precargan con `queryClient.ensureQueryData`; el indicador lee `useNavigation()`                                                                          |
+| Estado            | Context API para la DI de repositorios y el estado global de UI                                                                                                              |
+| Arquitectura      | Hexagonal por módulos: `domain`, `application`, `infrastructure`, `ui`; composition root en `src/app`                                                                        |
+| CSS               | CSS Modules con variables CSS (tokens en `:root`)                                                                                                                            |
+| HTML de episodios | DOMPurify y después `dangerouslySetInnerHTML`                                                                                                                                |
+| API               | iTunes en llamada directa (tiene CORS `*`), sin proxy (allorigins devuelve HTTP 522 a fecha 2026-12-21)                                                                      |
+| Episodios         | `limit=200` (máximo de la API, sin soporte de `offset`); paginación en cliente de 20 por página con `?page=N`; "Episodes: N" muestra `trackCount`                            |
+| Tests             | Unitarios con RTL y Vitest; integración con Vitest, RTL y MSW; E2E con Playwright; cobertura mínima del 80 % en la CI                                                        |
+| Calidad           | ESLint (flat, type-checked) y Prettier. commitlint en la CI, template de PR y protección de `main`/`develop`. **Sin** Husky ni hooks locales: la CI es la puerta de calidad  |
+| Git               | Gitflow (`main`, `develop`, `feature/NNN-slug`, `release/x.y.z`, `hotfix/*`); PR con merge `--no-ff`; tags semver por hito                                                   |
+| CI/CD             | GitHub Actions: en cada PR lint, typecheck, tests y cobertura, E2E y build; despliegue en GitHub Pages desde `main`                                                          |
+| Idioma            | Código, commits y ramas en inglés; docs (README, specs, AGENTS.md) en español                                                                                                |
+| Paquetes          | npm, Node 24 LTS                                                                                                                                                             |
+| Repositorio       | GitHub `yeraydirod/BCNC-Inditex` (público). En local vive en `BCNC-INDITEX/podcaster/`; los PDF y RTF de la prueba quedan **fuera** del repo                                 |
 
 ## 5. Flujo de trabajo por feature
 
@@ -108,6 +108,6 @@ _Disponibles desde la feature 001. Detalle en el README._
 - El feed del top 100 usa claves con prefijo (`im:name`, `im:artist`, `im:image`) y el id está en `id.attributes["im:id"]`. Hay que mapearlo a dominio en `infrastructure` y no filtrarlo a la UI.
 - En la respuesta del lookup, `results[0]` es el podcast (`wrapperType: "track"`, `kind: "podcast"`) y el resto son episodios (`wrapperType: "podcastEpisode"`). `trackTimeMillis` puede faltar.
 - `trackCount`, el total real del podcast, es mayor que el número de episodios recibidos (máximo 200).
-- El `preload` de SWR no consulta la caché: el loader debe comprobar si hay una entrada fresca antes de precargar.
-- La cuota de localStorage (unos 5 MB) obliga a guardar solo modelos mapeados y a desalojar entradas antiguas si se llena.
+- La descripción del podcast solo viene en el feed del top 100, no en el lookup: el detalle combina ambas fuentes.
+- Cada detalle de 200 episodios pesa unos 330 KB y toda la caché persiste en una sola clave de localStorage (cuota ~5 MB). Si la escritura falla, la app sigue con la caché en memoria y lo registra en consola; no hay desalojo.
 - GitHub Pages necesita `404.html` (copia de `index.html`) para que funcionen las URLs limpias, además del `basename` del repo.
