@@ -1,3 +1,5 @@
+import { Greeting } from '@/shared/ui/Greeting';
+
 export function App() {
-  return <h1>Podcaster</h1>;
+  return <Greeting name="Podcaster" />;
 }
