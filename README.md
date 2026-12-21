@@ -2,7 +2,7 @@
 
 SPA para escuchar los podcasts musicales más populares de Apple iTunes. Es la solución a la prueba técnica front-end de BCNC/Inditex.
 
-> **Estado:** en desarrollo. Esta versión (`v0.1.0`) solo contiene la base del proyecto: build, calidad, tests y CI. Las vistas llegan en las siguientes features (ver [roadmap](spec/constitution/roadmap.md)).
+> **Estado:** en desarrollo. Esta versión (`v0.2.0`) contiene la base del proyecto y el esqueleto navegable: router con URLs limpias, cabecera, indicador de navegación y página «Not found». Las vistas aún son placeholders; el contenido llega en las siguientes features (ver [roadmap](spec/constitution/roadmap.md)).
 
 ## Requisitos
 
@@ -46,6 +46,37 @@ npm run preview
 
 `build` genera la carpeta `dist/` y `preview` la sirve en http://localhost:4173.
 
+## Rutas
+
+La navegación es siempre en cliente (SPA, React Router) y las URLs son limpias, sin `#`.
+
+| Ruta                                     | Vista                                     |
+| ---------------------------------------- | ----------------------------------------- |
+| `/`                                      | Listado de podcasts                       |
+| `/podcast/:podcastId`                    | Detalle de un podcast                     |
+| `/podcast/:podcastId/episode/:episodeId` | Detalle de un episodio                    |
+| cualquier otra                           | Página «Not found» con un botón `GO HOME` |
+
+El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derecha, un indicador aparece mientras una navegación espera datos y desaparece al terminar la transición.
+
+> El indicador refleja el estado real del router, así que no se ve en navegaciones que no esperan datos (las de esta versión, con placeholders). Será visible en cuanto las vistas carguen datos (feature 003 en adelante).
+
+## Configuración de la base
+
+Por defecto la app se sirve desde `/`. Para servirla desde otra ruta (por ejemplo, GitHub Pages en `/BCNC-Inditex/`) se usa **una única variable**, `VITE_BASE_PATH` (ver `.env.example`):
+
+- `vite.config.ts` la usa como `base` de Vite, que decide las URLs de los assets.
+- El router lee `import.meta.env.BASE_URL` (el mismo valor) como `basename`.
+
+Debe empezar por `/`; una base relativa como `./` falla con un error claro.
+
+`vite preview` también lee la variable al arrancar, así que hay que pasarla a `build` **y** a `preview`:
+
+```bash
+VITE_BASE_PATH=/BCNC-Inditex/ npm run build
+VITE_BASE_PATH=/BCNC-Inditex/ npm run preview
+```
+
 ## Comandos
 
 | Comando                 | Qué hace                                             |
@@ -68,14 +99,14 @@ Arquitectura hexagonal por módulos: las dependencias apuntan siempre hacia `dom
 
 ```
 src/
-├── app/                  composition root (main.tsx, providers, router)
+├── app/                  composition root (main.tsx, AppLayout, rutas y router)
 ├── modules/
 │   └── podcasts/
 │       ├── domain/       entidades y puertos
 │       ├── application/  casos de uso
 │       ├── infrastructure/ adaptadores (API de iTunes)
 │       └── ui/           páginas, componentes y hooks
-└── shared/               código reutilizable (cliente HTTP, caché, componentes genéricos)
+└── shared/               código reutilizable (componentes genéricos, hooks, estilos; luego cliente HTTP y caché)
 tests/                    integración, arquitectura, MSW y fixtures
 e2e/                      Playwright
 spec/                     Spec Driven Development: constitución y features
