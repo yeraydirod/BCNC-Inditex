@@ -29,7 +29,7 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 - [ ] La cabecera con el título «Podcaster» aparece en las tres vistas, y el título es un enlace a `/`.
 - [ ] Navegar entre vistas no recarga el documento (verificado en E2E).
 - [ ] Al iniciarse una navegación aparece el indicador arriba a la derecha, y desaparece al terminar la transición. Es accesible (`role="status"` con texto para lectores de pantalla) y respeta `prefers-reduced-motion`.
-- [ ] El `basename` se lee de una variable de entorno de Vite y las rutas funcionan con `/` y con `/BCNC-Inditex/` (cubierto en un test de integración).
+- [ ] La base se configura con una sola variable de entorno (`VITE_BASE_PATH`, que fija `base` en Vite) y el router usa `import.meta.env.BASE_URL` como `basename`. Las rutas funcionan con `/` y con `/BCNC-Inditex/` (test de integración) y una base inválida falla con un error claro.
 - [ ] Recargar o abrir directamente una URL profunda (por ejemplo `/podcast/123`) funciona en `dev` y en `preview`.
 - [ ] El layout y la cabecera siguen los mockups del enunciado y usan solo variables CSS de `tokens.css` (CSS desde cero, sin librerías).
 - [ ] Cada componente y hook nuevo tiene su test unitario, y hay un test de integración de la navegación entre las tres rutas con el indicador y el `basename`.
@@ -40,6 +40,7 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 ## Decisiones cerradas
 
 - **Versión de React Router:** **v8.5.5** (aprobado el 2026-12-21; en vez de la v7 inicial). En una sonda con nuestro stack (TS 7, Vitest 5, Vite 8) pasaron el typecheck y un test de navegación con los imports estándar, mientras que la v7 falló en Vitest al mezclar `react-router` y `react-router/dom`. Requisitos de la v8 (Node ≥22.22, React ≥19.2.7) cumplidos.
+- **Base y `basename`:** una sola fuente de verdad. `VITE_BASE_PATH` fija `base` en Vite y el router lee `BASE_URL` (aprobado el 2026-12-21; detalle en `plan.md`, D1).
 - **Rutas desconocidas:** página «Not found» simple y divertida con GO HOME (aprobado el 2026-12-21). Es un añadido al enunciado, que no compromete el comportamiento pedido.
 
 ## Fuera de alcance
