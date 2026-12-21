@@ -35,7 +35,7 @@ describe('hexagonal layer rules', () => {
   it('forbids domain from importing ui, through the @/ alias', async () => {
     const violations = await layerViolations(
       'src/modules/podcasts/domain/leak.ts',
-      "import { Greeting } from '@/shared/ui/Greeting';\n\nexport const leak = Greeting;\n",
+      "import { Header } from '@/shared/ui/Header';\n\nexport const leak = Header;\n",
     );
 
     expect(violations).toHaveLength(1);
@@ -64,7 +64,7 @@ describe('hexagonal layer rules', () => {
   it('allows ui to import shared ui', async () => {
     const violations = await layerViolations(
       'src/modules/podcasts/ui/ok.ts',
-      "import { Greeting } from '@/shared/ui/Greeting';\n\nexport const ok = Greeting;\n",
+      "import { Header } from '@/shared/ui/Header';\n\nexport const ok = Header;\n",
     );
 
     expect(violations).toEqual([]);

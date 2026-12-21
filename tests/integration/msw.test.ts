@@ -1,17 +1,10 @@
-import { render, screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import { App } from '@/app/App';
 import { server } from '../msw/server';
 
-describe('App (integration)', () => {
-  it('renders the application shell', () => {
-    render(<App />);
-
-    expect(screen.getByRole('heading', { name: 'Podcaster' })).toBeInTheDocument();
-  });
-
-  it('intercepts HTTP calls with the default MSW handlers', async () => {
+// Keeps the MSW wiring covered until the data layer (feature 003) brings real handlers.
+describe('MSW test server', () => {
+  it('intercepts HTTP calls with the default handlers', async () => {
     const response = await fetch('https://api.example.test/ping');
 
     expect(await response.json()).toEqual({ status: 'ok' });
@@ -25,5 +18,9 @@ describe('App (integration)', () => {
     const response = await fetch('https://api.example.test/ping');
 
     expect(await response.json()).toEqual({ status: 'down' });
+  });
+
+  it('fails the test when a request has no handler', async () => {
+    await expect(fetch('https://unhandled.example.test/x')).rejects.toThrow();
   });
 });
