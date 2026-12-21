@@ -12,6 +12,7 @@ Convierte la pantalla mínima de la 001 en el **esqueleto navegable de la SPA**:
   - `/podcast/:podcastId/episode/:episodeId`
 - **Cabecera** común a las tres vistas, como en el mockup: el título «Podcaster» en azul, a la izquierda, con un separador inferior. El título es un enlace a `/`.
 - **Indicador de navegación**: un círculo azul arriba a la derecha de la cabecera. Aparece cuando empieza una navegación en cliente y desaparece cuando termina la transición a la nueva vista.
+- **Página «Not found»** para rutas que no existen (ruta comodín `*`): una página simple y con humor propio de un podcast, con un mensaje corto y un botón **GO HOME** que lleva a `/`. Se muestra dentro del layout, con la cabecera. (Decidido con el autor: se elige GO HOME y no GO BACK, porque al abrir una URL rota directamente no hay historial al que volver.)
 - **Layout** (`AppLayout`) que pinta la cabecera y el contenido de la ruta activa.
 - **`basename` configurable** por variable de entorno (`/` por defecto en local; `/BCNC-Inditex/` en GitHub Pages), para que el despliegue de la 007 no obligue a tocar el router.
 - **Navegación sin recarga**: moverse entre vistas nunca recarga el documento. Recargar o abrir directamente una URL profunda funciona en `dev` y en `preview`.
@@ -24,6 +25,7 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 ## Criterios de aceptación
 
 - [ ] `/`, `/podcast/:podcastId` y `/podcast/:podcastId/episode/:episodeId` renderizan su página placeholder, y la URL no contiene `#`.
+- [ ] Una URL que no existe (por ejemplo `/nada-por-aqui`) muestra la página «Not found» con la cabecera, sin errores en la consola, y su botón GO HOME navega a `/`.
 - [ ] La cabecera con el título «Podcaster» aparece en las tres vistas, y el título es un enlace a `/`.
 - [ ] Navegar entre vistas no recarga el documento (verificado en E2E).
 - [ ] Al iniciarse una navegación aparece el indicador arriba a la derecha, y desaparece al terminar la transición. Es accesible (`role="status"` con texto para lectores de pantalla) y respeta `prefers-reduced-motion`.
@@ -37,8 +39,11 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 
 ## Decisiones abiertas (a cerrar en `plan.md`)
 
-- **Versión de React Router:** elegiste la v7, pero la última estable hoy es la **8.5.5**. Hay que decidir cuál usamos y qué cambia.
-- **Rutas desconocidas:** el enunciado no define qué pasa con una URL que no existe. Sin tratarlo, React Router muestra su pantalla de error por defecto y escribe errores en la consola. Se propone una ruta comodín mínima (por ejemplo, una página «Not found» con un enlace a `/`), pero queda fuera del enunciado: necesita tu visto bueno.
+- **Versión de React Router:** elegiste la v7, pero la última estable es la **8.5.5**. Pendiente de tu decisión; el análisis está en la conversación y se recoge en el plan.
+
+## Decisiones cerradas
+
+- **Rutas desconocidas:** página «Not found» simple y divertida con GO HOME (aprobado el 2026-12-21). Es un añadido al enunciado, que no compromete el comportamiento pedido.
 
 ## Fuera de alcance
 
