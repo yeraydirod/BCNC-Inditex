@@ -67,7 +67,7 @@ SPA de podcasts musicales (top 100 de iTunes) con tres vistas y una cabecera com
 | Base              | Vite + React SPA + TypeScript strict                                                                                                                                         |
 | Router            | React Router v8, data router; `basename` por env (`/` en local, `/BCNC-Inditex/` en Pages)                                                                                   |
 | Datos y caché     | TanStack Query con persistencia en localStorage (`staleTime` y `maxAge` de 24 h desde la última descarga, sin reintentos ni revalidación automática); sin desalojo por cuota |
-| Indicador         | Los loaders de ruta precargan con `queryClient.ensureQueryData`; el indicador lee `useNavigation()`                                                                          |
+| Indicador         | Los loaders de ruta precargan con `queryClient.fetchQuery` (`ensureQueryData` no respeta la caducidad); el indicador lee `useNavigation()`                                   |
 | Estado            | Context API para la DI de repositorios y el estado global de UI                                                                                                              |
 | Arquitectura      | Hexagonal por módulos: `domain`, `application`, `infrastructure`, `ui`; composition root en `src/app`                                                                        |
 | CSS               | CSS Modules con variables CSS (tokens en `:root`)                                                                                                                            |
