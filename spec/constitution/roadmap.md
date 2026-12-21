@@ -28,6 +28,22 @@
 
 ## Siguiente 🔜
 
+> Los componentes y tests listados son una **propuesta inicial**. Se cierran con el autor en el `plan.md` de cada feature.
+
+2. **002 · app-shell-routing** (`v0.2.0`): router con URLs limpias y `basename` configurable.
+   - **Componentes:**
+     - `AppLayout`
+     - `Header`
+     - `NavigationIndicator`
+     - páginas placeholder
+   - **Hooks:** `useIsNavigating`.
+   - **Tests unitarios:**
+     - `Header`: el título enlaza a `/`.
+     - `NavigationIndicator`: visible mientras se navega y oculto al terminar.
+   - **Test de integración:** navegación entre rutas con el indicador y el `basename`.
+
+## Backlog ordenado 📋
+
 3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y capa de datos, sin UI.
    - Entidades y puerto `PodcastRepository`.
    - Adaptador iTunes (DTOs, mappers, proxy opcional).
