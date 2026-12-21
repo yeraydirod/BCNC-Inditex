@@ -8,8 +8,8 @@ export function PodcastDetailPage() {
     <section>
       <h1>Podcast detail</h1>
       <p>Podcast ID: {podcastId}</p>
-      {/* Provisional link: replaced by the real episode table rows. */}
-      <Link to={`/podcast/${podcastId ?? ''}/episode/1`}>Open a sample episode</Link>
+      {/* Provisional link (relative to this route): replaced by the real episode table rows. */}
+      <Link to="episode/1">Open a sample episode</Link>
     </section>
   );
 }

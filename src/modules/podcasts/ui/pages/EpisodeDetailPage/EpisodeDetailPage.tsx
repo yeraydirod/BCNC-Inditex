@@ -9,8 +9,10 @@ export function EpisodeDetailPage() {
       <h1>Episode detail</h1>
       <p>Podcast ID: {podcastId}</p>
       <p>Episode ID: {episodeId}</p>
-      {/* Provisional link: replaced by the real sidebar links. */}
-      <Link to={`/podcast/${podcastId ?? ''}`}>Back to the podcast</Link>
+      {/* Provisional link (two URL segments up): replaced by the real sidebar links. */}
+      <Link to="../.." relative="path">
+        Back to the podcast
+      </Link>
     </section>
   );
 }
