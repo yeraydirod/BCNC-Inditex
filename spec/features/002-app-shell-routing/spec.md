@@ -1,6 +1,6 @@
 # 002 · app-shell-routing
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
@@ -37,12 +37,9 @@ Es la base de las tres vistas: cumple los requisitos globales de SPA, URLs limpi
 - [ ] `lint` (0 avisos), `typecheck`, `test:coverage` (umbral 80 %), `test:e2e` y `build` pasan, y la CI de la PR queda en verde.
 - [ ] Esta feature se cierra con la release `v0.2.0` (tag en `main`).
 
-## Decisiones abiertas (a cerrar en `plan.md`)
-
-- **Versión de React Router:** elegiste la v7, pero la última estable es la **8.5.5**. Pendiente de tu decisión; el análisis está en la conversación y se recoge en el plan.
-
 ## Decisiones cerradas
 
+- **Versión de React Router:** **v8.5.5** (aprobado el 2026-12-21; en vez de la v7 inicial). En una sonda con nuestro stack (TS 7, Vitest 5, Vite 8) pasaron el typecheck y un test de navegación con los imports estándar, mientras que la v7 falló en Vitest al mezclar `react-router` y `react-router/dom`. Requisitos de la v8 (Node ≥22.22, React ≥19.2.7) cumplidos.
 - **Rutas desconocidas:** página «Not found» simple y divertida con GO HOME (aprobado el 2026-12-21). Es un añadido al enunciado, que no compromete el comportamiento pedido.
 
 ## Fuera de alcance
