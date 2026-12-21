@@ -97,9 +97,11 @@ develop ──► feature/NNN-slug
 
 ## 6. Comandos
 
-_Se materializan en la feature 001; hasta entonces no existen._
+_Disponibles desde la feature 001. Detalle en el README._
 
 `npm run dev` · `npm run build` · `npm run preview` · `npm run lint` · `npm run format` · `npm run typecheck` · `npm test` · `npm run test:coverage` · `npm run test:e2e`
+
+**Trampa de TypeScript:** `node_modules/.bin/tsc` es TypeScript 6 (alias solo para `typescript-eslint`). El compilador del proyecto es `node_modules/typescript7/bin/tsc`; usa siempre `npm run typecheck`.
 
 ## 7. Trampas conocidas
 

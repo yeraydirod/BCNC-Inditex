@@ -1,6 +1,6 @@
 # 001 · project-setup
 
-**Estado:** aprobado
+**Estado:** implementado (pendiente de release v0.1.0)
 
 ## Qué hace
 
@@ -26,20 +26,20 @@ Todas las features siguientes dependen de esta base. Si la calidad (lint, tipos,
 
 ## Criterios de aceptación
 
-- [ ] `npm ci && npm run dev` arranca el servidor y muestra la pantalla mínima sin errores ni avisos en la consola.
-- [ ] `npm run build` genera `dist/` con assets minimizados, y `npm run preview` lo sirve. En `dev` los assets no están minimizados.
-- [ ] TypeScript está en `strict` (con `noUncheckedIndexedAccess` y `exactOptionalPropertyTypes`) y `npm run typecheck` pasa.
-- [ ] `npm run lint` termina con **0 errores y 0 avisos**, y `npm run format` deja el repo formateado.
-- [ ] Existe un test unitario de ejemplo (Vitest y RTL) y uno de integración (con MSW) que pasan con `npm test`.
-- [ ] `npm run test:coverage` aplica el umbral del 80 % y falla si no se cumple.
-- [ ] `npm run test:e2e` ejecuta un smoke test de Playwright en Chrome.
-- [ ] Los CSS Modules y las variables CSS funcionan y están cubiertos por el componente de ejemplo.
-- [ ] La estructura de carpetas hexagonal existe, y una regla de lint impide que `domain` importe de `infrastructure` o `ui` (y que `ui` importe de `infrastructure`).
-- [ ] El workflow de CI se ejecuta en la PR de esta feature y queda en verde.
-- [ ] La CI falla si algún commit de la PR no cumple Conventional Commits (commitlint).
-- [ ] Existe el template de PR y aparece al abrir una PR.
-- [ ] `main` y `develop` están protegidas: no se puede hacer push directo y la PR exige la CI en verde.
-- [ ] El README explica cómo ejecutar los modos dev y production.
+- [x] `npm ci && npm run dev` arranca el servidor y muestra la pantalla mínima sin errores ni avisos en la consola.
+- [x] `npm run build` genera `dist/` con assets minimizados, y `npm run preview` lo sirve. En `dev` los assets no están minimizados.
+- [x] TypeScript está en `strict` (con `noUncheckedIndexedAccess` y `exactOptionalPropertyTypes`) y `npm run typecheck` pasa.
+- [x] `npm run lint` termina con **0 errores y 0 avisos**, y `npm run format` deja el repo formateado.
+- [x] Existe un test unitario de ejemplo (Vitest y RTL) y uno de integración (con MSW) que pasan con `npm test`.
+- [x] `npm run test:coverage` aplica el umbral del 80 % y falla si no se cumple.
+- [x] `npm run test:e2e` ejecuta un smoke test de Playwright en Chrome.
+- [x] Los CSS Modules y las variables CSS funcionan y están cubiertos por el componente de ejemplo.
+- [x] La estructura de carpetas hexagonal existe, y una regla de lint impide que `domain` importe de `infrastructure` o `ui` (y que `ui` importe de `infrastructure`).
+- [x] El workflow de CI se ejecuta en la PR de esta feature y queda en verde.
+- [x] La CI falla si algún commit de la PR no cumple Conventional Commits (commitlint).
+- [x] Existe el template de PR y aparece al abrir una PR.
+- [x] `main` y `develop` están protegidas: no se puede hacer push directo y la PR exige la CI en verde.
+- [x] El README explica cómo ejecutar los modos dev y production.
 - [ ] Esta feature se cierra con la release `v0.1.0` (tag en `main`).
 
 ## Fuera de alcance
