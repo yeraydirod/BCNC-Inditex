@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/shared/ui/styles/reset.css';
 import '@/shared/ui/styles/tokens.css';
-import { App } from './App';
+import { RouterProvider } from 'react-router/dom';
+import { createAppRouter } from './router';
 
 const container = document.getElementById('root');
 if (!container) {
@@ -11,6 +12,6 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={createAppRouter(import.meta.env.BASE_URL)} />
   </StrictMode>,
 );
