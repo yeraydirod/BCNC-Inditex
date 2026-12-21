@@ -10,22 +10,23 @@ La app se queda en una pantalla mínima (`App`) con un componente de ejemplo peq
 
 ## Dependencias propuestas
 
-| Paquete | Versión | Uso |
-|---|---|---|
-| `vite` + `@vitejs/plugin-react` | 8.4.x / 6.3.x | bundler y dev server |
-| `react`, `react-dom` | 19.3.x | UI |
-| `typescript7` (`npm:typescript@7.1.x`) | 7.1.x (ver D1) | compilador y comprobación de tipos del proyecto |
-| `typescript` (`npm:@typescript/typescript6`) | 6.0.x (ver D1) | solo para `typescript-eslint` (API de compilador) |
-| `eslint` + `@eslint/js` | **9.39.x** (ver D2) | linter |
-| `typescript-eslint` | 8.76.x | reglas type-checked |
-| `eslint-plugin-react-hooks`, `-react-refresh`, `-jsx-a11y`, `-testing-library` | 7.1 / 0.5 / 6.10 / 7.16 | reglas de React, a11y y tests |
-| `eslint-plugin-boundaries` | 7.4.x | regla de dependencias entre capas hexagonales |
-| `globals`, `prettier`, `eslint-config-prettier` | 17 / 3.10 / última | formato sin conflictos con ESLint |
-| `vitest`, `@vitest/coverage-v8`, `jsdom` | 5.1.x / 5.1.x / 31 | tests y cobertura |
-| `@testing-library/react`, `user-event`, `jest-dom` | 16.3 / 14.6 / 8.0 | tests unitarios |
-| `msw` | 3.0.x | mock HTTP en integración |
-| `@playwright/test` | 1.66.x | E2E |
-| `@commitlint/cli`, `@commitlint/config-conventional` | 21.3.x | validación de commits en CI |
+| Paquete                                                                        | Versión                 | Uso                                                                                                                                           |
+| ------------------------------------------------------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vite` + `@vitejs/plugin-react`                                                | 8.4.x / 6.3.x           | bundler y dev server                                                                                                                          |
+| `react`, `react-dom`                                                           | 19.3.x                  | UI                                                                                                                                            |
+| `typescript7` (`npm:typescript@7.1.x`)                                         | 7.1.x (ver D1)          | compilador y comprobación de tipos del proyecto                                                                                               |
+| `typescript` (`npm:@typescript/typescript6`)                                   | 6.0.x (ver D1)          | solo para `typescript-eslint` (API de compilador)                                                                                             |
+| `eslint` + `@eslint/js`                                                        | **9.39.x** (ver D2)     | linter                                                                                                                                        |
+| `typescript-eslint`                                                            | 8.76.x                  | reglas type-checked                                                                                                                           |
+| `eslint-plugin-react-hooks`, `-react-refresh`, `-jsx-a11y`, `-testing-library` | 7.1 / 0.5 / 6.10 / 7.16 | reglas de React, a11y y tests                                                                                                                 |
+| `eslint-plugin-boundaries`                                                     | 7.4.x                   | regla de dependencias entre capas hexagonales                                                                                                 |
+| `eslint-import-resolver-typescript`                                            | 4.4.x                   | resolver de imports (alias `@/`) que necesita `boundaries`; añadido con aprobación del autor al verificar que sin él la regla no detecta nada |
+| `globals`, `prettier`, `eslint-config-prettier`                                | 17 / 3.10 / última      | formato sin conflictos con ESLint                                                                                                             |
+| `vitest`, `@vitest/coverage-v8`, `jsdom`                                       | 5.1.x / 5.1.x / 31      | tests y cobertura                                                                                                                             |
+| `@testing-library/react`, `user-event`, `jest-dom`                             | 16.3 / 14.6 / 8.0       | tests unitarios                                                                                                                               |
+| `msw`                                                                          | 3.0.x                   | mock HTTP en integración                                                                                                                      |
+| `@playwright/test`                                                             | 1.66.x                  | E2E                                                                                                                                           |
+| `@commitlint/cli`, `@commitlint/config-conventional`                           | 21.3.x                  | validación de commits en CI                                                                                                                   |
 
 `react-router`, `swr` y `dompurify` **no** se instalan aquí: llegan con las features 002, 003 y 006.
 
@@ -76,7 +77,7 @@ Todos los pasos se hacen en `feature/001-project-setup`, con commits Conventiona
 - **D2 — ESLint 9.39 en lugar del 10 (necesita tu aprobación).**
   - `eslint-plugin-jsx-a11y` declara compatibilidad solo hasta ESLint 9. Con ESLint 10, `npm ci` fallaría por peer dependencies o exigiría `--legacy-peer-deps`, lo que un evaluador no debería tener que hacer.
   - Alternativa descartada: ESLint 10 sin jsx-a11y, que perdería las reglas de accesibilidad.
-- **`eslint-plugin-boundaries` para hacer cumplir la arquitectura.** Es la alternativa a revisar las importaciones a mano; el riesgo es la curva de configuración, y se compensa con un test de lint que comprueba que una importación prohibida falla.
+- **`eslint-plugin-boundaries` para hacer cumplir la arquitectura.** Es la alternativa a revisar las importaciones a mano; el riesgo es la curva de configuración, y se compensa con un test que comprueba que una importación prohibida falla. **Hallazgo:** sin `eslint-import-resolver-typescript` la regla no resuelve imports y pasa en falso, por eso se añade.
 - **E2E contra el build de producción** (`preview`), no contra `dev`, porque es lo que se despliega y detecta errores propios de la minificación.
 - **Cuatro jobs de CI en paralelo.** Dan una señal más clara en las PR (qué falló) que un único job largo, y son los checks que se exigen en la protección de ramas.
 - **Alias `@/`** en lugar de rutas relativas largas, por legibilidad (criterio 2).
