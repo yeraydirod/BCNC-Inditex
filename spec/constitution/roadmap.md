@@ -25,24 +25,9 @@
 ## Hecho ✅
 
 1. **001 · project-setup** (`v0.1.0`): scaffold Vite, React 19 y TypeScript estricto (TS 7 + alias TS 6 para el lint), ESLint con regla de capas hexagonales, Prettier, Vitest, RTL, MSW, Playwright, CI, commitlint, template de PR y protección de ramas.
+2. **002 · app-shell-routing** (`v0.2.0`): React Router 8 con URLs limpias, cabecera con título-enlace, indicador de navegación (`useIsNavigating`), página «Not found», `basename` desde `VITE_BASE_PATH`/`BASE_URL` y tests unitarios, de integración y E2E de la navegación.
 
 ## Siguiente 🔜
-
-> Los componentes y tests listados son una **propuesta inicial**. Se cierran con el autor en el `plan.md` de cada feature.
-
-2. **002 · app-shell-routing** (`v0.2.0`): router con URLs limpias y `basename` configurable.
-   - **Componentes:**
-     - `AppLayout`
-     - `Header`
-     - `NavigationIndicator`
-     - páginas placeholder
-   - **Hooks:** `useIsNavigating`.
-   - **Tests unitarios:**
-     - `Header`: el título enlaza a `/`.
-     - `NavigationIndicator`: visible mientras se navega y oculto al terminar.
-   - **Test de integración:** navegación entre rutas con el indicador y el `basename`.
-
-## Backlog ordenado 📋
 
 3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y capa de datos, sin UI.
    - Entidades y puerto `PodcastRepository`.
@@ -55,6 +40,9 @@
      - cache provider (TTL, desalojo y cuota)
      - repositorio HTTP
    - **Test de integración:** el repositorio y la caché con MSW (la segunda lectura no hace petición; tras 24 h, sí).
+
+## Backlog ordenado 📋
+
 4. **004 · podcast-list** (`v0.4.0`): vista principal.
    - **Componentes:**
      - `PodcastCard`
