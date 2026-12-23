@@ -2,7 +2,7 @@
 
 SPA para escuchar los podcasts musicales más populares de Apple iTunes. Es la solución a la prueba técnica front-end de BCNC/Inditex.
 
-> **Estado:** en desarrollo. Esta versión (`v0.2.0`) contiene la base del proyecto y el esqueleto navegable: router con URLs limpias, cabecera, indicador de navegación y página «Not found». Las vistas aún son placeholders; el contenido llega en las siguientes features (ver [roadmap](spec/constitution/roadmap.md)).
+> **Estado:** en desarrollo. Esta versión (`v0.3.0`) contiene la base del proyecto, el esqueleto navegable (router con URLs limpias, cabecera, indicador de navegación y página «Not found») y la capa de datos con su caché de 24 h. Las vistas aún son placeholders; el contenido llega en las siguientes features (ver [roadmap](spec/constitution/roadmap.md)).
 
 ## Requisitos
 
@@ -77,6 +77,42 @@ VITE_BASE_PATH=/BCNC-Inditex/ npm run build
 VITE_BASE_PATH=/BCNC-Inditex/ npm run preview
 ```
 
+## Estrategia de caché
+
+El enunciado pide que el listado y cada detalle se guarden en cliente y no se vuelvan a pedir hasta pasado un día. Se resuelve con **TanStack Query** y su persistencia por consulta en `localStorage`.
+
+**Qué se guarda y cómo**
+
+- Cada operación del repositorio es una consulta distinta: el top 100 (`['podcasts','top']`) y los episodios de cada podcast (`['podcasts','episodes', id]`). El top 100 se descarga una sola vez y sirve al listado y a todos los detalles (de él sale la descripción del podcast, que el lookup no trae).
+- Se guardan **modelos de dominio ya mapeados**, no las respuestas en bruto de iTunes: pesan menos (el top 100 pasa de unos 190 KB a unos 62 KB y 200 episodios de unos 620 KB a entre 250 y 330 KB, según el podcast).
+- **Una clave de `localStorage` por consulta** (`podcaster-query-<consulta>`). Solo se reescribe la que cambia, y si una no cabe en la cuota las demás no se ven afectadas.
+- Solo se persisten las consultas que terminaron bien.
+
+**Cuándo caduca**
+
+- Una entrada es válida **24 h contadas desde su última descarga** (`staleTime` y `maxAge`). Durante ese tiempo no se hace ninguna petición, ni siquiera tras recargar la página.
+- Pasadas las 24 h se vuelve a pedir y la entrada se sustituye. Al arrancar la app se borran en segundo plano las entradas caducadas, corruptas o de otra versión de los datos (`CACHE_BUSTER`).
+- No hay reintentos automáticos ni revalidación al enfocar la ventana o reconectar: no cumplirían el «no se vuelve a pedir» y, sin interfaz de error, solo generarían tráfico.
+
+**Qué mejora se consigue** (medido con datos reales en Chrome)
+
+| Caso                                                | Peticiones a iTunes | Datos descargados                                |
+| --------------------------------------------------- | ------------------- | ------------------------------------------------ |
+| Primera visita (listado y un detalle)               | 2                   | unos 810 KB en bruto (con un podcast de ejemplo) |
+| Recargar la página o volver dentro de las 24 h      | 0                   | 0                                                |
+| Abrir un segundo podcast con el listado ya cacheado | 1 (solo el lookup)  | solo el lookup, no el listado                    |
+
+**Cuando algo falla**
+
+- Una petición fallida **no se reintenta ni se persiste**, y se escribe en consola con su mensaje y su traza (el enunciado no pide interfaz de error).
+- Si `localStorage` no está disponible, está lleno o un dato está corrupto, la app **sigue funcionando con la caché en memoria** y lo registra en consola. No hay desalojo de entradas por cuota: cada detalle de 200 episodios ocupa unos 250 KB y el límite de `localStorage` ronda los 5 MB, así que caben unas dos decenas; no es un flujo habitual y no justifica la complejidad.
+
+**Limitaciones conocidas**
+
+- Una consulta que ya está en memoria y supera las 24 h dentro de una misma sesión larga se muestra y se renueva en segundo plano (comportamiento normal de TanStack Query).
+- La API de persistencia por consulta se llama `experimental_createQueryPersister`. Se fija la versión exacta del paquete y el test de integración (`tests/integration/data-layer.test.ts`) la ejercita de extremo a extremo.
+- No se usa proxy: iTunes responde con CORS abierto y `allorigins.win`, que sugiere el enunciado, devolvía un error 522 al probarlo. Si algún día iTunes dejara de permitir CORS, habría que poner un proxy propio delante.
+
 ## Comandos
 
 | Comando                 | Qué hace                                             |
@@ -103,10 +139,10 @@ src/
 ├── modules/
 │   └── podcasts/
 │       ├── domain/       entidades y puertos
-│       ├── application/  casos de uso
+│       ├── application/  funciones puras (filtro, composición del detalle)
 │       ├── infrastructure/ adaptadores (API de iTunes)
 │       └── ui/           páginas, componentes y hooks
-└── shared/               código reutilizable (componentes genéricos, hooks, estilos; luego cliente HTTP y caché)
+└── shared/               código reutilizable (componentes genéricos, hooks, estilos, cliente HTTP y caché persistente)
 tests/                    integración, arquitectura, MSW y fixtures
 e2e/                      Playwright
 spec/                     Spec Driven Development: constitución y features

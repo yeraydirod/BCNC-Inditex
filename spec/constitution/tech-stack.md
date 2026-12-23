@@ -7,12 +7,12 @@
 - **Lenguaje:** TypeScript en modo `strict` (con `noUncheckedIndexedAccess` y `exactOptionalPropertyTypes`). Nada de `any`: los datos externos entran como `unknown` y se mapean a tipos de dominio.
 - **UI:** React (última estable) con componentes funcionales y custom hooks.
 - **Bundler:** Vite. `npm run dev` sirve los assets sin minimizar; `npm run build` genera assets concatenados y minimizados (criterio 16). Opcionalmente, `build:dev` genera un build sin minificar.
-- **Routing:** React Router v7 en modo data router (`createBrowserRouter`) con URLs limpias, sin `#`. El `basename` se configura por variable de entorno: `/` en local y `/BCNC-Inditex/` en GitHub Pages (`https://yeraydirod.github.io/BCNC-Inditex/`).
-- **Datos y caché:** SWR detrás de un **cache provider persistente** propio (localStorage, TTL de 24 h y desalojo de la entrada más antigua si se supera la cuota). Los loaders de las rutas precargan en SWR y el indicador de navegación lee `useNavigation()`.
+- **Routing:** React Router v8 en modo data router (`createBrowserRouter`) con URLs limpias, sin `#`. El `basename` se configura por variable de entorno: `/` en local y `/BCNC-Inditex/` en GitHub Pages (`https://yeraydirod.github.io/BCNC-Inditex/`).
+- **Datos y caché:** **TanStack Query** (`@tanstack/react-query`) con persistencia por consulta (`experimental_createQueryPersister` de `@tanstack/query-persist-client-core`) en localStorage, una clave por consulta: `staleTime` y `maxAge` de 24 h contados desde la última descarga, sin reintentos ni revalidación al enfocar o reconectar, y solo se persisten las consultas que terminaron bien. Si la escritura falla (cuota), la app sigue con la caché en memoria. Los loaders de las rutas precargan con `queryClient.query` (respeta la caducidad; `fetchQuery` y `ensureQueryData` están en desuso) y el indicador de navegación lee `useNavigation()`.
 - **Estado global de UI:** React Context API (inyección de dependencias de repositorios y estado compartido de UI).
 - **HTML de episodios:** DOMPurify antes de `dangerouslySetInnerHTML`.
 - **Estilos:** CSS Modules y design tokens en variables CSS (`:root`). Prohibidas las librerías de componentes y las de utilidades.
-- **API:** iTunes en llamada directa (devuelve `Access-Control-Allow-Origin: *`). El proxy (allorigins) es opcional y se configura en el adaptador HTTP.
+- **API:** iTunes en llamada directa (devuelve `Access-Control-Allow-Origin: *`). Sin proxy: allorigins no responde (HTTP 522) y no hace falta.
 - **Tests:**
   - Unitarios: Vitest y React Testing Library, junto al archivo (`*.test.ts(x)`).
   - Integración: Vitest, RTL y MSW con fixtures reales de iTunes, en `tests/integration/`.
@@ -34,11 +34,11 @@ src/
 ├── modules/
 │   └── podcasts/
 │       ├── domain/              ← entidades (Podcast, Episode), puerto PodcastRepository, reglas puras
-│       ├── application/         ← casos de uso (getTopPodcasts, getPodcastDetail, filterPodcasts…)
+│       ├── application/         ← funciones puras (filterPodcasts, buildPodcastDetail, findEpisode)
 │       ├── infrastructure/      ← adaptador iTunes: DTOs, mappers y repositorio HTTP
-│       └── ui/                  ← páginas, componentes, hooks (SWR) y loaders del módulo
+│       └── ui/                  ← páginas, componentes, hooks (TanStack Query) y loaders del módulo
 └── shared/
-    ├── infrastructure/          ← httpClient, cache provider persistente con TTL
+    ├── infrastructure/          ← httpClient y caché persistente por consulta (24 h)
     └── ui/                      ← componentes genéricos (Header, NavigationIndicator, Card, Pagination…), tokens CSS
 tests/
 ├── fixtures/                    ← respuestas reales de iTunes (JSON)
@@ -48,10 +48,10 @@ e2e/                             ← Playwright
 spec/                            ← SDD: constitución y features
 ```
 
-- `domain` no importa nada externo: ni React, ni SWR, ni fetch.
+- `domain` no importa nada externo: ni React, ni TanStack Query, ni fetch.
 - `application` solo importa de `domain`.
 - `infrastructure` implementa los puertos de `domain`.
-- `ui` usa los casos de uso a través de hooks y no importa `infrastructure` directamente: las implementaciones se inyectan desde `app/` mediante Context.
+- `ui` usa las funciones de `application` y los puertos de `domain` a través de hooks y no importa `infrastructure` directamente: las implementaciones se inyectan desde `app/` mediante Context.
 
 ## Comandos
 
@@ -65,9 +65,10 @@ _Se materializan en la feature 001._
 
 ## Modelo de datos / dominio
 
-- `Podcast`: `id`, `title`, `author`, `imageUrl`, `summary`. Sale de la entrada del feed del top 100 (`im:name`, `im:artist`, `im:image`, `summary`, `id.attributes["im:id"]`).
-- `PodcastDetail`: `Podcast` más `episodeCount` y `episodes[]`, combinando la entrada del top 100 (descripción) y el lookup (`trackCount`).
-- `Episode`: `id` (`trackId`), `title` (`trackName`), `description` (HTML), `releaseDate` (ISO), `durationMs` (`trackTimeMillis`, puede faltar), `audioUrl` (`episodeUrl`).
+- `Podcast`: `id`, `title`, `author`, `imageUrl` (170 px) y `description`. Sale de la entrada del feed del top 100 (`im:name`, `im:artist`, `im:image`, `summary`, `id.attributes["im:id"]`).
+- `PodcastEpisodes`: lo que devuelve el lookup (`episodeCount` desde `trackCount`, `largeImageUrl` de 600 px y `episodes[]`).
+- `PodcastDetail`: `Podcast` más `largeImageUrl`, `episodeCount` y `episodes[]`; se compone con una función pura uniendo la entrada del top 100 (descripción) y el lookup.
+- `Episode`: `id` (`trackId`), `title` (`trackName`), `description` (HTML), `publishedAt` (ISO, `releaseDate`), `durationMs` (`trackTimeMillis`, `null` si falta) y `audioUrl` (`episodeUrl`, `null` si falta).
 - El lookup se pide con `limit=200` (máximo de la API; `offset` no está soportado) y se pagina en cliente a 20 por página con `?page=N`. La cabecera "Episodes: N" muestra `trackCount`.
 - El detalle de episodio no tiene endpoint propio: se obtiene del detalle del podcast cacheado.
 - La caché guarda **solo modelos de dominio mapeados**, nunca las respuestas en bruto, para ahorrar cuota.
