@@ -13,11 +13,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## B. Hooks
 
-- [ ] Tests de `usePagination` (router en memoria): página desde `?page=`, corrección de valores inválidos, total de páginas, elementos de la página y sin reescribir la URL.
-- [ ] Tests de `usePodcastDetail`: compone el detalle desde la caché sin peticiones.
-- [ ] Implementar `usePagination` (constante de 20 por página) y `usePodcastDetail` (`useSuspenseQueries` y `buildPodcastDetail`).
-- [ ] Test e implementación de `useScrollIntoViewOnChange` (no actúa en el primer montaje; añade el stub de `scrollIntoView` a `tests/setup.ts`).
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `usePagination` (router en memoria): página desde `?page=`, corrección de valores inválidos, total de páginas, elementos de la página y sin reescribir la URL.
+- [x] Tests de `usePodcastDetail`: compone el detalle desde la caché sin peticiones.
+- [x] Implementar `usePagination` (constante de 20 por página) y `usePodcastDetail` (`useSuspenseQueries` y `buildPodcastDetail`).
+- [x] Test e implementación de `useScrollIntoViewOnChange` (no actúa en el primer montaje; añade el stub de `scrollIntoView` a `tests/setup.ts`).
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## C. Componentes de presentación
 
