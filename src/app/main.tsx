@@ -12,12 +12,12 @@ if (!container) {
   throw new Error('Root element #root not found');
 }
 
-const { queryClient, repository } = createAppDependencies();
+const dependencies = createAppDependencies();
 
 createRoot(container).render(
   <StrictMode>
-    <AppProviders queryClient={queryClient} repository={repository}>
-      <RouterProvider router={createAppRouter(import.meta.env.BASE_URL)} />
+    <AppProviders {...dependencies}>
+      <RouterProvider router={createAppRouter(import.meta.env.BASE_URL, dependencies)} />
     </AppProviders>
   </StrictMode>,
 );

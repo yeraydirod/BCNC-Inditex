@@ -43,11 +43,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## F. Rutas, router y arranque
 
-- [ ] Tests de `createRoutes(deps)` y de `AppLayoutFallback` (cabecera con el indicador activo).
-- [ ] Implementar `createRoutes`, `AppLayoutFallback`, `HydrateFallback`, `errorElement` en ruta pathless bajo el layout, `createAppRouter(basename, deps)` y el cableado en `main.tsx`.
-- [ ] Adaptar los tests de la 002 (`router.test.ts`, `AppLayout`, `navigation.test.tsx`) a `createRoutes` con dependencias reales sobre MSW; probar el indicador reteniendo la respuesta de iTunes.
-- [ ] Eliminar el enlace provisional del placeholder.
-- [ ] Verificar: `lint`, `typecheck` y `test:coverage` pasan (≥ 80 %).
+- [x] Tests de `createRoutes(deps)` y de `AppLayoutFallback` (cabecera con el indicador activo).
+- [x] Implementar `createRoutes`, `AppLayoutFallback`, `HydrateFallback`, `errorElement` en ruta pathless bajo el layout, `createAppRouter(basename, deps)` y el cableado en `main.tsx`.
+- [x] Adaptar los tests de la 002 (`router.test.ts`, `AppLayout`, `navigation.test.tsx`) a `createRoutes` con dependencias reales sobre MSW; probar el indicador reteniendo la respuesta de iTunes.
+- [x] Eliminar el enlace provisional del placeholder.
+- [x] Verificar: `lint`, `typecheck` y `test:coverage` pasan (≥ 80 %).
 
 ## G. Integración
 
