@@ -1,6 +1,6 @@
 # 005 · podcast-detail
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
@@ -34,6 +34,8 @@ Es la segunda vista y la que más datos combina (listado y lookup), con la cach�
 - [ ] El título de cada episodio enlaza a `/podcast/:podcastId/episode/:episodeId`.
 - [ ] Los episodios se paginan de 20 en 20 con la página en `?page=N`; el control permite ir a la anterior, la siguiente y a una página concreta, deshabilita los extremos y no aparece con 20 episodios o menos.
 - [ ] Un `page` ausente, inválido o fuera de rango muestra la primera o la última página válida, sin errores.
+- [ ] Un podcast que no está en el top 100 muestra la página «Not found» con la cabecera, sin pedir sus episodios.
+- [ ] Si hay menos episodios descargados que el total, una nota bajo la tabla lo explica; al cambiar de página se sube al principio de la tabla.
 - [ ] El estilo se ajusta al mockup (tarjeta lateral, recuadro del contador y tabla con filas alternas) y usa solo variables de `tokens.css`; en pantallas estrechas las dos columnas se apilan sin desbordar.
 - [ ] Es accesible: la tabla tiene cabeceras de columna, la paginación es una navegación etiquetada con la página actual marcada y la portada tiene `alt` vacío porque el título está al lado.
 - [ ] Mientras se descarga el detalle el indicador de la cabecera está visible, y desaparece al terminar.
@@ -44,13 +46,19 @@ Es la segunda vista y la que más datos combina (listado y lookup), con la cach�
 - [ ] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
 - [ ] Esta feature se cierra con la release `v0.5.0` (tag en `main`).
 
-## Decisiones abiertas (a cerrar con el autor antes del plan)
+## Decisiones tomadas (con el autor)
 
-1. **Un podcast que no está en el top 100** (por ejemplo, una URL compartida con un id cualquiera): el detalle necesita su descripción, que solo viene del listado. Opciones: página «Not found» (el podcast no existe para esta aplicación), `ErrorPage`, o mostrar el detalle sin descripción.
-2. **Aspecto del control de paginación:** anterior y siguiente con números de página (`‹ 1 2 3 … 10 ›`), solo anterior y siguiente con «Page X of Y», o ambos según el ancho.
-3. **Más de 200 episodios:** «Episodes: N» muestra el total real, pero la tabla solo llega a 200. Opciones: avisarlo con una nota bajo la tabla («Showing the 200 most recent episodes»), o no decir nada.
-4. **Dónde empieza la tabla al cambiar de página:** subir al principio de la tabla o dejar el scroll donde está.
-5. **Fecha y duración como «datos de dominio»:** los formateadores viven en la capa de UI (presentación) como funciones puras, no en dominio. Se propone así porque el formato es una decisión visual; confírmalo.
+| Tema                             | Decisión                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Podcast fuera del top 100        | Página «Not found» (para esta aplicación ese podcast no existe), no `ErrorPage`.                       |
+| Control de paginación            | Anterior y siguiente con números de página (`‹ 1 2 3 … 10 ›`), con los extremos deshabilitados.        |
+| Más episodios de los descargados | Nota breve bajo la tabla («Showing the N most recent episodes») cuando `N` es menor que «Episodes: N». |
+| Al cambiar de página             | Se sube al principio de la tabla.                                                                      |
+| Formateadores                    | En la capa de UI, como funciones puras (el formato es una decisión visual).                            |
+
+## Decisiones que se resuelven en `plan.md`
+
+Son de implementación: cómo se encadena la carga (listado y después episodios), cómo el router distingue «no existe» de «falló», la estructura de ficheros y los datos de prueba para la paginación.
 
 ## Fuera de alcance
 
