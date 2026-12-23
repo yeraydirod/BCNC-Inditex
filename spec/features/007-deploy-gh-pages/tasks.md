@@ -21,10 +21,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## C. Workflow de despliegue
 
-- [ ] `.github/workflows/deploy.yml`: disparadores `push` a `main` y `workflow_dispatch`, `concurrency: pages` sin cancelar y `contents: read` por defecto.
-- [ ] Job `build`: `npm ci`, `build:pages` con `VITE_BASE_PATH=/BCNC-Inditex/` y `upload-pages-artifact@v5` sobre `dist`.
-- [ ] Job `deploy`: `pages: write` e `id-token: write`, `environment: github-pages` con su URL y `deploy-pages@v5`.
-- [ ] Validar la sintaxis del workflow en local y que `format:check` lo acepta.
+- [x] `.github/workflows/deploy.yml`: disparadores `push` a `main` y `workflow_dispatch`, `concurrency: pages` sin cancelar y `contents: read` por defecto.
+- [x] Job `build`: `npm ci`, `build:pages` con `VITE_BASE_PATH=/BCNC-Inditex/` y `upload-pages-artifact@v5` sobre `dist`.
+- [x] Job `deploy`: `pages: write` e `id-token: write`, `environment: github-pages` con su URL y `deploy-pages@v5`.
+- [x] Validar la sintaxis del workflow en local y que `format:check` lo acepta.
 
 ## D. Documentación
 
