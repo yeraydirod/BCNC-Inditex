@@ -91,9 +91,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## M. PR, release y cierre
 
-- [ ] Abrir la PR `feature/003-podcasts-data-layer` → `develop` con el template (en español, terminando con la línea de Claude Code) y esperar a la CI.
-- [ ] Fusionar con merge commit (`--no-ff`).
-- [ ] `release/0.3.0` desde `develop`, subir la versión a 0.3.0, PR a `main`, fusionar, etiquetar `v0.3.0` (anotada) y hacer back-merge a `develop`; borrar las ramas fusionadas.
-- [ ] Marcar `[x]` los criterios de `spec.md` y esta lista.
-- [ ] Validar contra los criterios de aceptación de `spec.md`.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md` y dejar la 004 como «Siguiente».
+- [x] Abrir la PR `feature/003-podcasts-data-layer` → `develop` con el template (en español, terminando con la línea de Claude Code) y esperar a la CI.
+- [x] Fusionar con merge commit (`--no-ff`).
+- [x] `release/0.3.0` desde `develop`, subir la versión a 0.3.0, PR a `main`, fusionar, etiquetar `v0.3.0` (anotada) y hacer back-merge a `develop`; borrar las ramas fusionadas.
+- [x] Marcar `[x]` los criterios de `spec.md` y esta lista.
+- [x] Validar contra los criterios de aceptación de `spec.md`.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md` y dejar la 004 como «Siguiente».
