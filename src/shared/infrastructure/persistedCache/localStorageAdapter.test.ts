@@ -37,6 +37,21 @@ describe('createLocalStorageAdapter', () => {
     ]);
   });
 
+  it('skips keys that disappear while it lists the entries', async () => {
+    const shrinking: Storage = {
+      length: 2,
+      key: (index) => (index === 0 ? 'app-a' : null),
+      getItem: (key) => (key === 'app-a' ? '1' : null),
+      setItem: () => undefined,
+      removeItem: () => undefined,
+      clear: () => undefined,
+    };
+
+    expect(await createLocalStorageAdapter(shrinking, 'app')?.entries?.()).toEqual([
+      ['app-a', '1'],
+    ]);
+  });
+
   it('logs a failed write and does not propagate it', async () => {
     const full = Object.assign(Object.create(localStorage) as Storage, {
       setItem: () => {

@@ -36,8 +36,9 @@ Se instalaron los paquetes en una copia del repo (TypeScript 7, Vitest 5, React 
 src/
 ├── app/
 │   ├── queryClient.ts            createAppQueryClient(persister): defaults + QueryCache.onError (consola)
+│   ├── createAppDependencies.ts  crea repositorio, persister y cliente; purga entradas caducadas
 │   ├── AppProviders.tsx          QueryClientProvider + PodcastRepositoryProvider
-│   └── main.tsx                  crea cliente y persister, purga entradas caducadas y monta AppProviders
+│   └── main.tsx                  llama a createAppDependencies y monta AppProviders
 ├── modules/podcasts/
 │   ├── domain/
 │   │   ├── podcast.ts            Podcast, Episode, PodcastEpisodes, PodcastDetail
@@ -111,7 +112,7 @@ Orden de trabajo: test primero (rojo) → implementación (verde) en cada pieza.
 ## Decisiones
 
 - **D1 — Persistencia por consulta (`experimental_createQueryPersister`) en lugar de una sola clave con el plugin de cliente completo.** Aprobada por el autor el 2026-12-21 tras la sonda. Ventajas: solo se reescribe la consulta que cambia (no toda la caché), un fallo de cuota afecta únicamente a esa entrada, el TTL es exacto por consulta, se restaura bajo demanda y bastan dos paquetes. Alternativa descartada: el persister síncrono o asíncrono de conjunto (`PersistQueryClientProvider`), que reescribe toda la caché tras cada cambio y la guarda en una única clave. Inconveniente asumido: la API es `experimental_`.
-- **D2 — Los loaders usarán `queryClient.query`, no `ensureQueryData`.** `ensureQueryData` no comprueba la caducidad (sonda) y, junto con `fetchQuery`, está marcado `@deprecated` en 5.108.9; `query` respeta `staleTime` y es el método vigente. Aquí solo se deja preparado en `podcastQueries` (`queryOptions` con su `staleTime`); la integración con los loaders llega en las features 004-006.
+- **D2 — Los loaders usarán `queryClient.query`, no `ensureQueryData`.** `ensureQueryData` no comprueba la caducidad (sonda) y, junto con `fetchQuery`, está marcado `@deprecated` en 5.108.9; `query` respeta `staleTime` y es el método vigente. Aquí solo se deja preparado en `podcastQueries` (`queryOptions` con clave y función; la frescura la fija el `QueryClient`); la integración con los loaders llega en las features 004-006.
 - **D3 — Las consultas se guardan por operación del repositorio y el detalle se compone con una función pura.** Así el top 100 se pide una sola vez para el listado y todos los detalles, y una URL directa solo añade una petición al listado si no estaba en caché. Alternativa descartada: una consulta «detalle» que pida ambas cosas, que duplicaría el top 100 dentro de cada detalle (63 KB más por entrada).
 - **D4 — La capa de aplicación son funciones puras, no casos de uso con I/O.** El spec mencionaba `getTopPodcasts` y `getPodcastDetail`; con caché por consulta serían envoltorios vacíos del repositorio. Se conservan `filterPodcasts`, `buildPodcastDetail` y `findEpisode`, que sí tienen lógica. Las consultas llaman al puerto desde `ui/queries`, que la regla de capas permite (la UI puede importar `domain`).
 - **D5 — Identificadores como `string`.** Los ids salen de la URL como texto y iTunes los entrega como número: se convierten a `string` en el mapper y todo el dominio usa `string`. Alternativa descartada: tipos con marca (`PodcastId`), que añaden fricción sin evitar un error real aquí.

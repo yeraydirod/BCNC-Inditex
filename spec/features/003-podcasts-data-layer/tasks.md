@@ -57,16 +57,16 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## I. Contexto y consultas
 
-- [ ] Tests de `PodcastRepositoryContext`: el hook devuelve el repositorio inyectado y lanza un error claro fuera del proveedor.
-- [ ] Implementar `PodcastRepositoryContext.tsx`.
-- [ ] Tests de `podcastQueries`: claves `['podcasts','top']` y `['podcasts','episodes', id]`, y la función de cada consulta llama a la operación correcta del repositorio.
-- [ ] Implementar `podcastQueries.ts` (`queryOptions`).
+- [x] Tests de `PodcastRepositoryContext`: el hook devuelve el repositorio inyectado y lanza un error claro fuera del proveedor.
+- [x] Implementar `PodcastRepositoryContext.tsx`.
+- [x] Tests de `podcastQueries`: claves `['podcasts','top']` y `['podcasts','episodes', id]`, y la función de cada consulta llama a la operación correcta del repositorio.
+- [x] Implementar `podcastQueries.ts` (`queryOptions`).
 
 ## J. Cableado
 
-- [ ] Test de `AppProviders`: entrega el cliente y el repositorio a sus hijos.
-- [ ] Implementar `AppProviders.tsx` y actualizar `src/app/main.tsx`: crea almacenamiento, persister y cliente, llama a `persisterGc()` una vez (con el error capturado y registrado) y monta los proveedores alrededor del router.
-- [ ] Verificar: `lint`, `typecheck`, `test:coverage` (umbral del 80 %), `build` y `test:e2e` pasan.
+- [x] Test de `AppProviders`: entrega el cliente y el repositorio a sus hijos.
+- [x] Implementar `AppProviders.tsx` y actualizar `src/app/main.tsx`: crea almacenamiento, persister y cliente, llama a `persisterGc()` una vez (con el error capturado y registrado) y monta los proveedores alrededor del router.
+- [x] Verificar: `lint`, `typecheck`, `test:coverage` (umbral del 80 %), `build` y `test:e2e` pasan.
 
 ## K. Test de integración
 
