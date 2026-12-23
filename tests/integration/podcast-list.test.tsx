@@ -112,17 +112,17 @@ describe('podcast list view', () => {
   it('keeps the filter with the back button and clears it when returning through the title', async () => {
     const user = userEvent.setup();
     const { router } = renderApp();
-    await user.type(await filterBox(), 'tiesto');
-    await user.click(screen.getByRole('link', { name: /PRISMATIC/ }));
-    await screen.findByRole('heading', { level: 1, name: 'Podcast detail' });
+    await user.type(await filterBox(), 'switched on');
+    await user.click(screen.getByRole('link', { name: /Switched on Pop/ }));
+    await screen.findByRole('heading', { level: 1, name: 'Switched on Pop' });
 
     await act(async () => {
       await router.navigate(-1);
     });
-    expect(await filterBox()).toHaveValue('tiesto');
+    expect(await filterBox()).toHaveValue('switched on');
 
-    await user.click(screen.getByRole('link', { name: /PRISMATIC/ }));
-    await screen.findByRole('heading', { level: 1, name: 'Podcast detail' });
+    await user.click(screen.getByRole('link', { name: /Switched on Pop/ }));
+    await screen.findByRole('heading', { level: 1, name: 'Switched on Pop' });
     await user.click(screen.getByRole('link', { name: 'Podcaster' }));
 
     expect(await filterBox()).toHaveValue('');
@@ -132,13 +132,13 @@ describe('podcast list view', () => {
   it('does not download the list again when coming back to it', async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(await screen.findByRole('link', { name: /The Joe Budden Podcast/ }));
-    await screen.findByRole('heading', { level: 1, name: 'Podcast detail' });
+    await user.click(await screen.findByRole('link', { name: /Switched on Pop/ }));
+    await screen.findByRole('heading', { level: 1, name: 'Switched on Pop' });
 
     await user.click(screen.getByRole('link', { name: 'Podcaster' }));
 
     expect(await filterBox()).toBeInTheDocument();
-    expect(requests).toEqual([TOP_URL]);
+    expect(requests.filter((url) => url === TOP_URL)).toHaveLength(1);
   });
 
   it('keeps the header indicator on while the first download is pending', async () => {

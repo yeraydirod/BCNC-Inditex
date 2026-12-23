@@ -14,7 +14,7 @@ function setup(overrides: Partial<PodcastRepository> = {}) {
   });
   const loader = createPodcastDetailLoader(queryClient, repository);
   const run = (podcastId: string) => loader({ params: { podcastId } });
-  return { getTopPodcasts, getPodcastEpisodes, queryClient, run };
+  return { getTopPodcasts, getPodcastEpisodes, queryClient, loader, run };
 }
 
 describe('createPodcastDetailLoader', () => {
@@ -86,5 +86,20 @@ describe('createPodcastDetailLoader', () => {
 
     const episodes = setup({ getPodcastEpisodes: () => Promise.reject(new Error('lookup down')) });
     await expect(episodes.run('7')).rejects.toThrow('lookup down');
+  });
+
+  it('wraps a failure that is not an Error, so the route still gets one', async () => {
+    const { run } = setup({
+      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the point of the test
+      getTopPodcasts: () => Promise.reject('plain text'),
+    });
+
+    await expect(run('7')).rejects.toThrow('plain text');
+  });
+
+  it('treats a route without podcast id as an unknown podcast', async () => {
+    const { loader } = setup();
+
+    await expect(loader({ params: {} })).rejects.toMatchObject({ status: 404 });
   });
 });

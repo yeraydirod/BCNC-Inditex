@@ -38,11 +38,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## E. Página y rutas
 
-- [ ] Tests de `PodcastDetailPage`: barra lateral, contador, tabla paginada, nota de episodios descargados y subida a la tabla al cambiar de página.
-- [ ] Implementar `PodcastDetailPage` (solo ensambla) y sustituir el placeholder.
-- [ ] Cablear el loader en `createRoutes` y usar `RouteErrorBoundary` como `errorElement`; adaptar `routes.test.tsx`.
-- [ ] Adaptar `navigation.test.tsx` y los tests de la 004 que usaban el placeholder o el id sin lookup (pasar por «Switched on Pop»).
-- [ ] Verificar: `lint`, `typecheck` y `test:coverage` pasan (≥ 80 %).
+- [x] Tests de `PodcastDetailPage`: barra lateral, contador, tabla paginada, nota de episodios descargados y subida a la tabla al cambiar de página.
+- [x] Implementar `PodcastDetailPage` (solo ensambla) y sustituir el placeholder.
+- [x] Cablear el loader en `createRoutes` y usar `RouteErrorBoundary` como `errorElement`; adaptar `routes.test.tsx`.
+- [x] Adaptar `navigation.test.tsx` y los tests de la 004 que usaban el placeholder o el id sin lookup (pasar por «Switched on Pop»).
+- [x] Verificar: `lint`, `typecheck` y `test:coverage` pasan (≥ 80 %).
 
 ## F. Integración
 
