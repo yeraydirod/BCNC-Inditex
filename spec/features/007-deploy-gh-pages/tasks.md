@@ -33,7 +33,7 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## E. Verificación local y PR
 
-- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [x] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
 - [ ] PR a `develop`, CI en verde y merge con `--no-ff`.
 
 ## F. Ensayo desde `develop`
