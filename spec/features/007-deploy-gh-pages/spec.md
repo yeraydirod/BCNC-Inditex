@@ -29,7 +29,7 @@ Es un requisito del enunciado (criterio 18 de la guía: despliegue) y lo que el 
 - [x] La URL pública se comprueba en Chrome con iTunes real: listado, filtro, podcast, episodio, recarga en una ruta interior y consola limpia (salvo el 404 del documento que Pages deja al recargar en una ruta interior: limitación aceptada, ver el resultado de la verificación).
 - [x] El README documenta el despliegue y la configuración necesaria del repositorio.
 - [x] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde y la CI de la PR en verde.
-- [ ] Esta feature se cierra con la release `v0.7.0` (tag en `main`), cuyo push a `main` es el primer despliegue real.
+- [x] Esta feature se cierra con la release `v0.7.0` (tag en `main`), cuyo push a `main` es el primer despliegue real.
 
 ## Decisiones abiertas (a cerrar con el autor antes del plan)
 
