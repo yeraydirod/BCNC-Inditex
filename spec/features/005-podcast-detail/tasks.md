@@ -4,12 +4,12 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## A. Funciones puras (formato y páginas)
 
-- [ ] Tests de `formatDate`: `d/M/aaaa` sin ceros de relleno, en UTC (medianoche, fin de año, fecha inválida).
-- [ ] Tests de `formatDuration`: `m:ss` bajo la hora, `h:mm:ss` desde la hora, redondeo hacia abajo, 0 y `null` → «—».
-- [ ] Tests de `clampPage`: ausente, vacía, no numérica, 0, negativa, decimal, fuera de rango y válida.
-- [ ] Tests de `getPageItems`: 7 páginas o menos (todas), muchas páginas (primera, última, actual y vecinas con puntos suspensivos) y extremos.
-- [ ] Implementar las cuatro funciones en `ui/format/` y `ui/pagination/`.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `formatDate`: `d/M/aaaa` sin ceros de relleno, en UTC (medianoche, fin de año, fecha inválida).
+- [x] Tests de `formatDuration`: `m:ss` bajo la hora, `h:mm:ss` desde la hora, redondeo hacia abajo, 0 y `null` → «—».
+- [x] Tests de `clampPage`: ausente, vacía, no numérica, 0, negativa, decimal, fuera de rango y válida.
+- [x] Tests de `getPageItems`: 7 páginas o menos (todas), muchas páginas (primera, última, actual y vecinas con puntos suspensivos) y extremos.
+- [x] Implementar las cuatro funciones en `ui/format/` y `ui/pagination/`.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## B. Hooks
 
