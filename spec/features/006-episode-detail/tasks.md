@@ -39,11 +39,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## E. Integración
 
-- [ ] `tests/integration/episode-detail.test.tsx` con MSW: barra lateral con enlaces que vuelven al podcast, descripción interpretada y reproductor con la URL del episodio.
-- [ ] Ataques servidos por MSW sin efecto en el DOM (scripts, manejadores, `javascript:`) y enlaces con `rel` seguro.
-- [ ] Episodio sin audio, episodio y podcast desconocidos («Not found» sin ruido en consola) y un 500 → `ErrorPage` con un solo `console.error`.
-- [ ] Flujo listado → podcast → episodio → podcast sin peticiones repetidas, e indicador activo mientras se retiene la respuesta.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan, repetidos varias veces para descartar tests inestables.
+- [x] `tests/integration/episode-detail.test.tsx` con MSW: barra lateral con enlaces que vuelven al podcast, descripción interpretada y reproductor con la URL del episodio.
+- [x] Ataques servidos por MSW sin efecto en el DOM (scripts, manejadores, `javascript:`) y enlaces con `rel` seguro.
+- [x] Episodio sin audio, episodio y podcast desconocidos («Not found» sin ruido en consola) y un 500 → `ErrorPage` con un solo `console.error`.
+- [x] Flujo listado → podcast → episodio → podcast sin peticiones repetidas, e indicador activo mientras se retiene la respuesta.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan, repetidos varias veces para descartar tests inestables.
 
 ## F. E2E (Playwright)
 
