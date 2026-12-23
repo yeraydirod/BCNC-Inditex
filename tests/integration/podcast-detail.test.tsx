@@ -83,7 +83,7 @@ describe('podcast detail view', () => {
     await user.click(screen.getByRole('link', { name: firstEpisode.trackName }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Episode detail' }),
+      await screen.findByRole('heading', { level: 1, name: firstEpisode.trackName }),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(
       `${DETAIL}/episode/${String(firstEpisode.trackId)}`,

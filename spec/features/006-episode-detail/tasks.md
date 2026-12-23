@@ -30,12 +30,12 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## D. Loader, página y rutas
 
-- [ ] Extraer `notFound` a `ui/loaders/notFound.ts` (con su test) y usarlo en el loader de la 005.
-- [ ] Tests de `createEpisodeDetailLoader`: reutiliza el loader del podcast, 404 si el episodio no está entre los descargados o el podcast es desconocido y propaga otros fallos.
-- [ ] Implementar `createEpisodeDetailLoader`.
-- [ ] Tests e implementación de `EpisodeDetailPage` (barra lateral con `linkTo` al podcast y `EpisodeDetails`); sustituir el placeholder y su test.
-- [ ] Cablear el loader en `createRoutes` y adaptar los tests de rutas y navegación de las features anteriores.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Extraer `notFound` a `ui/loaders/notFound.ts` (con su test) y usarlo en el loader de la 005.
+- [x] Tests de `createEpisodeDetailLoader`: reutiliza el loader del podcast, 404 si el episodio no está entre los descargados o el podcast es desconocido y propaga otros fallos.
+- [x] Implementar `createEpisodeDetailLoader`.
+- [x] Tests e implementación de `EpisodeDetailPage` (barra lateral con `linkTo` al podcast y `EpisodeDetails`); sustituir el placeholder y su test.
+- [x] Cablear el loader en `createRoutes` y adaptar los tests de rutas y navegación de las features anteriores.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## E. Integración
 

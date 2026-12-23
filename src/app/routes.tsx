@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import type { RouteObject } from 'react-router';
 import type { PodcastRepository } from '@/modules/podcasts/domain/podcastRepository';
+import { createEpisodeDetailLoader } from '@/modules/podcasts/ui/loaders/createEpisodeDetailLoader';
 import { createPodcastDetailLoader } from '@/modules/podcasts/ui/loaders/createPodcastDetailLoader';
 import { createPodcastListLoader } from '@/modules/podcasts/ui/loaders/createPodcastListLoader';
 import { EpisodeDetailPage } from '@/modules/podcasts/ui/pages/EpisodeDetailPage';
@@ -42,7 +43,11 @@ export function createRoutes({ queryClient, repository }: RoutesDependencies): R
               loader: createPodcastDetailLoader(queryClient, repository),
               element: <PodcastDetailPage />,
             },
-            { path: '/podcast/:podcastId/episode/:episodeId', element: <EpisodeDetailPage /> },
+            {
+              path: '/podcast/:podcastId/episode/:episodeId',
+              loader: createEpisodeDetailLoader(queryClient, repository),
+              element: <EpisodeDetailPage />,
+            },
             { path: '*', element: <NotFoundPage /> },
           ],
         },
