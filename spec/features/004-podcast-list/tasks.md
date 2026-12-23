@@ -35,11 +35,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## E. Loader y página
 
-- [ ] Tests de `createPodcastListLoader`: llena la caché, devuelve `null`, respeta las 24 h y propaga el fallo.
-- [ ] Implementar `createPodcastListLoader`.
-- [ ] Tests de `PodcastListPage`: ensambla filtro, contador y rejilla; «No data» con listado vacío; mensaje de sin coincidencias con contador 0.
-- [ ] Implementar `PodcastListPage` (solo ensambla) y exportarla.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `createPodcastListLoader`: llena la caché, devuelve `null`, respeta las 24 h y propaga el fallo.
+- [x] Implementar `createPodcastListLoader`.
+- [x] Tests de `PodcastListPage`: ensambla filtro, contador y rejilla; «No data» con listado vacío; mensaje de sin coincidencias con contador 0.
+- [x] Implementar `PodcastListPage` (solo ensambla) y exportarla.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## F. Rutas, router y arranque
 
