@@ -8,7 +8,7 @@
 
 1. **Componentes pequeños, de una sola responsabilidad.**
    - Un componente hace una cosa y se entiende en menos de un minuto.
-   - Los componentes de presentación son puros: reciben props y no conocen SWR, repositorios ni el router.
+   - Los componentes de presentación son puros: reciben props y no conocen TanStack Query, repositorios ni el router.
    - Toda la lógica vive en custom hooks o en funciones puras de `domain`/`application`, y no dentro del JSX.
    - Si un componente supera ~80 líneas o mezcla dos responsabilidades, se divide.
 2. **Tests unitarios por pieza** (Vitest y React Testing Library, junto al archivo).
@@ -26,22 +26,9 @@
 
 1. **001 · project-setup** (`v0.1.0`): scaffold Vite, React 19 y TypeScript estricto (TS 7 + alias TS 6 para el lint), ESLint con regla de capas hexagonales, Prettier, Vitest, RTL, MSW, Playwright, CI, commitlint, template de PR y protección de ramas.
 2. **002 · app-shell-routing** (`v0.2.0`): React Router 8 con URLs limpias, cabecera con título-enlace, indicador de navegación (`useIsNavigating`), página «Not found», `basename` desde `VITE_BASE_PATH`/`BASE_URL` y tests unitarios, de integración y E2E de la navegación.
+3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y funciones puras (`filterPodcasts`, `buildPodcastDetail`, `findEpisode`), adaptador de iTunes con validación de las respuestas, repositorio inyectado por Context y caché de 24 h con TanStack Query persistida por consulta en `localStorage` (sin proxy ni desalojo por cuota), con tests unitarios y de integración con reloj controlado.
 
 ## Siguiente 🔜
-
-3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y capa de datos, sin UI.
-   - Entidades y puerto `PodcastRepository`.
-   - Adaptador iTunes (DTOs, mappers, proxy opcional).
-   - Cache provider persistente de SWR con TTL de 24 h y control de cuota.
-   - DI por Context y fixtures con handlers MSW.
-   - **Tests unitarios:**
-     - mappers
-     - casos de uso (`filterPodcasts`, etc.)
-     - cache provider (TTL, desalojo y cuota)
-     - repositorio HTTP
-   - **Test de integración:** el repositorio y la caché con MSW (la segunda lectura no hace petición; tras 24 h, sí).
-
-## Backlog ordenado 📋
 
 4. **004 · podcast-list** (`v0.4.0`): vista principal.
    - **Componentes:**
@@ -57,6 +44,9 @@
      - `ResultsBadge`: contador.
      - `usePodcastFilter`: filtra por título y autor, sin distinguir mayúsculas.
    - **Test de integración:** se cargan 100 tarjetas, el filtro es inmediato y el contador se actualiza.
+
+## Backlog ordenado 📋
+
 5. **005 · podcast-detail** (`v0.5.0`): detalle de podcast.
    - **Componentes:**
      - `PodcastSidebar` (reutilizable, con enlaces)
@@ -95,4 +85,4 @@
 ## Backlog / ideas 💡
 
 - **Build de desarrollo sin minificar** (`build:dev`): artefacto estático sin minimizar, además del dev server.
-- **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en SWR.
+- **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en TanStack Query.

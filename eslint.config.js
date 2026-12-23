@@ -108,6 +108,26 @@ export default tseslint.config(
     },
   },
 
+  // The inner layers depend on nothing external: only on each other, through relative or `@/` paths.
+  {
+    files: ['src/modules/*/domain/**/*.ts', 'src/modules/*/application/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(?!\\.{1,2}/|@/)',
+              message:
+                'The domain and application layers cannot import external packages: they live in the inner layers.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Tests: Testing Library rules and node globals.
   {
     files: ['**/*.test.{ts,tsx}', 'tests/**/*.{ts,tsx}'],
