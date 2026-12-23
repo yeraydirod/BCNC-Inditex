@@ -25,7 +25,12 @@ function lookupWithEpisodes(count: number) {
   return { resultCount: count + 1, results: [podcast, ...episodes] };
 }
 
+/** Replaces fields of the first episode (e.g. its description) to try other kinds of content. */
+type EpisodeChanges = Readonly<Record<string, unknown>>;
+
 interface MockOptions {
+  /** Changes applied to the first episode of the fixture. */
+  readonly firstEpisode?: EpisodeChanges;
   /** Serve this many generated episodes instead of the 20 of the fixture (to try pagination). */
   readonly episodes?: number;
 }
@@ -34,15 +39,22 @@ interface MockOptions {
  * Answers the iTunes requests with the recorded fixtures, so the suite does not depend on the
  * network or on the ever-changing real chart. The real flow is checked by hand.
  */
-export async function mockItunes(page: Page, { episodes }: MockOptions = {}): Promise<void> {
+export async function mockItunes(
+  page: Page,
+  { episodes, firstEpisode: changes }: MockOptions = {},
+): Promise<void> {
   await page.route(TOP_URL, (route) => route.fulfill({ json: topPodcasts }));
   await page.route(LOOKUP_URL, (route) => {
     const id = new URL(route.request().url()).searchParams.get('id');
     if (id !== PODCAST.id) {
       return route.fulfill({ json: podcastLookupEmpty });
     }
+    if (episodes !== undefined) {
+      return route.fulfill({ json: lookupWithEpisodes(episodes) });
+    }
+    const [, ...rest] = podcastLookup.results.slice(1);
     return route.fulfill({
-      json: episodes === undefined ? podcastLookup : lookupWithEpisodes(episodes),
+      json: { ...podcastLookup, results: [podcast, { ...firstEpisode, ...changes }, ...rest] },
     });
   });
 }

@@ -47,9 +47,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## F. E2E (Playwright)
 
-- [ ] Ampliar `e2e/fixtures.ts` con episodios sintéticos (HTML legítimo, ataques y sin audio).
-- [ ] `e2e/episode-detail.spec.ts`: HTML interpretado y no texto con etiquetas, un `<script>` y un `onerror` sin ejecutarse (marca en `window`), flujo completo sin recargar el documento y consola limpia.
-- [ ] Adaptar `navigation.spec.ts` al episodio real y ejecutar `npm run test:e2e`.
+- [x] Ampliar `e2e/fixtures.ts` con episodios sintéticos (HTML legítimo, ataques y sin audio).
+- [x] `e2e/episode-detail.spec.ts`: HTML interpretado y no texto con etiquetas, un `<script>` y un `onerror` sin ejecutarse (marca en `window`), flujo completo sin recargar el documento y consola limpia.
+- [x] Adaptar `navigation.spec.ts` al episodio real y ejecutar `npm run test:e2e`.
 
 ## G. Verificación visual y documentación
 
