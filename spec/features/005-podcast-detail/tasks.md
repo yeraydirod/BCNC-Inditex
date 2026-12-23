@@ -54,10 +54,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## G. E2E (Playwright)
 
-- [ ] Ampliar `e2e/fixtures.ts` con el lookup (y una versión con más episodios para paginar).
-- [ ] `e2e/podcast-detail.spec.ts`: listado → detalle → episodio sin recargar, paginación por la URL, id desconocido → «Not found», columnas que se apilan al estrechar y consola limpia.
-- [ ] Actualizar `navigation.spec.ts` al detalle real.
-- [ ] Verificar: `test:e2e` pasa.
+- [x] Ampliar `e2e/fixtures.ts` con el lookup (y una versión con más episodios para paginar).
+- [x] `e2e/podcast-detail.spec.ts`: listado → detalle → episodio sin recargar, paginación por la URL, id desconocido → «Not found», columnas que se apilan al estrechar y consola limpia.
+- [x] Actualizar `navigation.spec.ts` al detalle real.
+- [x] Verificar: `test:e2e` pasa.
 
 ## H. Verificación visual y documentación
 

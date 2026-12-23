@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { collectConsoleProblems } from './console';
-import { FIRST_PODCAST, mockItunes, TOP_URL } from './fixtures';
+import { mockItunes, PODCAST, TOP_URL } from './fixtures';
 
 const cards = (page: Page) => page.getByRole('listitem');
 const filter = (page: Page) => page.getByRole('textbox', { name: 'Filter podcasts' });
@@ -37,9 +37,9 @@ test('clicking a card opens its detail without reloading the document', async ({
     Object.assign(window, { navigationMarker: 'alive' });
   });
 
-  await page.getByRole('link', { name: FIRST_PODCAST.title }).click();
+  await page.getByRole('link', { name: PODCAST.title }).click();
 
-  await expect(page).toHaveURL(`/podcast/${FIRST_PODCAST.id}`);
+  await expect(page).toHaveURL(`/podcast/${PODCAST.id}`);
   expect(await page.evaluate((): unknown => Reflect.get(window, 'navigationMarker'))).toBe('alive');
 });
 
