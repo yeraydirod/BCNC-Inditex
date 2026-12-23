@@ -111,6 +111,16 @@ VITE_BASE_PATH=/BCNC-Inditex/ npm run build
 VITE_BASE_PATH=/BCNC-Inditex/ npm run preview
 ```
 
+## Despliegue
+
+La app se publica en **GitHub Pages**: <https://yeraydirod.github.io/BCNC-Inditex/>.
+
+- **Cuándo:** el workflow `.github/workflows/deploy.yml` se ejecuta con cada push a `main` (que solo recibe releases con la CI en verde) y a mano con _Run workflow_ (`workflow_dispatch`).
+- **Cómo:** el job `build` hace `npm ci` y `npm run build:pages` con `VITE_BASE_PATH=/BCNC-Inditex/`, y sube `dist`; el job `deploy`, el único con permisos de escritura en Pages, lo publica. No repite lint ni tests porque ya pasaron en la PR.
+- **`404.html`:** GitHub Pages no puede reescribir rutas de una SPA, y para una URL sin fichero (una recarga en `/BCNC-Inditex/podcast/123`, un enlace compartido) sirve `404.html`. `build:pages` lo crea como copia de `index.html` (`scripts/add404.ts`), así que la app arranca en esa URL y el router la resuelve. Limitación conocida: Pages responde esas URLs con código HTTP 404 aunque la página se vea bien; no afecta al navegador.
+- **Configuración del repositorio** (ya hecha): _Settings → Pages → Source: GitHub Actions_. El _environment_ `github-pages` decide qué ramas pueden desplegar; en producción, solo `main`.
+- **Probar el prefijo en local:** `npm run test:e2e` compila una segunda vez con `/BCNC-Inditex/` en `dist-pages`, la sirve en el puerto 4174 y ejecuta `e2e/pages/`. A mano: `VITE_BASE_PATH=/BCNC-Inditex/ npm run build:pages` y `VITE_BASE_PATH=/BCNC-Inditex/ npm run preview`. `vite preview` sirve `index.html` para cualquier ruta, así que el fallback real de `404.html` solo se ve en Pages.
+
 ## Estrategia de caché
 
 El enunciado pide que el listado y cada detalle se guarden en cliente y no se vuelvan a pedir hasta pasado un día. Se resuelve con **TanStack Query** y su persistencia por consulta en `localStorage`.
@@ -153,6 +163,7 @@ El enunciado pide que el listado y cada detalle se guarden en cliente y no se vu
 | ----------------------- | ---------------------------------------------------- |
 | `npm run dev`           | Servidor de desarrollo                               |
 | `npm run build`         | Build de producción                                  |
+| `npm run build:pages`   | Build para GitHub Pages (con `404.html`)             |
 | `npm run preview`       | Sirve el build de producción                         |
 | `npm run typecheck`     | Comprueba tipos con TypeScript 7                     |
 | `npm run lint`          | ESLint (0 errores y 0 avisos)                        |
@@ -178,7 +189,8 @@ src/
 │       └── ui/           páginas, componentes y hooks
 └── shared/               código reutilizable (componentes genéricos, hooks, estilos, cliente HTTP y caché persistente)
 tests/                    integración, arquitectura, MSW y fixtures
-e2e/                      Playwright
+e2e/                      Playwright (en `e2e/pages/`, el build con el prefijo de Pages)
+scripts/                  utilidades del build (`add404.ts`)
 spec/                     Spec Driven Development: constitución y features
 ```
 
