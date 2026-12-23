@@ -12,7 +12,7 @@ Sustituye el placeholder de `/podcast/:podcastId` por la **vista de detalle real
   - Una **tabla de episodios** con título, fecha y duración, en el orden en que los entrega iTunes (el más reciente primero), con filas alternas. El título es un enlace a `/podcast/:podcastId/episode/:episodeId`.
 - **Formatos del mockup:** fecha como `d/M/aaaa` (`1/3/2016`) y duración como `mm:ss` (`14:00`), pasando a `h:mm:ss` cuando supera la hora. Si falta la duración se muestra «—». Ambos formateadores son funciones puras y no dependen del idioma ni de la zona horaria del navegador, para que el resultado sea el mismo en la CI y en producción.
 - **Paginación en cliente de 20 episodios por página** (decisión ya tomada en el proyecto: el servicio devuelve hasta 200 y no admite `offset`). La página activa vive en la URL (`?page=N`), de modo que se conserva al recargar, al volver con «atrás» y se puede compartir. Un `page` inválido o fuera de rango se corrige a la página válida más cercana. Con 20 episodios o menos no se muestra el control.
-- **Carga de datos:** el loader de la ruta garantiza en la caché de 24 h el listado (de él sale la descripción) y los episodios del podcast, en paralelo, con `queryClient.query`. El detalle se compone con `buildPodcastDetail` (feature 003). El indicador de la cabecera se ve mientras se descarga.
+- **Carga de datos:** el loader de la ruta garantiza en la caché de 24 h el listado (de él sale la descripción) y los episodios del podcast, pedidos en paralelo, con `queryClient.query`. El detalle se compone con `buildPodcastDetail` (feature 003). El indicador de la cabecera se ve mientras se descarga.
 - **Errores:** si falla la descarga se muestra la `ErrorPage` de la 004 con la cabecera, y el error se registra en consola.
 - **Tests:** unitarios por pieza, de integración con MSW y E2E; los de navegación de las features anteriores pasan por el detalle real.
 
@@ -34,7 +34,7 @@ Es la segunda vista y la que más datos combina (listado y lookup), con la cach�
 - [ ] El título de cada episodio enlaza a `/podcast/:podcastId/episode/:episodeId`.
 - [ ] Los episodios se paginan de 20 en 20 con la página en `?page=N`; el control permite ir a la anterior, la siguiente y a una página concreta, deshabilita los extremos y no aparece con 20 episodios o menos.
 - [ ] Un `page` ausente, inválido o fuera de rango muestra la primera o la última página válida, sin errores.
-- [ ] Un podcast que no está en el top 100 muestra la página «Not found» con la cabecera, sin pedir sus episodios.
+- [ ] Un podcast que no está en el top 100 muestra la página «Not found» con la cabecera y sin escribir nada en la consola.
 - [ ] Si hay menos episodios descargados que el total, una nota bajo la tabla lo explica; al cambiar de página se sube al principio de la tabla.
 - [ ] El estilo se ajusta al mockup (tarjeta lateral, recuadro del contador y tabla con filas alternas) y usa solo variables de `tokens.css`; en pantallas estrechas las dos columnas se apilan sin desbordar.
 - [ ] Es accesible: la tabla tiene cabeceras de columna, la paginación es una navegación etiquetada con la página actual marcada y la portada tiene `alt` vacío porque el título está al lado.
@@ -58,7 +58,7 @@ Es la segunda vista y la que más datos combina (listado y lookup), con la cach�
 
 ## Decisiones que se resuelven en `plan.md`
 
-Son de implementación: cómo se encadena la carga (listado y después episodios), cómo el router distingue «no existe» de «falló», la estructura de ficheros y los datos de prueba para la paginación.
+Son de implementación: cómo se pide la carga en paralelo sin ruido en consola ante un id desconocido, cómo el router distingue «no existe» de «falló», la estructura de ficheros y los datos de prueba para la paginación.
 
 ## Fuera de alcance
 
