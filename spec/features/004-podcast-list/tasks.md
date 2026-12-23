@@ -17,11 +17,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## C. Hooks
 
-- [ ] Tests de `usePodcasts` (devuelve el listado desde la caché sin estado de carga).
-- [ ] Tests de `usePodcastFilter`: título, autor, mayúsculas, acentos, texto vacío, y el texto se conserva al remontar el consumidor.
-- [ ] Tests de `useResetFilterOnArrival`: vacía con PUSH/REPLACE y conserva con POP.
-- [ ] Implementar `usePodcasts`, `usePodcastFilter` y `useResetFilterOnArrival` (resolver la regla `react-hooks/set-state-in-effect` si salta, según el plan).
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `usePodcasts` (devuelve el listado desde la caché sin estado de carga).
+- [x] Tests de `usePodcastFilter`: título, autor, mayúsculas, acentos, texto vacío, y el texto se conserva al remontar el consumidor.
+- [x] Tests de `useResetFilterOnArrival`: vacía con PUSH/REPLACE y conserva con POP.
+- [x] Implementar `usePodcasts`, `usePodcastFilter` y `useResetFilterOnArrival` (resolver la regla `react-hooks/set-state-in-effect` si salta, según el plan).
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## D. Componentes de presentación
 
