@@ -52,14 +52,25 @@ La navegación es siempre en cliente (SPA, React Router) y las URLs son limpias,
 
 | Ruta                                     | Vista                                     |
 | ---------------------------------------- | ----------------------------------------- |
-| `/`                                      | Listado de podcasts                       |
+| `/`                                      | Listado de podcasts (top 100)             |
 | `/podcast/:podcastId`                    | Detalle de un podcast                     |
 | `/podcast/:podcastId/episode/:episodeId` | Detalle de un episodio                    |
 | cualquier otra                           | Página «Not found» con un botón `GO HOME` |
 
+Si falla la carga de una vista (por ejemplo, iTunes no responde) se muestra una página de error («Oops», con `GO HOME`) dentro del layout, con la cabecera visible, y el error se escribe en la consola con su mensaje y su traza. `GO HOME` vuelve a `/` y, como una consulta fallida no queda en caché, reintenta la descarga.
+
 El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derecha, un indicador aparece mientras una navegación espera datos y desaparece al terminar la transición.
 
-> El indicador refleja el estado real del router, así que no se ve en navegaciones que no esperan datos (las de esta versión, con placeholders). Será visible en cuanto las vistas carguen datos (feature 003 en adelante).
+> El indicador refleja el estado real del router. En la primera carga, mientras el listado se descarga, la cabecera se muestra con el indicador activo (`HydrateFallback`). Las vistas de detalle aún no cargan datos, así que en ellas no se ve (feature 005 en adelante).
+
+## Vista principal
+
+- **Datos:** el _loader_ de `/` garantiza que el top 100 está en la caché (`queryClient.query`, que respeta las 24 h) y la página lo lee con `useSuspenseQuery`, sin estado de carga propio.
+- **Filtro:** busca por título y autor, sin distinguir mayúsculas ni acentos (`tiesto` encuentra «Tiësto»), mientras se escribe. El texto vive en un **Context** (`PodcastFilterProvider`), así que se conserva al ir a un detalle y volver con el botón de atrás, y se vacía al volver por un enlace (título de la cabecera o `GO HOME`). Se descartó la URL (`?q=`) porque cada pulsación sería una navegación que revalida los _loaders_.
+- **Rejilla:** `auto-fill` con un ancho mínimo de tarjeta (`--card-min-width`, 13 rem): 4 columnas en el ancho máximo y 3, 2 y 1 al estrechar, sin desbordar.
+- **Estados:** listado vacío → «No data»; filtro sin coincidencias → «No podcasts match your search»; el contador marca 0 en ambos.
+- **Portadas:** `loading="lazy"`, `width`/`height` fijos (sin saltos de maquetación) y `alt=""` porque el título está al lado.
+- **Rendimiento del filtro:** medido en Chrome con el servidor de desarrollo (el caso más lento, con `StrictMode` y sin minimizar), cada pulsación se pinta en uno o dos fotogramas (14–35 ms contando dos `requestAnimationFrame`). No hace falta `useDeferredValue`; añadirlo solo complicaría el código.
 
 ## Configuración de la base
 
@@ -104,7 +115,7 @@ El enunciado pide que el listado y cada detalle se guarden en cliente y no se vu
 
 **Cuando algo falla**
 
-- Una petición fallida **no se reintenta ni se persiste**, y se escribe en consola con su mensaje y su traza (el enunciado no pide interfaz de error).
+- Una petición fallida **no se reintenta ni se persiste**, se escribe en consola con su mensaje y su traza y la vista muestra la página de error.
 - Si `localStorage` no está disponible, está lleno o un dato está corrupto, la app **sigue funcionando con la caché en memoria** y lo registra en consola. No hay desalojo de entradas por cuota: cada detalle de 200 episodios ocupa unos 250 KB y el límite de `localStorage` ronda los 5 MB, así que caben unas dos decenas; no es un flujo habitual y no justifica la complejidad.
 
 **Limitaciones conocidas**

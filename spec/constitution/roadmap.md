@@ -27,25 +27,9 @@
 1. **001 · project-setup** (`v0.1.0`): scaffold Vite, React 19 y TypeScript estricto (TS 7 + alias TS 6 para el lint), ESLint con regla de capas hexagonales, Prettier, Vitest, RTL, MSW, Playwright, CI, commitlint, template de PR y protección de ramas.
 2. **002 · app-shell-routing** (`v0.2.0`): React Router 8 con URLs limpias, cabecera con título-enlace, indicador de navegación (`useIsNavigating`), página «Not found», `basename` desde `VITE_BASE_PATH`/`BASE_URL` y tests unitarios, de integración y E2E de la navegación.
 3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y funciones puras (`filterPodcasts`, `buildPodcastDetail`, `findEpisode`), adaptador de iTunes con validación de las respuestas, repositorio inyectado por Context y caché de 24 h con TanStack Query persistida por consulta en `localStorage` (sin proxy ni desalojo por cuota), con tests unitarios y de integración con reloj controlado.
+4. **004 · podcast-list** (`v0.4.0`): vista principal con tarjetas, rejilla `auto-fill`, filtro inmediato (título y autor, sin mayúsculas ni acentos) cuyo texto vive en un Context, contador de resultados, estados «No data» y sin coincidencias, loader con `HydrateFallback`, página de error dentro del layout y tests unitarios, de integración y E2E.
 
 ## Siguiente 🔜
-
-4. **004 · podcast-list** (`v0.4.0`): vista principal.
-   - **Componentes:**
-     - `PodcastCard`
-     - `PodcastGrid`
-     - `FilterInput`
-     - `ResultsBadge`
-     - `PodcastListPage` (solo ensambla)
-   - **Hooks:** `usePodcasts`, `usePodcastFilter`.
-   - **Tests unitarios:**
-     - `PodcastCard`: título, autor y enlace.
-     - `FilterInput`: eventos de escritura.
-     - `ResultsBadge`: contador.
-     - `usePodcastFilter`: filtra por título y autor, sin distinguir mayúsculas.
-   - **Test de integración:** se cargan 100 tarjetas, el filtro es inmediato y el contador se actualiza.
-
-## Backlog ordenado 📋
 
 5. **005 · podcast-detail** (`v0.5.0`): detalle de podcast.
    - **Componentes:**
