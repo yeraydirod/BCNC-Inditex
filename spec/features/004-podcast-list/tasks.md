@@ -4,9 +4,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## A. Páginas genéricas (`shared/ui`)
 
-- [ ] Tests de `EmptyState` (muestra el mensaje recibido) y de `ErrorPage` (titular, mensaje y enlace `GO HOME` a `/`).
-- [ ] Implementar `EmptyState` y `ErrorPage` con CSS Modules y variables de `tokens.css`.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `EmptyState` (muestra el mensaje recibido) y de `ErrorPage` (titular, mensaje y enlace `GO HOME` a `/`).
+- [x] Implementar `EmptyState` y `ErrorPage` con CSS Modules y variables de `tokens.css`.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## B. Estado del filtro (Context)
 
