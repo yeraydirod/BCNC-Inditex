@@ -1,6 +1,6 @@
 # 003 · podcasts-data-layer
 
-**Estado:** aprobado
+**Estado:** implementado ✅ (v0.3.0)
 
 ## Qué hace
 
@@ -61,9 +61,9 @@ El enunciado exige que el listado y cada detalle se guarden en cliente y no se v
 - [x] Si la escritura en `localStorage` falla, o este no está disponible, o los datos guardados están corruptos, la aplicación sigue funcionando con la caché en memoria, sin romperse, y lo registra en consola.
 - [x] La implementación del repositorio se inyecta por Context, de modo que los tests de las vistas pueden sustituirla.
 - [x] Cada pieza (mappers, casos de uso, cliente HTTP, repositorio y configuración del `QueryClient`) tiene su test unitario, y hay un test de integración del flujo completo (repositorio, TanStack Query y persistencia con MSW) que demuestra el comportamiento de 24 h con un reloj controlado.
-- [ ] Cobertura por encima del 80 %, consola limpia, y `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` pasan, con la CI de la PR en verde.
+- [x] Cobertura por encima del 80 %, consola limpia, y `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` pasan, con la CI de la PR en verde.
 - [x] `AGENTS.md`, `tech-stack.md` y `roadmap.md` reflejan TanStack Query en lugar de SWR.
-- [ ] Esta feature se cierra con la release `v0.3.0` (tag en `main`).
+- [x] Esta feature se cierra con la release `v0.3.0` (tag en `main`).
 
 ## Decisiones que se resuelven en `plan.md`
 
