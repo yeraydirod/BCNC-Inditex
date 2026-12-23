@@ -23,10 +23,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## C. Detalles del episodio y hook
 
-- [ ] Tests e implementación de `EpisodeDetails`: `h1` con el título, descripción saneada con `pre-line`, reproductor y aviso «No audio available for this episode» sin URL de audio.
-- [ ] Tests e implementación de `useEpisode`: devuelve podcast y episodio desde la caché sin peticiones y lanza `EpisodeNotFoundError` si no está.
-- [ ] CSS Modules con variables de `tokens.css` (añadir las que falten), tarjeta como en el mockup y `overflow-wrap: anywhere`.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests e implementación de `EpisodeDetails`: `h1` con el título, descripción saneada con `pre-line`, reproductor y aviso «No audio available for this episode» sin URL de audio.
+- [x] Tests e implementación de `useEpisode`: devuelve podcast y episodio desde la caché sin peticiones y lanza `EpisodeNotFoundError` si no está.
+- [x] CSS Modules con variables de `tokens.css` (añadir las que falten), tarjeta como en el mockup y `overflow-wrap: anywhere`.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## D. Loader, página y rutas
 
