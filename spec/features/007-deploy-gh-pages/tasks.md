@@ -11,13 +11,13 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## B. E2E con prefijo
 
-- [ ] Segundo `webServer` en `playwright.config.ts`: compila con `VITE_BASE_PATH=/BCNC-Inditex/` en `dist-pages` y lo sirve en el puerto 4174.
-- [ ] Proyectos `chrome` (ignora `e2e/pages/`) y `chrome-pages` (solo `e2e/pages/`, con `baseURL` bajo el prefijo).
-- [ ] `e2e/pages/base-path.spec.ts`: portada con scripts, CSS y enlaces bajo el prefijo.
-- [ ] Navegación en cliente sin recargar el documento y sin `#` en las URLs.
-- [ ] Enlaces directos a un podcast y a un episodio, y URL desconocida bajo el prefijo → «Not found».
-- [ ] `404.html` idéntico a `index.html` y consola limpia en todos los casos.
-- [ ] Ejecutar `npm run test:e2e` (17 existentes más los nuevos), varias veces para descartar inestabilidad.
+- [x] Segundo `webServer` en `playwright.config.ts`: compila con `VITE_BASE_PATH=/BCNC-Inditex/` en `dist-pages` y lo sirve en el puerto 4174.
+- [x] Proyectos `chrome` (ignora `e2e/pages/`) y `chrome-pages` (solo `e2e/pages/`, con `baseURL` bajo el prefijo).
+- [x] `e2e/pages/base-path.spec.ts`: portada con scripts, CSS y enlaces bajo el prefijo.
+- [x] Navegación en cliente sin recargar el documento y sin `#` en las URLs.
+- [x] Enlaces directos a un podcast y a un episodio, y URL desconocida bajo el prefijo → «Not found».
+- [x] `404.html` idéntico a `index.html` y consola limpia en todos los casos.
+- [x] Ejecutar `npm run test:e2e` (17 existentes más los nuevos), varias veces para descartar inestabilidad.
 
 ## C. Workflow de despliegue
 
