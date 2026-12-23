@@ -1,6 +1,6 @@
 # 006 · episode-detail
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
@@ -41,14 +41,20 @@ Cierra el flujo de navegación (listado → podcast → episodio → de vuelta a
 - [ ] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
 - [ ] Esta feature se cierra con la release `v0.6.0` (tag en `main`).
 
-## Decisiones abiertas (a cerrar con el autor antes del plan)
+## Decisiones tomadas (con el autor)
 
-1. **Qué título va en la sección principal.** El texto del enunciado dice «el título del podcast», pero el mockup muestra el del **episodio** («Wilco - Magnetized»), y el podcast ya aparece en la barra lateral. Se propone mostrar el título del episodio como `h1`.
-2. **Qué hacer con un episodio que no está en los 200 descargados.** El servicio no admite `offset`, así que un episodio antiguo de un podcast con más de 200 no se puede abrir. Se propone tratarlo como «Not found», igual que un id inventado, en lugar de inventar una petición que la API no permite.
-3. **Episodio sin URL de audio.** Se propone mostrar un mensaje breve («No audio available for this episode») en lugar de un reproductor vacío.
-4. **Qué HTML se permite en la descripción.** Se propone una **lista permitida estricta**: párrafos, saltos, enlaces, negrita, cursiva, subrayado, listas, citas, código y títulos. Sin imágenes, `iframe`, formularios ni estilos: así se evita el rastreo con píxeles de seguimiento y se mantiene el diseño. La alternativa es el perfil por defecto de DOMPurify, más permisivo (permite imágenes, por ejemplo).
-5. **Dependencia nueva.** DOMPurify ya está previsto en la constitución. Se propone fijarlo con **versión exacta** (sin `^`, como el resto) y comprobar que sus tipos vienen incluidos; no se añade ningún otro paquete.
-6. **Descripciones en texto plano con saltos de línea.** Algunas descripciones no traen etiquetas, solo `\n`. Se propone respetar esos saltos con CSS (`white-space: pre-line`) para que no se junten los párrafos, y comprobar con datos reales que no duplica los espacios cuando sí hay HTML.
+| Tema                                  | Decisión                                                                                                                                                 |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Título de la sección principal        | El del **episodio**, como `h1` (el mockup lo muestra así y el podcast ya está en la barra lateral).                                                      |
+| Episodio fuera de los 200 descargados | «Not found», igual que un id inventado (la API no admite `offset`).                                                                                      |
+| Episodio sin URL de audio             | Mensaje breve («No audio available for this episode») en lugar del reproductor.                                                                          |
+| HTML permitido en la descripción      | Lista estricta: párrafos, saltos, enlaces, negrita, cursiva, subrayado, listas, citas, código y títulos. Sin imágenes, `iframe`, formularios ni estilos. |
+| Dependencia                           | DOMPurify con **versión exacta** (sin `^`); ningún otro paquete.                                                                                         |
+| Descripciones en texto plano          | Se respetan los saltos de línea con `white-space: pre-line`, comprobado con datos reales.                                                                |
+
+## Decisiones que se resuelven en `plan.md`
+
+Son de implementación: la política exacta de saneado (etiquetas, atributos y URLs permitidas), cómo se reutiliza el loader de la 005, qué página muestra «Not found» cuando el error sale del render y la estructura de ficheros.
 
 ## Fuera de alcance
 
