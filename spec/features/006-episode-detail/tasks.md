@@ -15,11 +15,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## B. Reproductor, layout y errores de dominio
 
-- [ ] Tests e implementación de `AudioPlayer` (`<audio controls preload="none">`, `src` correcta y etiqueta accesible).
-- [ ] Tests e implementación de `SidebarLayout` (barra lateral y contenido) y refactor de `PodcastDetailPage` para usarlo, sin cambiar su comportamiento.
-- [ ] Tests e implementación de `EpisodeNotFoundError` en `domain`.
-- [ ] Ampliar `RouteErrorBoundary`: 404, `PodcastNotFoundError` y `EpisodeNotFoundError` → `NotFoundPage`; el resto → `ErrorPage`.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan (incluidos los tests de la 005).
+- [x] Tests e implementación de `AudioPlayer` (`<audio controls preload="none">`, `src` correcta y etiqueta accesible).
+- [x] Tests e implementación de `SidebarLayout` (barra lateral y contenido) y refactor de `PodcastDetailPage` para usarlo, sin cambiar su comportamiento.
+- [x] Tests e implementación de `EpisodeNotFoundError` en `domain`.
+- [x] Ampliar `RouteErrorBoundary`: 404, `PodcastNotFoundError` y `EpisodeNotFoundError` → `NotFoundPage`; el resto → `ErrorPage`.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan (incluidos los tests de la 005).
 
 ## C. Detalles del episodio y hook
 

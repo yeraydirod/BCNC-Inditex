@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { EpisodeNotFoundError, PodcastNotFoundError } from '@/modules/podcasts/domain/errors';
 import { renderRoutes } from '@tests/utils/renderWithRouter';
 import { RouteErrorBoundary } from './RouteErrorBoundary';
 
@@ -38,5 +39,16 @@ describe('RouteErrorBoundary', () => {
     });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Oops' })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['a podcast', new PodcastNotFoundError('1')],
+    ['an episode', new EpisodeNotFoundError('1', '2')],
+  ])('shows "Not found" when %s does not exist', async (_name, error) => {
+    renderFailing(() => {
+      throw error;
+    });
+
+    expect(await screen.findByRole('heading', { level: 1, name: '404' })).toBeInTheDocument();
   });
 });
