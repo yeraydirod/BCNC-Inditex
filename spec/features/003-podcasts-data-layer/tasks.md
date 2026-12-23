@@ -12,17 +12,17 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## B. Dominio
 
-- [ ] Implementar `podcast.ts` (`Podcast`, `Episode`, `PodcastEpisodes`, `PodcastDetail`), `podcastRepository.ts` (puerto) y `errors.ts` (`PodcastNotFoundError`).
-- [ ] Test de `PodcastNotFoundError` (mensaje con el id y `instanceof`).
-- [ ] Verificar que la regla de capas impide que `domain` importe cualquier cosa externa.
+- [x] Implementar `podcast.ts` (`Podcast`, `Episode`, `PodcastEpisodes`, `PodcastDetail`), `podcastRepository.ts` (puerto) y `errors.ts` (`PodcastNotFoundError`).
+- [x] Test de `PodcastNotFoundError` (mensaje con el id y `instanceof`).
+- [x] Verificar que la regla de capas impide que `domain` importe cualquier cosa externa.
 
 ## C. Aplicación (funciones puras)
 
-- [ ] Tests de `filterPodcasts`: título, autor, mayúsculas, acentos («tiesto» encuentra «Tiësto»), cadena vacía y sin coincidencias.
-- [ ] Implementar `filterPodcasts` con su normalización de texto.
-- [ ] Tests de `buildPodcastDetail`: combina la entrada del listado con los episodios (descripción, `largeImageUrl` con respaldo, `episodeCount`) y lanza `PodcastNotFoundError` si el podcast no está en el listado.
-- [ ] Implementar `buildPodcastDetail`.
-- [ ] Tests e implementación de `findEpisode` (encontrado y no encontrado).
+- [x] Tests de `filterPodcasts`: título, autor, mayúsculas, acentos («tiesto» encuentra «Tiësto»), cadena vacía y sin coincidencias.
+- [x] Implementar `filterPodcasts` con su normalización de texto.
+- [x] Tests de `buildPodcastDetail`: combina la entrada del listado con los episodios (descripción, `largeImageUrl` con respaldo, `episodeCount`) y lanza `PodcastNotFoundError` si el podcast no está en el listado.
+- [x] Implementar `buildPodcastDetail`.
+- [x] Tests e implementación de `findEpisode` (encontrado y no encontrado).
 
 ## D. Cliente HTTP
 
