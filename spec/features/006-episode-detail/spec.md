@@ -39,7 +39,7 @@ Cierra el flujo de navegación (listado → podcast → episodio → de vuelta a
 - [x] El flujo listado → podcast → episodio → podcast (por la barra lateral) funciona sin recargar el documento y sin peticiones repetidas gracias a la caché.
 - [x] Cada componente, hook y función pura tiene su test unitario y la vista un test de integración con MSW; hay E2E del flujo y del saneado en el navegador real.
 - [x] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
-- [ ] Esta feature se cierra con la release `v0.6.0` (tag en `main`).
+- [x] Esta feature se cierra con la release `v0.6.0` (tag en `main`).
 
 ## Decisiones tomadas (con el autor)
 
