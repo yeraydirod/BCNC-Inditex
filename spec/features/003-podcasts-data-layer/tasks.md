@@ -26,21 +26,21 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## D. Cliente HTTP
 
-- [ ] Tests de `httpClient`: devuelve el JSON, lanza `HttpError` con el estado y la URL ante un error HTTP, y un error descriptivo si el cuerpo no es JSON.
-- [ ] Implementar `src/shared/infrastructure/httpClient.ts` con el `fetch` inyectable.
+- [x] Tests de `httpClient`: devuelve el JSON, lanza `HttpError` con el estado y la URL ante un error HTTP, y un error descriptivo si el cuerpo no es JSON.
+- [x] Implementar `src/shared/infrastructure/httpClient.ts` con el `fetch` inyectable.
 
 ## E. Mappers y guards de iTunes
 
-- [ ] Crear `urls.ts` y `dto.ts` (tipos de las respuestas externas).
-- [ ] Tests de `guards` y `mapTopPodcasts`: 100 podcasts desde la fixture real (id, título, autor, imagen de 170 px elegida por `height`, descripción) y errores descriptivos ante formas inesperadas (sin `feed.entry`, entrada sin id, etc.).
-- [ ] Implementar `guards.ts`, `UnexpectedResponseError.ts` y `mapTopPodcasts` en `mappers.ts`.
-- [ ] Tests de `mapPodcastEpisodes`: episodios desde la fixture real, `episodeCount` desde `trackCount`, y tolerancia a la ausencia de duración, de audio y de descripción; error si `results` no es una lista o el primer resultado no es un podcast.
-- [ ] Implementar `mapPodcastEpisodes`.
+- [x] Crear `urls.ts`. Se descarta `dto.ts`: los guards leen cada campo y devuelven ya el tipo validado, así que una interfaz de DTO duplicaría la forma sin validar nada.
+- [x] Tests de `guards` y `mapTopPodcasts`: 100 podcasts desde la fixture real (id, título, autor, imagen de 170 px elegida por `height`, descripción) y errores descriptivos ante formas inesperadas (sin `feed.entry`, entrada sin id, etc.).
+- [x] Implementar `guards.ts`, `UnexpectedResponseError.ts` y `mapTopPodcasts` en `mappers.ts`.
+- [x] Tests de `mapPodcastEpisodes`: episodios desde la fixture real, `episodeCount` desde `trackCount`, y tolerancia a la ausencia de duración, de audio y de descripción; error si `results` no es una lista o el primer resultado no es un podcast.
+- [x] Implementar `mapPodcastEpisodes`.
 
 ## F. Repositorio iTunes
 
-- [ ] Tests con un `httpClient` falso: pide el listado y el lookup (`limit=200`, id con `encodeURIComponent`), mapea el resultado y lanza `PodcastNotFoundError` con `resultCount: 0`.
-- [ ] Implementar `createItunesPodcastRepository(http)`.
+- [x] Tests con un `httpClient` falso: pide el listado y el lookup (`limit=200`) y mapea el resultado; con un lookup vacío propaga `PodcastNotFoundError` (que lanza `mapPodcastEpisodes`). La codificación del id se prueba en `urls.test.ts`.
+- [x] Implementar `createItunesPodcastRepository(http)`.
 
 ## G. Almacenamiento y persister
 

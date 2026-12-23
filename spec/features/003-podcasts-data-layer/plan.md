@@ -49,7 +49,6 @@ src/
 │   │   └── findEpisode.ts        busca un episodio dentro de los de un podcast
 │   ├── infrastructure/itunes/
 │   │   ├── urls.ts               URLs de iTunes (listado y lookup)
-│   │   ├── dto.ts                tipos de las respuestas externas
 │   │   ├── guards.ts             comprobaciones de forma (`isRecord`, `readString`…)
 │   │   ├── mappers.ts            mapTopPodcasts, mapPodcastEpisodes → dominio
 │   │   ├── UnexpectedResponseError.ts
@@ -92,7 +91,7 @@ Orden de trabajo: test primero (rojo) → implementación (verde) en cada pieza.
 3. **Aplicación** — `filterPodcasts` (con normalización: minúsculas y `normalize('NFD')` sin marcas), `buildPodcastDetail`, `findEpisode`; tests con datos mínimos.
 4. **Cliente HTTP** — `shared/infrastructure/httpClient.ts`: error de estado HTTP con mensaje descriptivo, error si el cuerpo no es JSON.
 5. **Mappers y guards** — a partir de las fixtures reales y de variantes rotas (sin duración, sin `results`, primer resultado que no es un podcast, episodio sin id); lanzan `UnexpectedResponseError` con el campo que falla.
-6. **Repositorio iTunes** — `createItunesPodcastRepository(http)`: pide el listado y el lookup (`limit=200`, id con `encodeURIComponent`) y mapea; `resultCount: 0` lanza `PodcastNotFoundError`.
+6. **Repositorio iTunes** — `createItunesPodcastRepository(http)`: pide el listado y el lookup (`limit=200`, id con `encodeURIComponent`) y mapea; un lookup sin resultados lanza `PodcastNotFoundError` desde `mapPodcastEpisodes`.
 7. **Almacenamiento y persister** — `cacheConfig.ts`, `localStorageAdapter.ts` (acceso seguro, que puede lanzar `SecurityError` o ser `null`; `entries()` filtrando por prefijo; `setItem` que registra el fallo con `console.error` y no lo propaga) y `queryPersister.ts` (con `deserialize` que registra el dato corrupto y relanza, para que el persister lo descarte).
 8. **`QueryClient` de la app** — `createAppQueryClient`: `staleTime` y `gcTime` de 24 h, `retry: false`, sin revalidación al enfocar ni al reconectar, `persister` por defecto y `QueryCache.onError` que escribe el mensaje y la traza con `console.error`.
 9. **Contexto y consultas** — `PodcastRepositoryContext` y `podcastQueries` (claves `['podcasts', 'top']` y `['podcasts', 'episodes', id]`).
