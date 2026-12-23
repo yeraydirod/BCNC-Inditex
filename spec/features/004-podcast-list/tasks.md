@@ -51,11 +51,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## G. Integración
 
-- [ ] Crear `tests/utils/renderApp.tsx` (rutas reales y proveedores con `createAppDependencies(null)`).
-- [ ] `tests/integration/podcast-list.test.tsx`: 100 tarjetas con enlaces correctos; filtro inmediato por título y autor con contador; «tiesto» encuentra «Tiësto»; listado vacío → «No data»; sin coincidencias → mensaje y contador 0.
-- [ ] Integración de errores: un 500 muestra `ErrorPage` con cabecera, registra el error una sola vez y `GO HOME` reintenta.
-- [ ] Integración de navegación: el filtro se conserva con «atrás» y se vacía al volver por el título; el indicador está activo mientras se retiene la respuesta; la segunda visita no hace peticiones.
-- [ ] Verificar: `lint`, `typecheck` y `test:coverage` pasan.
+- [x] Crear `tests/utils/renderApp.tsx` (rutas reales y proveedores con `createAppDependencies(null)`).
+- [x] `tests/integration/podcast-list.test.tsx`: 100 tarjetas con enlaces correctos; filtro inmediato por título y autor con contador; «tiesto» encuentra «Tiësto»; listado vacío → «No data»; sin coincidencias → mensaje y contador 0.
+- [x] Integración de errores: un 500 muestra `ErrorPage` con cabecera, registra el error una sola vez y `GO HOME` reintenta.
+- [x] Integración de navegación: el filtro se conserva con «atrás» y se vacía al volver por el título; el indicador está activo mientras se retiene la respuesta; la segunda visita no hace peticiones.
+- [x] Verificar: `lint`, `typecheck` y `test:coverage` pasan.
 
 ## H. E2E (Playwright)
 
