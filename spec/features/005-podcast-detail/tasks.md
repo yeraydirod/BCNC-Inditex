@@ -21,12 +21,12 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## C. Componentes de presentación
 
-- [ ] Tests e implementación de `EpisodeCount` («Episodes: N»).
-- [ ] Tests e implementación de `PodcastSidebar`: portada con `alt` vacío, título, «by autor» y descripción, y enlaces solo si recibe `linkTo`.
-- [ ] Tests e implementación de `EpisodeRow` (título enlazado al episodio, fecha y duración formateadas) y `EpisodeTable` (cabeceras `th scope="col"` y filas).
-- [ ] Tests e implementación de `Pagination`: `nav` etiquetada, página actual con `aria-current`, extremos deshabilitados con `aria-disabled`, enlaces con `?page=` y sin render con una sola página.
-- [ ] CSS Modules con variables de `tokens.css` (añadir las que falten) y maquetación a dos columnas que se apilan.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests e implementación de `EpisodeCount` («Episodes: N»).
+- [x] Tests e implementación de `PodcastSidebar`: portada con `alt` vacío, título, «by autor» y descripción, y enlaces solo si recibe `linkTo`.
+- [x] Tests e implementación de `EpisodeRow` (título enlazado al episodio, fecha y duración formateadas) y `EpisodeTable` (cabeceras `th scope="col"` y filas).
+- [x] Tests e implementación de `Pagination`: `nav` etiquetada, página actual con `aria-current`, extremos deshabilitados con `aria-disabled`, enlaces con `?page=` y sin render con una sola página.
+- [x] CSS Modules con variables de `tokens.css` (añadir las que falten) y maquetación a dos columnas que se apilan.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## D. Caché, loader y errores
 
