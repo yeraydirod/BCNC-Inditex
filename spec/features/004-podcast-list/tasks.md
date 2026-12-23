@@ -10,10 +10,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## B. Estado del filtro (Context)
 
-- [ ] Tests del proveedor y del hook de estado: valor inicial vacío, actualización, y error claro fuera del proveedor.
-- [ ] Implementar `podcastFilterContext.ts`, `PodcastFilterProvider.tsx` y `usePodcastFilterState.ts`.
-- [ ] Añadir el proveedor a `AppProviders` y adaptar su test.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests del proveedor y del hook de estado: valor inicial vacío, actualización, y error claro fuera del proveedor.
+- [x] Implementar `podcastFilterContext.ts`, `PodcastFilterProvider.tsx` y `usePodcastFilterState.ts`.
+- [x] Añadir el proveedor a `AppProviders` y adaptar su test.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## C. Hooks
 
