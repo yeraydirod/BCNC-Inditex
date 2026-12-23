@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import { EpisodeCount } from '@/modules/podcasts/ui/components/EpisodeCount';
 import { EpisodeTable } from '@/modules/podcasts/ui/components/EpisodeTable';
 import { Pagination } from '@/modules/podcasts/ui/components/Pagination';
+import { SidebarLayout } from '@/modules/podcasts/ui/components/SidebarLayout';
 import { PodcastSidebar } from '@/modules/podcasts/ui/components/PodcastSidebar';
 import { usePagination } from '@/modules/podcasts/ui/hooks/usePagination';
 import { usePodcastDetail } from '@/modules/podcasts/ui/hooks/usePodcastDetail';
@@ -18,10 +19,9 @@ export function PodcastDetailPage() {
   useScrollIntoViewOnChange(mainRef, page);
 
   return (
-    <div className={styles.layout}>
-      <h1 className={styles.heading}>{podcast.title}</h1>
-      <PodcastSidebar podcast={podcast} />
+    <SidebarLayout sidebar={<PodcastSidebar podcast={podcast} />}>
       <div className={styles.main} ref={mainRef}>
+        <h1 className={styles.heading}>{podcast.title}</h1>
         <EpisodeCount count={podcast.episodeCount} />
         <EpisodeTable podcastId={podcast.id} episodes={pageItems} />
         {podcast.episodes.length < podcast.episodeCount && (
@@ -29,6 +29,6 @@ export function PodcastDetailPage() {
         )}
         <Pagination page={page} pageCount={pageCount} hrefFor={hrefFor} />
       </div>
-    </div>
+    </SidebarLayout>
   );
 }

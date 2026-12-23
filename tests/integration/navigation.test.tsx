@@ -41,7 +41,7 @@ describe('navigation (real routes)', () => {
   it.each([
     ['/', 'Podcasts'],
     [PODCAST.href, PODCAST.title],
-    ['/podcast/123/episode/456', 'Episode detail'],
+    [`${PODCAST.href}/episode/${EPISODE_LINK.id}`, EPISODE_LINK.name],
   ])('renders %s inside the application layout', async (path, title) => {
     renderApp({ initialEntries: [path] });
 
@@ -60,10 +60,10 @@ describe('navigation (real routes)', () => {
     expect(router.state.location.pathname).toBe(PODCAST.href);
 
     await user.click(screen.getByRole('link', { name: EPISODE_LINK.name }));
-    expect(await findHeading('Episode detail')).toBeInTheDocument();
+    expect(await findHeading(EPISODE_LINK.name)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(`${PODCAST.href}/episode/${EPISODE_LINK.id}`);
 
-    await user.click(screen.getByRole('link', { name: /back to the podcast/i }));
+    await user.click(screen.getByRole('link', { name: new RegExp(PODCAST.title, 'i') }));
     expect(await findHeading(PODCAST.title)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Podcaster' }));
@@ -98,7 +98,7 @@ describe('navigation (real routes)', () => {
 
     await user.click(screen.getByRole('link', { name: EPISODE_LINK.name }));
 
-    expect(await findHeading('Episode detail')).toBeInTheDocument();
+    expect(await findHeading(EPISODE_LINK.name)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(
       `/BCNC-Inditex${PODCAST.href}/episode/${EPISODE_LINK.id}`,
     );

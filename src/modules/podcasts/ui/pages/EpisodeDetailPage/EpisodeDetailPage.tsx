@@ -1,18 +1,17 @@
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { EpisodeDetails } from '@/modules/podcasts/ui/components/EpisodeDetails';
+import { PodcastSidebar } from '@/modules/podcasts/ui/components/PodcastSidebar';
+import { SidebarLayout } from '@/modules/podcasts/ui/components/SidebarLayout';
+import { useEpisode } from '@/modules/podcasts/ui/hooks/useEpisode';
 
-/** Placeholder until feature 006 renders the episode description and the audio player. */
+/** The episode view. It only assembles the linked podcast sidebar and the episode card. */
 export function EpisodeDetailPage() {
-  const { podcastId, episodeId } = useParams<'podcastId' | 'episodeId'>();
+  const { podcastId = '', episodeId = '' } = useParams<'podcastId' | 'episodeId'>();
+  const { podcast, episode } = useEpisode(podcastId, episodeId);
 
   return (
-    <section>
-      <h1>Episode detail</h1>
-      <p>Podcast ID: {podcastId}</p>
-      <p>Episode ID: {episodeId}</p>
-      {/* Provisional link (two URL segments up): replaced by the real sidebar links. */}
-      <Link to="../.." relative="path">
-        Back to the podcast
-      </Link>
-    </section>
+    <SidebarLayout sidebar={<PodcastSidebar podcast={podcast} linkTo={`/podcast/${podcast.id}`} />}>
+      <EpisodeDetails episode={episode} />
+    </SidebarLayout>
   );
 }

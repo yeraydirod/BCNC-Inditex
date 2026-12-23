@@ -17,7 +17,7 @@ test('navigating between views never reloads the document', async ({ page }) => 
 
   await page.getByRole('link', { name: FIRST_EPISODE.title }).click();
   await expect(page).toHaveURL(`/podcast/${PODCAST.id}/episode/${FIRST_EPISODE.id}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Episode detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: FIRST_EPISODE.title })).toBeVisible();
 
   await page.getByRole('link', { name: 'Podcaster' }).click();
   await expect(page).toHaveURL('/');
@@ -30,12 +30,12 @@ test('navigating between views never reloads the document', async ({ page }) => 
 
 test('a deep link opens directly on its view', async ({ page }) => {
   const problems = collectConsoleProblems(page);
+  await mockItunes(page);
 
-  await page.goto('/podcast/123/episode/456');
+  await page.goto(`/podcast/${PODCAST.id}/episode/${FIRST_EPISODE.id}`);
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Episode detail' })).toBeVisible();
-  await expect(page.getByText('Podcast ID: 123')).toBeVisible();
-  await expect(page.getByText('Episode ID: 456')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: FIRST_EPISODE.title })).toBeVisible();
+  await expect(page.getByRole('complementary')).toContainText(PODCAST.title);
   expect(problems).toEqual([]);
 });
 

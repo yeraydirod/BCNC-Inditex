@@ -29,21 +29,10 @@
 3. **003 · podcasts-data-layer** (`v0.3.0`): dominio y funciones puras (`filterPodcasts`, `buildPodcastDetail`, `findEpisode`), adaptador de iTunes con validación de las respuestas, repositorio inyectado por Context y caché de 24 h con TanStack Query persistida por consulta en `localStorage` (sin proxy ni desalojo por cuota), con tests unitarios y de integración con reloj controlado.
 4. **004 · podcast-list** (`v0.4.0`): vista principal con tarjetas, rejilla `auto-fill`, filtro inmediato (título y autor, sin mayúsculas ni acentos) cuyo texto vive en un Context, contador de resultados, estados «No data» y sin coincidencias, loader con `HydrateFallback`, página de error dentro del layout y tests unitarios, de integración y E2E.
 5. **005 · podcast-detail** (`v0.5.0`): detalle de podcast con barra lateral reutilizable, «Episodes: N», tabla de episodios (fecha y duración con formateadores puros en UTC), paginación en cliente de 20 en 20 con `?page=N`, carga en paralelo del listado y los episodios, 404 «Not found» para ids desconocidos (`RouteErrorBoundary`) y tests unitarios, de integración y E2E.
+6. **006 · episode-detail** (`v0.6.0`): detalle de episodio con la barra lateral enlazada al podcast, descripción en HTML interpretado y saneada con DOMPurify (`sanitizeHtml`/`SafeHtml`, lista cerrada de etiquetas y URL), reproductor `<audio>` nativo, «Not found» también para errores de dominio y tests unitarios, de integración (con ataques) y E2E.
 
 ## Siguiente 🔜
 
-6. **006 · episode-detail** (`v0.6.0`): detalle de episodio.
-   - **Componentes:**
-     - `PodcastSidebar` (reutilizado)
-     - `EpisodeDetails`
-     - `SafeHtml` (DOMPurify)
-     - `AudioPlayer`
-     - `EpisodeDetailPage`
-   - **Hooks:** `useEpisode`.
-   - **Tests unitarios:**
-     - `SafeHtml`: interpreta el HTML y elimina scripts y handlers.
-     - `AudioPlayer`: renderiza `<audio controls>` con la `src` correcta.
-   - **Test de integración:** se muestran la descripción y el reproductor, y los enlaces de la barra lateral vuelven al podcast.
 7. **007 · deploy-gh-pages** (`v0.7.0`): workflow de despliegue en GitHub Pages con fallback `404.html` y `basename` de producción.
    - **Tests:** un smoke test E2E sobre el build de producción.
 8. **008 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
