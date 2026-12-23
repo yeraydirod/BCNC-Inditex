@@ -28,8 +28,8 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## D. Documentación
 
-- [ ] README: sección «Despliegue» (cómo se publica, configuración de Pages y del _environment_, probar el prefijo en local y limitación del `404.html`).
-- [ ] Actualizar `.env.example`, `AGENTS.md` y la constitución solo si algo cambia.
+- [x] README: sección «Despliegue» (cómo se publica, configuración de Pages y del _environment_, probar el prefijo en local y limitación del `404.html`).
+- [x] Actualizar `.env.example`, `AGENTS.md` y la constitución solo si algo cambia.
 
 ## E. Verificación local y PR
 
