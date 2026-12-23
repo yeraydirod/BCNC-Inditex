@@ -1,6 +1,6 @@
 # 004 · podcast-list
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** implementado ✅ (v0.4.0)
 
 ## Qué hace
 
@@ -29,22 +29,22 @@ Es la primera pantalla con contenido y la que más pesa en la valoración (crite
 
 ## Criterios de aceptación
 
-- [ ] `/` muestra los 100 podcasts del listado, cada uno con portada, título y autor, y la tarjeta entera enlaza a `/podcast/:podcastId`.
-- [ ] El contador muestra el número de podcasts visibles y se actualiza con cada pulsación.
-- [ ] El filtro reacciona mientras se escribe, busca por título y por autor, y no distingue mayúsculas ni acentos («tiesto» encuentra «Tiësto»).
-- [ ] Con el filtro vacío vuelven a verse los 100 y el contador marca 100.
-- [ ] El estilo se ajusta al mockup (insignia azul, campo de texto, tarjetas con la portada redonda sobresaliendo, título en mayúsculas y «Author: …») y usa solo las variables de `tokens.css`.
-- [ ] La rejilla es de 4 columnas en el ancho máximo del contenido y, al estrechar, pasa a 3, 2 y 1 columnas porque cada tarjeta tiene un ancho mínimo legible (`auto-fill`), sin desbordar.
-- [ ] Es accesible: el campo tiene etiqueta, el contador se anuncia a los lectores de pantalla, las tarjetas se recorren con el teclado y las portadas tienen `alt` vacío porque el título está al lado.
-- [ ] Las portadas se cargan de forma diferida (`loading="lazy"`) y tienen dimensiones fijas, de modo que la página no salta al cargarlas.
-- [ ] Mientras se descarga el listado el indicador de la cabecera está visible, y desaparece al terminar.
-- [ ] Un fallo al descargar el listado se escribe en la consola con su mensaje y su traza y muestra la página de error (con cabecera y botón `GO HOME`), sin pantallas rotas del router.
-- [ ] Un listado vacío muestra el mensaje «No data» y un filtro sin coincidencias muestra un mensaje de «sin resultados»; el contador marca 0 en ambos casos.
-- [ ] El texto del filtro se conserva al ir a un detalle y volver con el botón de atrás del navegador.
-- [ ] Cada componente y hook tiene su test unitario y la vista completa un test de integración con MSW (100 tarjetas, filtro inmediato, contador, enlaces).
-- [ ] Los tests de integración y E2E de navegación de la 002 recorren la lista real en lugar del enlace provisional.
-- [ ] Cobertura por encima del 80 %, consola limpia en `dev` y producción, y `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` pasan, con la CI de la PR en verde.
-- [ ] Esta feature se cierra con la release `v0.4.0` (tag en `main`).
+- [x] `/` muestra los 100 podcasts del listado, cada uno con portada, título y autor, y la tarjeta entera enlaza a `/podcast/:podcastId`.
+- [x] El contador muestra el número de podcasts visibles y se actualiza con cada pulsación.
+- [x] El filtro reacciona mientras se escribe, busca por título y por autor, y no distingue mayúsculas ni acentos («tiesto» encuentra «Tiësto»).
+- [x] Con el filtro vacío vuelven a verse los 100 y el contador marca 100.
+- [x] El estilo se ajusta al mockup (insignia azul, campo de texto, tarjetas con la portada redonda sobresaliendo, título en mayúsculas y «Author: …») y usa solo las variables de `tokens.css`.
+- [x] La rejilla es de 4 columnas en el ancho máximo del contenido y, al estrechar, pasa a 3, 2 y 1 columnas porque cada tarjeta tiene un ancho mínimo legible (`auto-fill`), sin desbordar.
+- [x] Es accesible: el campo tiene etiqueta, el contador se anuncia a los lectores de pantalla, las tarjetas se recorren con el teclado y las portadas tienen `alt` vacío porque el título está al lado.
+- [x] Las portadas se cargan de forma diferida (`loading="lazy"`) y tienen dimensiones fijas, de modo que la página no salta al cargarlas.
+- [x] Mientras se descarga el listado el indicador de la cabecera está visible, y desaparece al terminar.
+- [x] Un fallo al descargar el listado se escribe en la consola con su mensaje y su traza y muestra la página de error (con cabecera y botón `GO HOME`), sin pantallas rotas del router.
+- [x] Un listado vacío muestra el mensaje «No data» y un filtro sin coincidencias muestra un mensaje de «sin resultados»; el contador marca 0 en ambos casos.
+- [x] El texto del filtro se conserva al ir a un detalle y volver con el botón de atrás del navegador.
+- [x] Cada componente y hook tiene su test unitario y la vista completa un test de integración con MSW (100 tarjetas, filtro inmediato, contador, enlaces).
+- [x] Los tests de integración y E2E de navegación de la 002 recorren la lista real en lugar del enlace provisional.
+- [x] Cobertura por encima del 80 %, consola limpia en `dev` y producción, y `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` pasan, con la CI de la PR en verde.
+- [x] Esta feature se cierra con la release `v0.4.0` (tag en `main`).
 
 ## Decisiones tomadas (con el autor)
 

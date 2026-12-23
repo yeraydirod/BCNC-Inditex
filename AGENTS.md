@@ -26,7 +26,7 @@ SPA de podcasts musicales (top 100 de iTunes) con tres vistas y una cabecera com
 - Es una SPA: la navegación siempre ocurre en cliente, sin recargar el documento.
 - Las URLs son limpias, sin `#`.
 - Hay un modo **development** con assets sin minimizar y un modo **production** con assets concatenados y minimizados.
-- No hay UI de error: los errores se escriben en la consola con su mensaje y su traza.
+- Los errores se escriben en la consola con su mensaje y su traza. El enunciado no exige interfaz de error; además se muestra una página de error genérica (`ErrorPage`, con `GO HOME`) dentro del layout.
 - La revisión se hace en la última versión de Chrome de escritorio.
 
 ### Cabecera

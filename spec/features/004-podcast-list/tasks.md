@@ -65,15 +65,15 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## I. Verificación visual y de rendimiento
 
-- [ ] Comparar con el mockup en Chrome (ancho máximo, 3, 2 y 1 columnas) y ajustar el ancho mínimo de tarjeta si hace falta.
-- [ ] Medir el repintado del filtro y documentar el resultado; añadir `useDeferredValue` solo si supera ~16 ms.
-- [ ] Comprobar la consola limpia en `dev` y `preview`, y el flujo real contra iTunes.
+- [x] Comparar con el mockup en Chrome (ancho máximo, 3, 2 y 1 columnas) y ajustar el ancho mínimo de tarjeta si hace falta.
+- [x] Medir el repintado del filtro y documentar el resultado; añadir `useDeferredValue` solo si supera ~16 ms.
+- [x] Comprobar la consola limpia en `dev` y `preview`, y el flujo real contra iTunes.
 
 ## J. Documentación y cierre
 
-- [ ] Actualizar README (rutas, estado del filtro, medida del filtro) y `AGENTS.md` si cambia alguna decisión.
-- [ ] Validar contra los criterios de aceptación de `spec.md` y marcarlos.
-- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [x] Actualizar README (rutas, estado del filtro, medida del filtro) y `AGENTS.md` si cambia alguna decisión.
+- [x] Validar contra los criterios de aceptación de `spec.md` y marcarlos.
+- [x] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
 - [ ] PR a `develop`, CI en verde y merge con `--no-ff`.
 - [ ] Release `release/0.4.0` → `main`, tag `v0.4.0`, back-merge a `develop` y borrar ramas.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
