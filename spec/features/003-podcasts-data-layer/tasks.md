@@ -4,11 +4,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## A. Dependencias, fixtures y MSW
 
-- [ ] Instalar `@tanstack/react-query` y `@tanstack/query-persist-client-core` con versión exacta (5.108.x, sin `^`), confirmar que `npm ci` sigue limpio e identificar qué paquete causa el aviso `allow-scripts`.
-- [ ] Guardar fixtures reales de iTunes en `tests/fixtures/itunes/`: `top-podcasts.json` (100 entradas), `podcast-lookup.json` (el podcast más 20 episodios) y `podcast-lookup-empty.json` (`resultCount: 0`).
-- [ ] Sustituir los handlers de ejemplo de `tests/msw/handlers.ts` por los de iTunes (listado y lookup) con esas fixtures.
-- [ ] Adaptar `tests/integration/msw.test.ts` a los handlers nuevos (interceptar, sobrescribir con `server.use` y fallar sin handler).
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Instalar `@tanstack/react-query` y `@tanstack/query-persist-client-core` con versión exacta (5.108.x, sin `^`), confirmar que `npm ci` sigue limpio e identificar qué paquete causa el aviso `allow-scripts`.
+- [x] Guardar fixtures reales de iTunes en `tests/fixtures/itunes/`: `top-podcasts.json` (100 entradas), `podcast-lookup.json` (el podcast más 20 episodios) y `podcast-lookup-empty.json` (`resultCount: 0`).
+- [x] Sustituir los handlers de ejemplo de `tests/msw/handlers.ts` por los de iTunes (listado y lookup) con esas fixtures.
+- [x] Adaptar `tests/integration/msw.test.ts` a los handlers nuevos (interceptar, sobrescribir con `server.use` y fallar sin handler).
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## B. Dominio
 
