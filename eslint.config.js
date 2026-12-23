@@ -24,7 +24,14 @@ const layers = [
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'coverage', 'playwright-report', 'test-results', 'node_modules'],
+    ignores: [
+      'dist',
+      'dist-pages',
+      'coverage',
+      'playwright-report',
+      'test-results',
+      'node_modules',
+    ],
   },
   {
     linterOptions: { reportUnusedDisableDirectives: 'error' },
