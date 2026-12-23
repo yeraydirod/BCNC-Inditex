@@ -2,32 +2,45 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { RouteObject } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import podcastLookup from '../fixtures/itunes/podcast-lookup.json';
+import { FIXTURE_PODCAST_ID } from '../msw/handlers';
 import { createDeferred } from '@tests/utils/deferred';
 import { renderApp } from '@tests/utils/renderApp';
 
 const heading = (name: string) => screen.getByRole('heading', { level: 1, name });
 const findHeading = (name: string) => screen.findByRole('heading', { level: 1, name });
 
-/** The first card of the iTunes fixture. */
-const FIRST_CARD = { name: /The Joe Budden Podcast/, href: '/podcast/1535809341' } as const;
+/** The only podcast of the top-100 fixture that the lookup fixture knows: "Switched on Pop". */
+const PODCAST = { title: 'Switched on Pop', href: `/podcast/${FIXTURE_PODCAST_ID}` } as const;
+const FIRST_EPISODE = podcastLookup.results[1];
+if (!FIRST_EPISODE) {
+  throw new Error('The lookup fixture has no episodes');
+}
+const EPISODE_LINK = { name: FIRST_EPISODE.trackName, id: String(FIRST_EPISODE.trackId) };
 
-/** Copies a route tree adding `loader` to the route whose path is `path`. */
-function withLoader(route: RouteObject, path: string, loader: () => Promise<null>): RouteObject {
+/** Copies a route tree making the loader of the route at `path` wait for `gate` first. */
+function withGatedLoader(route: RouteObject, path: string, gate: Promise<unknown>): RouteObject {
   if (route.index) {
     return route;
   }
-  const children = route.children?.map((child) => withLoader(child, path, loader));
-  return {
-    ...route,
-    ...(route.path === path ? { loader } : {}),
-    ...(children ? { children } : {}),
-  };
+  const children = route.children?.map((child) => withGatedLoader(child, path, gate));
+  const original = route.loader;
+  const gated =
+    route.path === path && typeof original === 'function'
+      ? {
+          loader: async (...args: Parameters<typeof original>) => {
+            await gate;
+            return original(...args);
+          },
+        }
+      : {};
+  return { ...route, ...gated, ...(children ? { children } : {}) };
 }
 
 describe('navigation (real routes)', () => {
   it.each([
     ['/', 'Podcasts'],
-    ['/podcast/123', 'Podcast detail'],
+    [PODCAST.href, PODCAST.title],
     ['/podcast/123/episode/456', 'Episode detail'],
   ])('renders %s inside the application layout', async (path, title) => {
     renderApp({ initialEntries: [path] });
@@ -42,16 +55,16 @@ describe('navigation (real routes)', () => {
     const user = userEvent.setup();
     const { router } = renderApp();
 
-    await user.click(await screen.findByRole('link', { name: FIRST_CARD.name }));
-    expect(await findHeading('Podcast detail')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe(FIRST_CARD.href);
+    await user.click(await screen.findByRole('link', { name: new RegExp(PODCAST.title) }));
+    expect(await findHeading(PODCAST.title)).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(PODCAST.href);
 
-    await user.click(screen.getByRole('link', { name: /sample episode/i }));
+    await user.click(screen.getByRole('link', { name: EPISODE_LINK.name }));
     expect(await findHeading('Episode detail')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe(`${FIRST_CARD.href}/episode/1`);
+    expect(router.state.location.pathname).toBe(`${PODCAST.href}/episode/${EPISODE_LINK.id}`);
 
     await user.click(screen.getByRole('link', { name: /back to the podcast/i }));
-    expect(await findHeading('Podcast detail')).toBeInTheDocument();
+    expect(await findHeading(PODCAST.title)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Podcaster' }));
     expect(await findHeading('Podcasts')).toBeInTheDocument();
@@ -74,32 +87,34 @@ describe('navigation (real routes)', () => {
     const user = userEvent.setup();
     const { router } = renderApp({
       basename: '/BCNC-Inditex/',
-      initialEntries: ['/BCNC-Inditex/podcast/123'],
+      initialEntries: [`/BCNC-Inditex${PODCAST.href}`],
     });
 
-    expect(await findHeading('Podcast detail')).toBeInTheDocument();
+    expect(await findHeading(PODCAST.title)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Podcaster' })).toHaveAttribute(
       'href',
       '/BCNC-Inditex/',
     );
 
-    await user.click(screen.getByRole('link', { name: /sample episode/i }));
+    await user.click(screen.getByRole('link', { name: EPISODE_LINK.name }));
 
     expect(await findHeading('Episode detail')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/BCNC-Inditex/podcast/123/episode/1');
+    expect(router.state.location.pathname).toBe(
+      `/BCNC-Inditex${PODCAST.href}/episode/${EPISODE_LINK.id}`,
+    );
   });
 
   it('shows the navigation indicator while the next view is loading and hides it afterwards', async () => {
     const user = userEvent.setup();
-    const loader = createDeferred<null>();
+    const gate = createDeferred<null>();
     renderApp({
       transformRoutes: (routes) =>
-        routes.map((route) => withLoader(route, '/podcast/:podcastId', () => loader.promise)),
+        routes.map((route) => withGatedLoader(route, '/podcast/:podcastId', gate.promise)),
     });
-    await screen.findByRole('link', { name: FIRST_CARD.name });
+    await screen.findByRole('link', { name: new RegExp(PODCAST.title) });
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
 
-    await user.click(screen.getByRole('link', { name: FIRST_CARD.name }));
+    await user.click(screen.getByRole('link', { name: new RegExp(PODCAST.title) }));
 
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent('Loading');
@@ -107,13 +122,13 @@ describe('navigation (real routes)', () => {
     expect(heading('Podcasts')).toBeInTheDocument();
 
     await act(async () => {
-      loader.resolve(null);
+      gate.resolve(null);
       await Promise.resolve();
     });
 
+    expect(await findHeading(PODCAST.title)).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
-    expect(heading('Podcast detail')).toBeInTheDocument();
   });
 });

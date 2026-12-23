@@ -140,10 +140,11 @@ describe('data layer: podcast detail', () => {
     expect(detail.title).toBe('Switched on Pop');
   });
 
-  it('rejects with PodcastNotFoundError for an id iTunes does not know, and caches nothing', async () => {
+  it('rejects with PodcastNotFoundError for an id iTunes does not know, logs nothing and caches nothing', async () => {
     await expect(loadEpisodes(reload(), '1')).rejects.toThrow(PodcastNotFoundError);
 
-    expect(errorSpy).toHaveBeenCalledOnce();
+    // An unknown podcast is an expected outcome, not a failure, so it is not logged.
+    expect(errorSpy).not.toHaveBeenCalled();
     expect(localStorage.length).toBe(0);
   });
 });
