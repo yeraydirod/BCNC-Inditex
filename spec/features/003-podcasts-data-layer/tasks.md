@@ -84,10 +84,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## L. Documentación y verificación
 
-- [ ] README: sección «Estrategia de caché» (qué mejora se consigue y cómo, criterio 14 de la guía), con la nota sobre la renovación en segundo plano y la ausencia de proxy.
-- [ ] Revisar `AGENTS.md`, `tech-stack.md`, `roadmap.md` y `spec.md` por si queda algo desactualizado.
-- [ ] Comprobar en Chrome, con una página de prueba temporal (borrada después), que los datos reales de iTunes se descargan, se mapean y se persisten con la consola limpia en `dev` y `preview`.
-- [ ] Instalación limpia y los seis comandos de la CI (`format:check`, `lint`, `typecheck`, `test:coverage`, `build`, `test:e2e`) con salida 0.
+- [x] README: sección «Estrategia de caché» (qué mejora se consigue y cómo, criterio 14 de la guía), con la nota sobre la renovación en segundo plano y la ausencia de proxy.
+- [x] Revisar `AGENTS.md`, `tech-stack.md`, `roadmap.md` y `spec.md` por si queda algo desactualizado.
+- [x] Comprobar en Chrome, con una página de prueba temporal (borrada después), que los datos reales de iTunes se descargan, se mapean y se persisten con la consola limpia en `dev` y `preview`.
+- [x] Instalación limpia y los seis comandos de la CI (`format:check`, `lint`, `typecheck`, `test:coverage`, `build`, `test:e2e`) con salida 0.
 
 ## M. PR, release y cierre
 

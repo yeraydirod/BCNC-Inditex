@@ -50,19 +50,19 @@ El enunciado exige que el listado y cada detalle se guarden en cliente y no se v
 
 ## Criterios de aceptación
 
-- [ ] El dominio solo contiene tipos, el puerto y reglas puras, sin imports externos (lo hace cumplir la regla de capas del lint), y todo está tipado sin `any`.
-- [ ] El repositorio convierte el feed del top 100 en 100 `Podcast` (id, título, autor, imagen y descripción) a partir de una fixture real.
-- [ ] El repositorio convierte el lookup en los episodios de un podcast (id, título, descripción HTML, fecha ISO, duración y URL del audio), tolerando que falte la duración, y expone `trackCount` como número total de episodios.
-- [ ] `getPodcastDetail` devuelve imagen, título, autor, descripción y episodios; una URL directa a un podcast sin listado previo funciona, y un id inexistente produce «no encontrado».
-- [ ] `filterPodcasts` filtra por título **o** autor, sin distinguir mayúsculas ni acentos, y devuelve el listado completo con una cadena vacía.
-- [ ] Una respuesta de red con error HTTP o con un cuerpo con forma inesperada produce un error descriptivo (nunca datos inválidos en la app), registrado en consola con mensaje y traza, sin interfaz de error.
-- [ ] **Caché:** la primera petición va a la red; las siguientes dentro de 24 h no hacen ninguna petición, ni siquiera tras recargar la página (ni al enfocar la ventana ni al reconectar); pasadas 24 h desde la última descarga se vuelve a pedir y la entrada se sustituye.
-- [ ] Las consultas fallidas no se persisten, y una petición fallida no se reintenta.
-- [ ] Si la escritura en `localStorage` falla, o este no está disponible, o los datos guardados están corruptos, la aplicación sigue funcionando con la caché en memoria, sin romperse, y lo registra en consola.
-- [ ] La implementación del repositorio se inyecta por Context, de modo que los tests de las vistas pueden sustituirla.
-- [ ] Cada pieza (mappers, casos de uso, cliente HTTP, repositorio y configuración del `QueryClient`) tiene su test unitario, y hay un test de integración del flujo completo (repositorio, TanStack Query y persistencia con MSW) que demuestra el comportamiento de 24 h con un reloj controlado.
+- [x] El dominio solo contiene tipos, el puerto y reglas puras, sin imports externos (lo hace cumplir la regla de capas del lint), y todo está tipado sin `any`.
+- [x] El repositorio convierte el feed del top 100 en 100 `Podcast` (id, título, autor, imagen y descripción) a partir de una fixture real.
+- [x] El repositorio convierte el lookup en los episodios de un podcast (id, título, descripción HTML, fecha ISO, duración y URL del audio), tolerando que falte la duración, y expone `trackCount` como número total de episodios.
+- [x] `getPodcastDetail` devuelve imagen, título, autor, descripción y episodios; una URL directa a un podcast sin listado previo funciona, y un id inexistente produce «no encontrado».
+- [x] `filterPodcasts` filtra por título **o** autor, sin distinguir mayúsculas ni acentos, y devuelve el listado completo con una cadena vacía.
+- [x] Una respuesta de red con error HTTP o con un cuerpo con forma inesperada produce un error descriptivo (nunca datos inválidos en la app), registrado en consola con mensaje y traza, sin interfaz de error.
+- [x] **Caché:** la primera petición va a la red; las siguientes dentro de 24 h no hacen ninguna petición, ni siquiera tras recargar la página (ni al enfocar la ventana ni al reconectar); pasadas 24 h desde la última descarga se vuelve a pedir y la entrada se sustituye.
+- [x] Las consultas fallidas no se persisten, y una petición fallida no se reintenta.
+- [x] Si la escritura en `localStorage` falla, o este no está disponible, o los datos guardados están corruptos, la aplicación sigue funcionando con la caché en memoria, sin romperse, y lo registra en consola.
+- [x] La implementación del repositorio se inyecta por Context, de modo que los tests de las vistas pueden sustituirla.
+- [x] Cada pieza (mappers, casos de uso, cliente HTTP, repositorio y configuración del `QueryClient`) tiene su test unitario, y hay un test de integración del flujo completo (repositorio, TanStack Query y persistencia con MSW) que demuestra el comportamiento de 24 h con un reloj controlado.
 - [ ] Cobertura por encima del 80 %, consola limpia, y `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` pasan, con la CI de la PR en verde.
-- [ ] `AGENTS.md`, `tech-stack.md` y `roadmap.md` reflejan TanStack Query en lugar de SWR.
+- [x] `AGENTS.md`, `tech-stack.md` y `roadmap.md` reflejan TanStack Query en lugar de SWR.
 - [ ] Esta feature se cierra con la release `v0.3.0` (tag en `main`).
 
 ## Decisiones que se resuelven en `plan.md`

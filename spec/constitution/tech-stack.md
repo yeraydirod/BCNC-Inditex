@@ -34,11 +34,11 @@ src/
 ├── modules/
 │   └── podcasts/
 │       ├── domain/              ← entidades (Podcast, Episode), puerto PodcastRepository, reglas puras
-│       ├── application/         ← casos de uso (getTopPodcasts, getPodcastDetail, filterPodcasts…)
+│       ├── application/         ← funciones puras (filterPodcasts, buildPodcastDetail, findEpisode)
 │       ├── infrastructure/      ← adaptador iTunes: DTOs, mappers y repositorio HTTP
 │       └── ui/                  ← páginas, componentes, hooks (TanStack Query) y loaders del módulo
 └── shared/
-    ├── infrastructure/          ← httpClient, cache provider persistente con TTL
+    ├── infrastructure/          ← httpClient y caché persistente por consulta (24 h)
     └── ui/                      ← componentes genéricos (Header, NavigationIndicator, Card, Pagination…), tokens CSS
 tests/
 ├── fixtures/                    ← respuestas reales de iTunes (JSON)
@@ -51,7 +51,7 @@ spec/                            ← SDD: constitución y features
 - `domain` no importa nada externo: ni React, ni TanStack Query, ni fetch.
 - `application` solo importa de `domain`.
 - `infrastructure` implementa los puertos de `domain`.
-- `ui` usa los casos de uso a través de hooks y no importa `infrastructure` directamente: las implementaciones se inyectan desde `app/` mediante Context.
+- `ui` usa las funciones de `application` y los puertos de `domain` a través de hooks y no importa `infrastructure` directamente: las implementaciones se inyectan desde `app/` mediante Context.
 
 ## Comandos
 
@@ -65,9 +65,10 @@ _Se materializan en la feature 001._
 
 ## Modelo de datos / dominio
 
-- `Podcast`: `id`, `title`, `author`, `imageUrl`, `summary`. Sale de la entrada del feed del top 100 (`im:name`, `im:artist`, `im:image`, `summary`, `id.attributes["im:id"]`).
-- `PodcastDetail`: `Podcast` más `episodeCount` y `episodes[]`, combinando la entrada del top 100 (descripción) y el lookup (`trackCount`).
-- `Episode`: `id` (`trackId`), `title` (`trackName`), `description` (HTML), `releaseDate` (ISO), `durationMs` (`trackTimeMillis`, puede faltar), `audioUrl` (`episodeUrl`).
+- `Podcast`: `id`, `title`, `author`, `imageUrl` (170 px) y `description`. Sale de la entrada del feed del top 100 (`im:name`, `im:artist`, `im:image`, `summary`, `id.attributes["im:id"]`).
+- `PodcastEpisodes`: lo que devuelve el lookup (`episodeCount` desde `trackCount`, `largeImageUrl` de 600 px y `episodes[]`).
+- `PodcastDetail`: `Podcast` más `largeImageUrl`, `episodeCount` y `episodes[]`; se compone con una función pura uniendo la entrada del top 100 (descripción) y el lookup.
+- `Episode`: `id` (`trackId`), `title` (`trackName`), `description` (HTML), `publishedAt` (ISO, `releaseDate`), `durationMs` (`trackTimeMillis`, `null` si falta) y `audioUrl` (`episodeUrl`, `null` si falta).
 - El lookup se pide con `limit=200` (máximo de la API; `offset` no está soportado) y se pagina en cliente a 20 por página con `?page=N`. La cabecera "Episodes: N" muestra `trackCount`.
 - El detalle de episodio no tiene endpoint propio: se obtiene del detalle del podcast cacheado.
 - La caché guarda **solo modelos de dominio mapeados**, nunca las respuestas en bruto, para ahorrar cuota.
