@@ -70,17 +70,17 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## K. Test de integración
 
-- [ ] `tests/integration/data-layer.test.tsx` con MSW, repositorio real, persister y `localStorage` de jsdom, con reloj controlado:
-  - [ ] la primera petición va a la red y la segunda, dentro de 24 h, no;
-  - [ ] tras «recargar» (nuevo `QueryClient`) sigue sin ir a la red;
-  - [ ] a las 24 h desde la descarga vuelve a pedirse;
-  - [ ] el listado y cada detalle quedan en claves distintas;
-  - [ ] una consulta fallida no se persiste ni se reintenta;
-  - [ ] cuota llena y entrada corrupta no rompen la app y quedan registradas en consola;
-  - [ ] `persisterGc` borra las entradas caducadas;
-  - [ ] detalle por URL directa (pide listado y lookup) y con el listado ya cacheado (solo el lookup);
-  - [ ] un id inexistente produce «no encontrado».
-- [ ] Verificar que ningún test deja ruido en consola sin comprobarlo.
+- [x] `tests/integration/data-layer.test.ts` con MSW, repositorio real, persister y `localStorage` de jsdom, con reloj controlado:
+  - [x] la primera petición va a la red y la segunda, dentro de 24 h, no;
+  - [x] tras «recargar» (nuevo `QueryClient`) sigue sin ir a la red;
+  - [x] a las 24 h desde la descarga vuelve a pedirse;
+  - [x] el listado y cada detalle quedan en claves distintas;
+  - [x] una consulta fallida no se persiste ni se reintenta;
+  - [x] cuota llena y entrada corrupta no rompen la app y quedan registradas en consola;
+  - [x] `persisterGc` borra las entradas caducadas;
+  - [x] detalle por URL directa (pide listado y lookup) y con el listado ya cacheado (solo el lookup);
+  - [x] un id inexistente produce «no encontrado».
+- [x] Verificar que ningún test deja ruido en consola sin comprobarlo.
 
 ## L. Documentación y verificación
 
