@@ -4,14 +4,14 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## A. Dependencia y saneado
 
-- [ ] Instalar `dompurify@3.5.2` con versión exacta (`--save-exact`), comprobar que `package.json` no lleva `^` y que los tipos se resuelven sin `@types/dompurify`.
-- [ ] Tests de `sanitizeHtml`: HTML legítimo (párrafos, negrita, listas, enlaces, `mailto:`, `h3`–`h6`), texto plano con `\n`, cadena vacía y `h1`/`h2` reducidos a su texto.
-- [ ] Tests de ataque: `<script>`, `<iframe>`, `<style>`, `<form>`, `<svg onload>`, `<img onerror>`, `onclick`, `style=""`, `javascript:` (con mayúsculas), `data:`, URL relativas al protocolo y un caso de mutación de XSS.
-- [ ] Tests de enlaces: `target="_blank"` y `rel="noopener noreferrer"` en todo `<a href>`, y ninguno en los que pierden el `href`.
-- [ ] Implementar `sanitizeHtml` (instancia propia de DOMPurify, política cerrada y gancho `afterSanitizeAttributes` registrado una vez).
-- [ ] Tests e implementación de `SafeHtml` (interpreta el HTML, no ejecuta nada y memoiza el saneado).
-- [ ] Test de arquitectura: `dangerouslySetInnerHTML` solo aparece en `SafeHtml.tsx`.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Instalar `dompurify@3.5.2` con versión exacta (`--save-exact`), comprobar que `package.json` no lleva `^` y que los tipos se resuelven sin `@types/dompurify`.
+- [x] Tests de `sanitizeHtml`: HTML legítimo (párrafos, negrita, listas, enlaces, `mailto:`, `h3`–`h6`), texto plano con `\n`, cadena vacía y `h1`/`h2` reducidos a su texto.
+- [x] Tests de ataque: `<script>`, `<iframe>`, `<style>`, `<form>`, `<svg onload>`, `<img onerror>`, `onclick`, `style=""`, `javascript:` (con mayúsculas), `data:`, URL relativas al protocolo y un caso de mutación de XSS.
+- [x] Tests de enlaces: `target="_blank"` y `rel="noopener noreferrer"` en todo `<a href>`, y ninguno en los que pierden el `href`.
+- [x] Implementar `sanitizeHtml` (instancia propia de DOMPurify, política cerrada y gancho `afterSanitizeAttributes` registrado una vez).
+- [x] Tests e implementación de `SafeHtml` (interpreta el HTML, no ejecuta nada y memoiza el saneado).
+- [x] Test de arquitectura: `dangerouslySetInnerHTML` solo aparece en `SafeHtml.tsx`.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## B. Reproductor, layout y errores de dominio
 

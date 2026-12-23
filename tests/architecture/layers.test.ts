@@ -1,4 +1,4 @@
-import { rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, globSync, writeFileSync } from 'node:fs';
 import { ESLint } from 'eslint';
 import tseslint from 'typescript-eslint';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -126,5 +126,15 @@ describe('hexagonal layer rules', () => {
     );
 
     expect(violations).toEqual([]);
+  });
+});
+
+describe('untrusted HTML', () => {
+  it('is inserted only by SafeHtml, which sanitizes it first', () => {
+    const offenders = globSync('src/**/*.{ts,tsx}')
+      .filter((file) => !file.endsWith('.test.ts') && !file.endsWith('.test.tsx'))
+      .filter((file) => readFileSync(file, 'utf8').includes('dangerouslySetInnerHTML'));
+
+    expect(offenders).toEqual(['src/shared/ui/SafeHtml/SafeHtml.tsx']);
   });
 });
