@@ -59,9 +59,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## H. E2E (Playwright)
 
-- [ ] Crear `e2e/fixtures.ts` con `mockItunes(page)` que intercepta iTunes con las fixtures.
-- [ ] Actualizar `smoke` y `navigation` y añadir `podcast-list.spec.ts`: 100 tarjetas, filtro y contador reactivos, navegación al detalle sin recargar, menos columnas al estrechar, y página de error ante un fallo de red con consola solo con el error esperado.
-- [ ] Verificar: `test:e2e` pasa.
+- [x] Crear `e2e/fixtures.ts` con `mockItunes(page)` que intercepta iTunes con las fixtures.
+- [x] Actualizar `smoke` y `navigation` y añadir `podcast-list.spec.ts`: 100 tarjetas, filtro y contador reactivos, navegación al detalle sin recargar, menos columnas al estrechar, y página de error ante un fallo de red con consola solo con el error esperado.
+- [x] Verificar: `test:e2e` pasa.
 
 ## I. Verificación visual y de rendimiento
 
