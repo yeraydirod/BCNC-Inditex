@@ -1,6 +1,6 @@
 # 005 · podcast-detail
 
-**Estado:** aprobado
+**Estado:** implementado ✅ (v0.5.0)
 
 ## Qué hace
 
@@ -28,22 +28,22 @@ Es la segunda vista y la que más datos combina (listado y lookup), con la cach�
 
 ## Criterios de aceptación
 
-- [ ] `/podcast/:podcastId` muestra la barra lateral con la portada, el título, el autor y la descripción del podcast.
-- [ ] Muestra «Episodes: N» con el total real del podcast y una tabla con título, fecha y duración de cada episodio.
-- [ ] La fecha se muestra como `d/M/aaaa` y la duración como `mm:ss` (o `h:mm:ss`), con «—» si no hay duración, sin depender de la zona horaria ni del idioma.
-- [ ] El título de cada episodio enlaza a `/podcast/:podcastId/episode/:episodeId`.
-- [ ] Los episodios se paginan de 20 en 20 con la página en `?page=N`; el control permite ir a la anterior, la siguiente y a una página concreta, deshabilita los extremos y no aparece con 20 episodios o menos.
-- [ ] Un `page` ausente, inválido o fuera de rango muestra la primera o la última página válida, sin errores.
-- [ ] Un podcast que no está en el top 100 muestra la página «Not found» con la cabecera y sin escribir nada en la consola.
-- [ ] Si hay menos episodios descargados que el total, una nota bajo la tabla lo explica; al cambiar de página se sube al principio de la tabla.
-- [ ] El estilo se ajusta al mockup (tarjeta lateral, recuadro del contador y tabla con filas alternas) y usa solo variables de `tokens.css`; en pantallas estrechas las dos columnas se apilan sin desbordar.
-- [ ] Es accesible: la tabla tiene cabeceras de columna, la paginación es una navegación etiquetada con la página actual marcada y la portada tiene `alt` vacío porque el título está al lado.
-- [ ] Mientras se descarga el detalle el indicador de la cabecera está visible, y desaparece al terminar.
-- [ ] Un fallo de descarga muestra la `ErrorPage` con cabecera y se registra en consola.
-- [ ] El detalle se cachea 24 h: volver a él, recargar o abrirlo con el listado ya cacheado no repite peticiones innecesarias (solo el lookup del podcast nuevo).
-- [ ] Cada componente, hook y función pura tiene su test unitario, y la vista un test de integración con MSW.
-- [ ] Los tests de navegación de integración y E2E recorren listado → detalle → episodio con datos reales de las fixtures.
-- [ ] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
+- [x] `/podcast/:podcastId` muestra la barra lateral con la portada, el título, el autor y la descripción del podcast.
+- [x] Muestra «Episodes: N» con el total real del podcast y una tabla con título, fecha y duración de cada episodio.
+- [x] La fecha se muestra como `d/M/aaaa` y la duración como `mm:ss` (o `h:mm:ss`), con «—» si no hay duración, sin depender de la zona horaria ni del idioma.
+- [x] El título de cada episodio enlaza a `/podcast/:podcastId/episode/:episodeId`.
+- [x] Los episodios se paginan de 20 en 20 con la página en `?page=N`; el control permite ir a la anterior, la siguiente y a una página concreta, deshabilita los extremos y no aparece con 20 episodios o menos.
+- [x] Un `page` ausente, inválido o fuera de rango muestra la primera o la última página válida, sin errores.
+- [x] Un podcast que no está en el top 100 muestra la página «Not found» con la cabecera y sin escribir nada en la consola.
+- [x] Si hay menos episodios descargados que el total, una nota bajo la tabla lo explica; al cambiar de página se sube al principio de la tabla.
+- [x] El estilo se ajusta al mockup (tarjeta lateral, recuadro del contador y tabla con filas alternas) y usa solo variables de `tokens.css`; en pantallas estrechas las dos columnas se apilan sin desbordar.
+- [x] Es accesible: la tabla tiene cabeceras de columna, la paginación es una navegación etiquetada con la página actual marcada y la portada tiene `alt` vacío porque el título está al lado.
+- [x] Mientras se descarga el detalle el indicador de la cabecera está visible, y desaparece al terminar.
+- [x] Un fallo de descarga muestra la `ErrorPage` con cabecera y se registra en consola.
+- [x] El detalle se cachea 24 h: volver a él, recargar o abrirlo con el listado ya cacheado no repite peticiones innecesarias (solo el lookup del podcast nuevo).
+- [x] Cada componente, hook y función pura tiene su test unitario, y la vista un test de integración con MSW.
+- [x] Los tests de navegación de integración y E2E recorren listado → detalle → episodio con datos reales de las fixtures.
+- [x] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
 - [ ] Esta feature se cierra con la release `v0.5.0` (tag en `main`).
 
 ## Decisiones tomadas (con el autor)

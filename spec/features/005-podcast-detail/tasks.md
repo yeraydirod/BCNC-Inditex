@@ -61,9 +61,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## H. Verificación visual y documentación
 
-- [ ] Comparar con el mockup en Chrome con datos reales (ancho máximo y estrecho), incluidas descripciones largas, y ajustar el punto de apilado.
-- [ ] Comprobar la consola limpia en `dev` y `preview` y el flujo real contra iTunes.
-- [ ] Actualizar README (vista de detalle y paginación), `AGENTS.md` si cambia algo y marcar los criterios de `spec.md`.
+- [x] Comparar con el mockup en Chrome con datos reales (ancho máximo y estrecho), incluidas descripciones largas, y ajustar el punto de apilado.
+- [x] Comprobar la consola limpia en `dev` y `preview` y el flujo real contra iTunes.
+- [x] Actualizar README (vista de detalle y paginación), `AGENTS.md` si cambia algo y marcar los criterios de `spec.md`.
 
 ## I. Cierre
 
