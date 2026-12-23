@@ -30,11 +30,10 @@
 4. **004 · podcast-list** (`v0.4.0`): vista principal con tarjetas, rejilla `auto-fill`, filtro inmediato (título y autor, sin mayúsculas ni acentos) cuyo texto vive en un Context, contador de resultados, estados «No data» y sin coincidencias, loader con `HydrateFallback`, página de error dentro del layout y tests unitarios, de integración y E2E.
 5. **005 · podcast-detail** (`v0.5.0`): detalle de podcast con barra lateral reutilizable, «Episodes: N», tabla de episodios (fecha y duración con formateadores puros en UTC), paginación en cliente de 20 en 20 con `?page=N`, carga en paralelo del listado y los episodios, 404 «Not found» para ids desconocidos (`RouteErrorBoundary`) y tests unitarios, de integración y E2E.
 6. **006 · episode-detail** (`v0.6.0`): detalle de episodio con la barra lateral enlazada al podcast, descripción en HTML interpretado y saneada con DOMPurify (`sanitizeHtml`/`SafeHtml`, lista cerrada de etiquetas y URL), reproductor `<audio>` nativo, «Not found» también para errores de dominio y tests unitarios, de integración (con ataques) y E2E.
+7. **007 · deploy-gh-pages** (`v0.7.0`): despliegue en GitHub Pages con el workflow `deploy.yml` (push a `main` y manual), `build:pages` con `404.html` (copia de `index.html`), `basename` de producción verificado con E2E bajo `/BCNC-Inditex/` y ensayo en vivo. Limitación aceptada: el `404.html` de Pages deja un 404 en la consola al recargar en una ruta interior.
 
 ## Siguiente 🔜
 
-7. **007 · deploy-gh-pages** (`v0.7.0`): workflow de despliegue en GitHub Pages con fallback `404.html` y `basename` de producción.
-   - **Tests:** un smoke test E2E sobre el build de producción.
 8. **008 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
    - README completo: arquitectura, decisiones, estrategia de caché, división en componentes y ejemplos de tests.
    - Revisión responsive, consola limpia y E2E de los flujos completos.

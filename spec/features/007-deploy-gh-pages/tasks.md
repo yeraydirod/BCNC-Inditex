@@ -44,7 +44,7 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## G. Cierre y release
 
-- [ ] **Con tu «sí» explícito:** cambiar la regla de ramas del _environment_ `github-pages` para que solo `main` pueda desplegar (añadir `main`, quitar `develop`).
-- [ ] Release `release/0.7.0` → `main`, tag `v0.7.0`, back-merge a `develop` y borrar ramas.
-- [ ] Comprobar que el despliegue desde `main` termina bien y volver a verificar la URL pública.
-- [ ] Marcar los criterios de `spec.md`, pasar su estado a «implementado» y mover la feature a «Hecho» en `../../constitution/roadmap.md`.
+- [x] **Con tu «sí» explícito:** cambiar la regla de ramas del _environment_ `github-pages` para que solo `main` pueda desplegar (añadir `main`, quitar `develop`).
+- [x] Release `release/0.7.0` → `main`, tag `v0.7.0`, back-merge a `develop` y borrar ramas.
+- [x] Comprobar que el despliegue desde `main` termina bien y volver a verificar la URL pública.
+- [x] Marcar los criterios de `spec.md`, pasar su estado a «implementado» y mover la feature a «Hecho» en `../../constitution/roadmap.md`.
