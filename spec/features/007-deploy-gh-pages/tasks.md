@@ -4,10 +4,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## A. Script y comando de build de Pages
 
-- [ ] Tests de `scripts/add-404.mjs` (con un directorio temporal): crea `404.html` idéntico a `index.html`, usa `dist` por defecto, acepta otro directorio por parámetro y falla con un mensaje claro si no hay `index.html`.
-- [ ] Implementar `scripts/add-404.mjs` y el script npm `build:pages` (`vite build` y después `add-404.mjs`).
-- [ ] Ajustar ESLint, Prettier y `.gitignore` si hace falta (`scripts/`, `dist-pages`).
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `scripts/add-404.mjs` (con un directorio temporal): crea `404.html` idéntico a `index.html`, usa `dist` por defecto, acepta otro directorio por parámetro y falla con un mensaje claro si no hay `index.html`.
+- [x] Implementar `scripts/add-404.mjs` y el script npm `build:pages` (`vite build` y después `add-404.mjs`).
+- [x] Ajustar ESLint, Prettier y `.gitignore` si hace falta (`scripts/`, `dist-pages`).
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## B. E2E con prefijo
 
