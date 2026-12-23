@@ -1,6 +1,6 @@
 # 006 · episode-detail
 
-**Estado:** aprobado
+**Estado:** implementado ✅ (v0.6.0)
 
 ## Qué hace
 
@@ -26,19 +26,19 @@ Cierra el flujo de navegación (listado → podcast → episodio → de vuelta a
 
 ## Criterios de aceptación
 
-- [ ] `/podcast/:podcastId/episode/:episodeId` muestra la barra lateral del podcast y, a la derecha, el título del episodio, su descripción y un reproductor de audio.
-- [ ] La portada, el título y el autor de la barra lateral enlazan a `/podcast/:podcastId`; en la vista de detalle del podcast siguen sin enlazar.
-- [ ] La descripción se muestra interpretada: un `<p>`, un `<a>` o un `<strong>` se ven como tales y no como texto con etiquetas.
-- [ ] El HTML se sanea: `<script>`, `<iframe>`, `<style>`, manejadores `on*`, URLs `javascript:` y atributos no permitidos no llegan al DOM; hay tests que lo demuestran con cargas de ataque conocidas.
-- [ ] Los enlaces de la descripción se abren en una pestaña nueva con `rel="noopener noreferrer"`.
-- [ ] El reproductor es un `<audio controls>` nativo con la URL del episodio y no precarga el audio.
-- [ ] Un episodio sin URL de audio muestra un mensaje en lugar del reproductor, sin errores.
-- [ ] Un podcast o un episodio desconocido muestran «Not found» con la cabecera y la consola limpia.
-- [ ] Estilo fiel al mockup con las variables de `tokens.css`, accesible y con las columnas apiladas en pantallas estrechas, sin desbordar aunque la descripción tenga imágenes, tablas o palabras muy largas.
-- [ ] Mientras se descarga el indicador de la cabecera está visible; un fallo muestra `ErrorPage` y se registra en consola.
-- [ ] El flujo listado → podcast → episodio → podcast (por la barra lateral) funciona sin recargar el documento y sin peticiones repetidas gracias a la caché.
-- [ ] Cada componente, hook y función pura tiene su test unitario y la vista un test de integración con MSW; hay E2E del flujo y del saneado en el navegador real.
-- [ ] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
+- [x] `/podcast/:podcastId/episode/:episodeId` muestra la barra lateral del podcast y, a la derecha, el título del episodio, su descripción y un reproductor de audio.
+- [x] La portada, el título y el autor de la barra lateral enlazan a `/podcast/:podcastId`; en la vista de detalle del podcast siguen sin enlazar.
+- [x] La descripción se muestra interpretada: un `<p>`, un `<a>` o un `<strong>` se ven como tales y no como texto con etiquetas.
+- [x] El HTML se sanea: `<script>`, `<iframe>`, `<style>`, manejadores `on*`, URLs `javascript:` y atributos no permitidos no llegan al DOM; hay tests que lo demuestran con cargas de ataque conocidas.
+- [x] Los enlaces de la descripción se abren en una pestaña nueva con `rel="noopener noreferrer"`.
+- [x] El reproductor es un `<audio controls>` nativo con la URL del episodio y no precarga el audio.
+- [x] Un episodio sin URL de audio muestra un mensaje en lugar del reproductor, sin errores.
+- [x] Un podcast o un episodio desconocido muestran «Not found» con la cabecera y la consola limpia.
+- [x] Estilo fiel al mockup con las variables de `tokens.css`, accesible y con las columnas apiladas en pantallas estrechas, sin desbordar aunque la descripción tenga imágenes, tablas o palabras muy largas.
+- [x] Mientras se descarga el indicador de la cabecera está visible; un fallo muestra `ErrorPage` y se registra en consola.
+- [x] El flujo listado → podcast → episodio → podcast (por la barra lateral) funciona sin recargar el documento y sin peticiones repetidas gracias a la caché.
+- [x] Cada componente, hook y función pura tiene su test unitario y la vista un test de integración con MSW; hay E2E del flujo y del saneado en el navegador real.
+- [x] Cobertura por encima del 80 %, consola limpia en `dev` y producción y `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde, con la CI de la PR en verde.
 - [ ] Esta feature se cierra con la release `v0.6.0` (tag en `main`).
 
 ## Decisiones tomadas (con el autor)

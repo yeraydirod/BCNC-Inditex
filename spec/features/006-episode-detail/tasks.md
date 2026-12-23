@@ -53,9 +53,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## G. Verificación visual y documentación
 
-- [ ] Comparar con el mockup en Chrome con datos reales (ancho máximo y estrecho), con descripciones con HTML y de texto plano, y comprobar `pre-line`.
-- [ ] Comprobar la consola limpia en `dev` y `preview`, el flujo real contra iTunes y el audio (contenido mixto), y anotar el tamaño que añade DOMPurify al `build`.
-- [ ] Actualizar README (saneado y política), `AGENTS.md` si cambia algo y marcar los criterios de `spec.md`.
+- [x] Comparar con el mockup en Chrome con datos reales (ancho máximo y estrecho), con descripciones con HTML y de texto plano, y comprobar `pre-line`.
+- [x] Comprobar la consola limpia en `dev` y `preview`, el flujo real contra iTunes y el audio (contenido mixto), y anotar el tamaño que añade DOMPurify al `build`.
+- [x] Actualizar README (saneado y política), `AGENTS.md` si cambia algo y marcar los criterios de `spec.md`.
 
 ## H. Cierre
 
