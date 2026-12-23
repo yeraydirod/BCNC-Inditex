@@ -32,4 +32,6 @@
   --radius-sm: 3px;
   --radius-pill: 999px;
   --shadow-card: 0 1px 3px rgb(0 0 0 / 15%);
+  --card-min-width: 13rem;
+  --cover-size: 6rem;
 }
