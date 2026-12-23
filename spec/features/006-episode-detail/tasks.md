@@ -59,7 +59,7 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## H. Cierre
 
-- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
-- [ ] PR a `develop`, CI en verde y merge con `--no-ff`.
-- [ ] Release `release/0.6.0` → `main`, tag `v0.6.0`, back-merge a `develop` y borrar ramas.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+- [x] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [x] PR a `develop`, CI en verde y merge con `--no-ff`.
+- [x] Release `release/0.6.0` → `main`, tag `v0.6.0`, back-merge a `develop` y borrar ramas.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
