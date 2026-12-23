@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PodcastNotFoundError } from '@/modules/podcasts/domain/errors';
 import { DAY_MS } from '@/shared/infrastructure/persistedCache/cacheConfig';
 import { createAppQueryClient } from './queryClient';
 
@@ -45,5 +46,19 @@ describe('createAppQueryClient', () => {
       'Query ["podcasts","top"] failed: boom',
       failure,
     );
+  });
+
+  it('does not log a PodcastNotFoundError: it is an expected outcome, not a failure', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const notFound = new PodcastNotFoundError('999');
+
+    await expect(
+      createAppQueryClient().query({
+        queryKey: ['podcasts', 'episodes', '999'],
+        queryFn: () => Promise.reject(notFound),
+      }),
+    ).rejects.toBe(notFound);
+
+    expect(errorSpy).not.toHaveBeenCalled();
   });
 });

@@ -30,11 +30,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## D. Caché, loader y errores
 
-- [ ] Test de `createAppQueryClient`: no registra `PodcastNotFoundError` y sigue registrando el resto; implementar el ajuste.
-- [ ] Tests de `createPodcastDetailLoader`: llena la caché con las dos consultas en paralelo, 404 si el id no está en el listado o el lookup no lo conoce, y propaga otros fallos.
-- [ ] Implementar `createPodcastDetailLoader`.
-- [ ] Tests e implementación de `RouteErrorBoundary` (404 → `NotFoundPage`, cualquier otro error → `ErrorPage`).
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Test de `createAppQueryClient`: no registra `PodcastNotFoundError` y sigue registrando el resto; implementar el ajuste.
+- [x] Tests de `createPodcastDetailLoader`: llena la caché con las dos consultas en paralelo, 404 si el id no está en el listado o el lookup no lo conoce, y propaga otros fallos.
+- [x] Implementar `createPodcastDetailLoader`.
+- [x] Tests e implementación de `RouteErrorBoundary` (404 → `NotFoundPage`, cualquier otro error → `ErrorPage`).
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## E. Página y rutas
 
