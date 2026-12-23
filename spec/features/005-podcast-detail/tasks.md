@@ -46,11 +46,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## F. Integración
 
-- [ ] `tests/integration/podcast-detail.test.tsx`: barra lateral, «Episodes: N» y tabla con formatos; navegación al episodio.
-- [ ] Paginación con una fixture ampliada en memoria (45 episodios): 3 páginas, `?page=2` en la URL, anterior y siguiente, «atrás», `?page=99` y `?page=abc`, y la nota de episodios descargados.
-- [ ] Errores: id desconocido → «Not found» con cabecera y consola limpia; un 500 → `ErrorPage` con una sola entrada en consola.
-- [ ] Caché: con el listado ya cacheado solo se pide el lookup; el indicador está activo mientras se retiene la respuesta.
-- [ ] Verificar: `lint`, `typecheck` y `test:coverage` pasan.
+- [x] `tests/integration/podcast-detail.test.tsx`: barra lateral, «Episodes: N» y tabla con formatos; navegación al episodio.
+- [x] Paginación con una fixture ampliada en memoria (45 episodios): 3 páginas, `?page=2` en la URL, anterior y siguiente, «atrás», `?page=99` y `?page=abc`, y la nota de episodios descargados.
+- [x] Errores: id desconocido → «Not found» con cabecera y consola limpia; un 500 → `ErrorPage` con una sola entrada en consola.
+- [x] Caché: con el listado ya cacheado solo se pide el lookup; el indicador está activo mientras se retiene la respuesta.
+- [x] Verificar: `lint`, `typecheck` y `test:coverage` pasan.
 
 ## G. E2E (Playwright)
 
