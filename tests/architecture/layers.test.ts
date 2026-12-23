@@ -23,6 +23,64 @@ async function layerViolations(filePath: string, code: string): Promise<string[]
   return (result?.messages ?? []).filter((m) => m.ruleId === RULE_ID).map((m) => m.message);
 }
 
+const EXTERNAL_IMPORT_RULE_ID = 'no-restricted-imports';
+
+/** Same as `layerViolations`, but for the ban on external packages in the inner layers. */
+async function externalImportViolations(filePath: string, code: string): Promise<string[]> {
+  const eslint = new ESLint({
+    cwd: process.cwd(),
+    overrideConfig: tseslint.configs.disableTypeChecked,
+  });
+  const [result] = await eslint.lintText(code, { filePath });
+  return (result?.messages ?? [])
+    .filter((m) => m.ruleId === EXTERNAL_IMPORT_RULE_ID)
+    .map((m) => m.message);
+}
+
+describe('external packages in the inner layers', () => {
+  it.each(['domain', 'application'])('forbids %s from importing a package', async (layer) => {
+    const violations = await externalImportViolations(
+      `src/modules/podcasts/${layer}/leak.ts`,
+      "import { useState } from 'react';\n\nexport const leak = useState;\n",
+    );
+
+    expect(violations).toHaveLength(1);
+    expect(violations[0]).toContain('inner layers');
+  });
+
+  it('forbids a scoped package and a Node built-in too', async () => {
+    const scoped = await externalImportViolations(
+      'src/modules/podcasts/domain/leak.ts',
+      "import { QueryClient } from '@tanstack/react-query';\n\nexport const leak = QueryClient;\n",
+    );
+    const builtin = await externalImportViolations(
+      'src/modules/podcasts/application/leak.ts',
+      "import { readFileSync } from 'node:fs';\n\nexport const leak = readFileSync;\n",
+    );
+
+    expect(scoped).toHaveLength(1);
+    expect(builtin).toHaveLength(1);
+  });
+
+  it('allows relative and @/ imports', async () => {
+    const violations = await externalImportViolations(
+      'src/modules/podcasts/application/ok.ts',
+      "import { a } from './a';\nimport { b } from '../domain/b';\nimport { c } from '@/modules/podcasts/domain/c';\n\nexport const ok = [a, b, c];\n",
+    );
+
+    expect(violations).toEqual([]);
+  });
+
+  it('does not restrict infrastructure', async () => {
+    const violations = await externalImportViolations(
+      'src/modules/podcasts/infrastructure/ok.ts',
+      "import { useState } from 'react';\n\nexport const ok = useState;\n",
+    );
+
+    expect(violations).toEqual([]);
+  });
+});
+
 describe('hexagonal layer rules', () => {
   beforeAll(() => {
     writeFileSync(INFRASTRUCTURE_FIXTURE, 'export const run = 1;\n');
