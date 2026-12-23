@@ -1,6 +1,6 @@
 # 007 · deploy-gh-pages
 
-**Estado:** aprobado
+**Estado:** implementado ✅ (v0.7.0)
 
 ## Qué hace
 
@@ -19,16 +19,16 @@ Es un requisito del enunciado (criterio 18 de la guía: despliegue) y lo que el 
 
 ## Criterios de aceptación
 
-- [ ] Un push a `main` (la release) compila y publica la aplicación en `https://yeraydirod.github.io/BCNC-Inditex/` sin pasos manuales.
-- [ ] El workflow tiene permisos mínimos, versiones de las acciones fijadas por versión mayor (como la CI) y no despliega nada que no venga de `main`.
-- [ ] El `build` de producción incluye `404.html`, idéntico a `index.html`.
-- [ ] Con el prefijo `/BCNC-Inditex/`: la portada carga, los assets y los enlaces llevan el prefijo, la navegación en cliente funciona sin recargar el documento y no aparecen `#` en las URLs.
-- [ ] Una recarga o un enlace directo en `/BCNC-Inditex/podcast/:id` y `/BCNC-Inditex/podcast/:id/episode/:id` abre la vista correcta, tanto en local (prefijo) como en la URL pública.
-- [ ] Una URL desconocida bajo el prefijo muestra «Not found» de la aplicación.
-- [ ] El smoke E2E con prefijo y los E2E existentes (base `/`) pasan en la CI.
-- [ ] La URL pública se comprueba en Chrome con iTunes real: listado, filtro, podcast, episodio, recarga en una ruta interior y consola limpia.
-- [ ] El README documenta el despliegue y la configuración necesaria del repositorio.
-- [ ] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde y la CI de la PR en verde.
+- [x] Un push a `main` (la release) compila y publica la aplicación en `https://yeraydirod.github.io/BCNC-Inditex/` sin pasos manuales.
+- [x] El workflow tiene permisos mínimos, versiones de las acciones fijadas por versión mayor (como la CI) y no despliega nada que no venga de `main`.
+- [x] El `build` de producción incluye `404.html`, idéntico a `index.html`.
+- [x] Con el prefijo `/BCNC-Inditex/`: la portada carga, los assets y los enlaces llevan el prefijo, la navegación en cliente funciona sin recargar el documento y no aparecen `#` en las URLs.
+- [x] Una recarga o un enlace directo en `/BCNC-Inditex/podcast/:id` y `/BCNC-Inditex/podcast/:id/episode/:id` abre la vista correcta, tanto en local (prefijo) como en la URL pública.
+- [x] Una URL desconocida bajo el prefijo muestra «Not found» de la aplicación.
+- [x] El smoke E2E con prefijo y los E2E existentes (base `/`) pasan en la CI.
+- [x] La URL pública se comprueba en Chrome con iTunes real: listado, filtro, podcast, episodio, recarga en una ruta interior y consola limpia (salvo el 404 del documento que Pages deja al recargar en una ruta interior: limitación aceptada, ver el resultado de la verificación).
+- [x] El README documenta el despliegue y la configuración necesaria del repositorio.
+- [x] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage`, `test:e2e` y `build` en verde y la CI de la PR en verde.
 - [ ] Esta feature se cierra con la release `v0.7.0` (tag en `main`), cuyo push a `main` es el primer despliegue real.
 
 ## Decisiones abiertas (a cerrar con el autor antes del plan)
@@ -40,6 +40,11 @@ Es un requisito del enunciado (criterio 18 de la guía: despliegue) y lo que el 
 5. **Cómo se prueba el prefijo en el E2E.** `vite preview` sirve `index.html` para cualquier ruta, así que no reproduce el comportamiento real de `404.html`. Recomiendo un segundo proyecto de Playwright con base `/BCNC-Inditex/` que comprueba el prefijo y la navegación, y un test aparte que verifica que `404.html` existe y es idéntico a `index.html`. La limitación (que el fallback real solo se ve en Pages) se documenta y se cubre con la comprobación en vivo.
 6. **Contenido mixto con el audio.** La página se sirve por HTTPS: si algún episodio tuviera una URL de audio `http:`, el navegador podría bloquearla. Con datos de hoy no se ha detectado, pero se comprueba en vivo y se anota si ocurre; no se reescriben las URLs.
 7. **Dependencias.** Ninguna nueva. Las acciones oficiales de Pages (`configure-pages`, `upload-pages-artifact`, `deploy-pages`) son parte de GitHub Actions, no del proyecto; se fijarán por versión mayor.
+
+## Resultado de la verificación en vivo (ensayo desde `develop`, 2026-12-23)
+
+- Portada, filtro, podcast, episodio con reproductor, recarga en una ruta interior y «Not found» funcionan en la URL pública; sin URL de audio `http:` en 4 592 episodios de 30 podcasts.
+- **Limitación aceptada por el autor:** Pages sirve `404.html` con código HTTP 404, y Chrome escribe un `Failed to load resource: … 404` en la consola al recargar o abrir un enlace directo en una ruta interior (también en una URL desconocida). La portada y la navegación en cliente tienen la consola limpia. Alternativa descartada: redirección desde `404.html` (más código y un parpadeo).
 
 ## Fuera de alcance
 
