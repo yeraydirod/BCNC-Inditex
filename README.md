@@ -63,7 +63,7 @@ Si falla la carga de una vista (por ejemplo, iTunes no responde) se muestra una 
 
 El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derecha, un indicador aparece mientras una navegación espera datos y desaparece al terminar la transición.
 
-> El indicador refleja el estado real del router. En la primera carga, mientras se descargan los datos, la cabecera se muestra con el indicador activo (`HydrateFallback`). La vista de episodio aún no carga datos (feature 006).
+> El indicador refleja el estado real del router. En la primera carga, mientras se descargan los datos, la cabecera se muestra con el indicador activo (`HydrateFallback`).
 
 ## Vista principal
 
@@ -81,6 +81,19 @@ El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derech
 - **Tabla:** título (enlace al episodio), fecha `d/M/aaaa` y duración `m:ss` o `h:mm:ss`, o «—» si falta. Los formateadores son funciones puras que usan UTC y no `Intl`, así que el resultado no depende del idioma ni de la zona horaria; un episodio publicado cerca de la medianoche puede mostrar el día UTC.
 - **Paginación en cliente:** iTunes devuelve hasta 200 episodios y no admite `offset`, así que se paginan de 20 en 20. La página vive en `?page=N` (se conserva al recargar y con «atrás»); un valor inválido o fuera de rango se corrige al mostrarlo, sin reescribir la URL. Los controles son enlaces (`‹ 1 2 … 10 ›`). Si hay menos episodios descargados que el total (`Episodes: N` usa `trackCount`), una nota lo indica. Al cambiar de página se sube al principio de la tabla.
 - **Mockup:** dos columnas (barra lateral y tabla) que se apilan por debajo de 48 rem.
+
+## Detalle de un episodio
+
+- **Datos:** el _loader_ reutiliza el del podcast (listado y episodios en paralelo, con la caché de 24 h) y después comprueba que el episodio está entre los descargados; si no, responde 404. `useEpisode` lee podcast y episodio de la caché. Como la API no admite `offset`, un episodio fuera de los 200 más recientes no se puede abrir y se trata como «Not found».
+- **Barra lateral:** la misma `PodcastSidebar`, aquí con `linkTo`: la portada, el título y el autor enlazan al podcast.
+- **Reproductor:** `<audio controls preload="none">` nativo; no descarga el audio hasta que se pulsa reproducir. Sin URL de audio se muestra «No audio available for this episode».
+- **Descripción y seguridad (XSS):** la descripción viene de un servicio externo y se inserta como HTML interpretado, así que antes pasa por **DOMPurify** (`sanitizeHtml`, con una instancia propia y versión exacta). `SafeHtml` es el único sitio del código que usa `dangerouslySetInnerHTML` y un test de arquitectura lo garantiza. La política es una lista cerrada:
+  - **Etiquetas:** `a`, `b`, `strong`, `i`, `em`, `u`, `p`, `br`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre` y `h3`–`h6`. Del resto se conserva el texto.
+  - **Atributos:** solo `href`, y solo con `http:`, `https:` o `mailto:` (sin `javascript:`, `data:` ni URL relativas al protocolo). No se permiten `style`, `class`, `data-*` ni manejadores `on*`.
+  - **Enlaces:** se abren en una pestaña nueva con `rel="noopener noreferrer"`.
+  - **Sin imágenes ni `iframe`:** evita píxeles de rastreo y que se rompa el diseño. Se prefiere perder formato a ejecutar código.
+- **Texto plano:** con datos reales de iTunes (3 821 episodios de 40 podcasts, comprobados el 2026-12-23) ninguna descripción traía etiquetas HTML, solo texto con `\n`; por eso la descripción usa `white-space: pre-line`. El HTML se prueba con tests (unitarios, de integración y E2E).
+- **Coste:** DOMPurify añade unos 35 kB al JavaScript del _build_ (unos 13 kB comprimido).
 
 ## Configuración de la base
 
