@@ -38,9 +38,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo) cuando apli
 
 ## F. Ensayo desde `develop`
 
-- [ ] Lanzar `deploy.yml` a mano desde `develop` y comprobar que el despliegue termina bien.
-- [ ] Verificar la URL pública en Chrome con iTunes real: listado, filtro, podcast, episodio, recarga en una ruta interior, URL desconocida (el `404.html` real de Pages), audio y consola limpia.
-- [ ] Corregir lo que falle (en una rama nueva, sin tocar `main`).
+- [x] Lanzar `deploy.yml` a mano desde `develop` y comprobar que el despliegue termina bien.
+- [x] Verificar la URL pública en Chrome con iTunes real: listado, filtro, podcast, episodio, recarga en una ruta interior, URL desconocida (el `404.html` real de Pages) y audio. Consola limpia salvo el 404 del documento en rutas interiores (limitación aceptada, documentada).
+- [x] Corregir lo que falle (en una rama nueva, sin tocar `main`).
 
 ## G. Cierre y release
 
