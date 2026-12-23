@@ -53,15 +53,17 @@ La navegación es siempre en cliente (SPA, React Router) y las URLs son limpias,
 | Ruta                                     | Vista                                     |
 | ---------------------------------------- | ----------------------------------------- |
 | `/`                                      | Listado de podcasts (top 100)             |
-| `/podcast/:podcastId`                    | Detalle de un podcast                     |
+| `/podcast/:podcastId`                    | Detalle de un podcast (episodios)         |
 | `/podcast/:podcastId/episode/:episodeId` | Detalle de un episodio                    |
 | cualquier otra                           | Página «Not found» con un botón `GO HOME` |
+
+Un podcast que no está en el top 100 (id desconocido) también muestra «Not found»: el _loader_ lanza una respuesta 404 y `RouteErrorBoundary` elige la página según el error (404 → «Not found», cualquier otro → «Oops»).
 
 Si falla la carga de una vista (por ejemplo, iTunes no responde) se muestra una página de error («Oops», con `GO HOME`) dentro del layout, con la cabecera visible, y el error se escribe en la consola con su mensaje y su traza. `GO HOME` vuelve a `/` y, como una consulta fallida no queda en caché, reintenta la descarga.
 
 El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derecha, un indicador aparece mientras una navegación espera datos y desaparece al terminar la transición.
 
-> El indicador refleja el estado real del router. En la primera carga, mientras el listado se descarga, la cabecera se muestra con el indicador activo (`HydrateFallback`). Las vistas de detalle aún no cargan datos, así que en ellas no se ve (feature 005 en adelante).
+> El indicador refleja el estado real del router. En la primera carga, mientras se descargan los datos, la cabecera se muestra con el indicador activo (`HydrateFallback`). La vista de episodio aún no carga datos (feature 006).
 
 ## Vista principal
 
@@ -71,6 +73,14 @@ El título «Podcaster» de la cabecera enlaza siempre a `/`. Arriba a la derech
 - **Estados:** listado vacío → «No data»; filtro sin coincidencias → «No podcasts match your search»; el contador marca 0 en ambos.
 - **Portadas:** `loading="lazy"`, `width`/`height` fijos (sin saltos de maquetación) y `alt=""` porque el título está al lado.
 - **Rendimiento del filtro:** medido en Chrome con el servidor de desarrollo (el caso más lento, con `StrictMode` y sin minimizar), cada pulsación se pinta en uno o dos fotogramas (14–35 ms contando dos `requestAnimationFrame`). No hace falta `useDeferredValue`; añadirlo solo complicaría el código.
+
+## Detalle de un podcast
+
+- **Datos:** el _loader_ pide **a la vez** el listado (de él sale la descripción) y los episodios, con `queryClient.query`. Con el listado ya cacheado solo se pide el lookup. `usePodcastDetail` lee ambos de la caché y los une con `buildPodcastDetail`. Un id desconocido no se registra en consola: `PodcastNotFoundError` es un resultado esperado y `createAppQueryClient` lo excluye del registro.
+- **Barra lateral:** `PodcastSidebar` es reutilizable; si recibe `linkTo`, la portada, el título y el autor enlazan al detalle del podcast (lo usará la feature 006).
+- **Tabla:** título (enlace al episodio), fecha `d/M/aaaa` y duración `m:ss` o `h:mm:ss`, o «—» si falta. Los formateadores son funciones puras que usan UTC y no `Intl`, así que el resultado no depende del idioma ni de la zona horaria; un episodio publicado cerca de la medianoche puede mostrar el día UTC.
+- **Paginación en cliente:** iTunes devuelve hasta 200 episodios y no admite `offset`, así que se paginan de 20 en 20. La página vive en `?page=N` (se conserva al recargar y con «atrás»); un valor inválido o fuera de rango se corrige al mostrarlo, sin reescribir la URL. Los controles son enlaces (`‹ 1 2 … 10 ›`). Si hay menos episodios descargados que el total (`Episodes: N` usa `trackCount`), una nota lo indica. Al cambiar de página se sube al principio de la tabla.
+- **Mockup:** dos columnas (barra lateral y tabla) que se apilan por debajo de 48 rem.
 
 ## Configuración de la base
 

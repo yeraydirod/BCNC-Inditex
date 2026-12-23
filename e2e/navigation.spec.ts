@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { collectConsoleProblems } from './console';
-import { FIRST_PODCAST, mockItunes } from './fixtures';
+import { FIRST_EPISODE, mockItunes, PODCAST } from './fixtures';
 
 test('navigating between views never reloads the document', async ({ page }) => {
   const problems = collectConsoleProblems(page);
@@ -11,12 +11,12 @@ test('navigating between views never reloads the document', async ({ page }) => 
     Object.assign(window, { navigationMarker: 'alive' });
   });
 
-  await page.getByRole('link', { name: FIRST_PODCAST.title }).click();
-  await expect(page).toHaveURL(`/podcast/${FIRST_PODCAST.id}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Podcast detail' })).toBeVisible();
+  await page.getByRole('link', { name: PODCAST.title }).click();
+  await expect(page).toHaveURL(`/podcast/${PODCAST.id}`);
+  await expect(page.getByRole('heading', { level: 1, name: PODCAST.title })).toBeVisible();
 
-  await page.getByRole('link', { name: /sample episode/i }).click();
-  await expect(page).toHaveURL(`/podcast/${FIRST_PODCAST.id}/episode/1`);
+  await page.getByRole('link', { name: FIRST_EPISODE.title }).click();
+  await expect(page).toHaveURL(`/podcast/${PODCAST.id}/episode/${FIRST_EPISODE.id}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Episode detail' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Podcaster' }).click();

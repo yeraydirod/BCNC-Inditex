@@ -1,0 +1,51 @@
+.sidebar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.link {
+  display: block;
+  color: inherit;
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+.cover {
+  display: block;
+  width: calc(100% - 2 * var(--space-4));
+  height: auto;
+  aspect-ratio: 1;
+  margin: var(--space-4) auto;
+  object-fit: cover;
+  background-color: var(--color-row-alt);
+}
+
+.names,
+.about {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.description {
+  margin-top: var(--space-1);
+  font-style: italic;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
