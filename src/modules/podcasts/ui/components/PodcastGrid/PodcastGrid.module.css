@@ -1,0 +1,8 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+  padding: 0;
+  list-style: none;
+}

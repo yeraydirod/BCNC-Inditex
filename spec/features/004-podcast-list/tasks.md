@@ -25,13 +25,13 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## D. Componentes de presentación
 
-- [ ] Tests de `PodcastCard`: título, «Author: …», enlace a `/podcast/:id`, `alt` vacío, `loading="lazy"` y dimensiones de la portada.
-- [ ] Implementar `PodcastCard` (portada redonda de 96 px que sobresale, título en mayúsculas centrado).
-- [ ] Tests e implementación de `PodcastGrid`: una `li` por podcast dentro de una lista, y `auto-fill` con ancho mínimo de 13 rem.
-- [ ] Tests e implementación de `FilterInput`: etiqueta accesible, placeholder «Filter podcasts…», valor controlado y evento de escritura.
-- [ ] Tests e implementación de `ResultsBadge`: muestra el número y lo anuncia con `aria-live="polite"`.
-- [ ] Añadir a `tokens.css` los tokens que falten.
-- [ ] Verificar: `lint`, `typecheck` y `test` pasan.
+- [x] Tests de `PodcastCard`: título, «Author: …», enlace a `/podcast/:id`, `alt` vacío, `loading="lazy"` y dimensiones de la portada.
+- [x] Implementar `PodcastCard` (portada redonda de 96 px que sobresale, título en mayúsculas centrado).
+- [x] Tests e implementación de `PodcastGrid`: una `li` por podcast dentro de una lista, y `auto-fill` con ancho mínimo de 13 rem.
+- [x] Tests e implementación de `FilterInput`: etiqueta accesible, placeholder «Filter podcasts…», valor controlado y evento de escritura.
+- [x] Tests e implementación de `ResultsBadge`: muestra el número y lo anuncia con `aria-live="polite"`.
+- [x] Añadir a `tokens.css` los tokens que falten.
+- [x] Verificar: `lint`, `typecheck` y `test` pasan.
 
 ## E. Loader y página
 
