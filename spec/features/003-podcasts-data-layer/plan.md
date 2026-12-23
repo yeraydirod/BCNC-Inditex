@@ -12,7 +12,7 @@ La forma de los datos manda: **la caché de TanStack Query se guarda por operaci
 
 | Paquete                               | Versión | Uso                                                                              |
 | ------------------------------------- | ------- | -------------------------------------------------------------------------------- |
-| `@tanstack/react-query`               | 5.108.x | `QueryClient`, `QueryCache`, hooks y `fetchQuery`                                |
+| `@tanstack/react-query`               | 5.108.x | `QueryClient`, `QueryCache`, hooks y `query`                                     |
 | `@tanstack/query-persist-client-core` | 5.108.x | `experimental_createQueryPersister`: persistencia por consulta en `localStorage` |
 
 **Cambio respecto a lo aprobado en el spec** (que citaba el plugin de persistencia de cliente completo con su persister síncrono): el persister síncrono está marcado `@deprecated` y la persistencia por consulta resuelve mejor los riesgos de cuota y rendimiento. Quedan dos paquetes en lugar de tres (decisión D1, aprobada por el autor el 2026-12-21).
@@ -27,7 +27,7 @@ Se instalaron los paquetes en una copia del repo (TypeScript 7, Vitest 5, React 
 - **Cuota llena al escribir:** la consulta sigue funcionando y devuelve el dato, pero el persister **no registra nada**. El aviso en consola hay que añadirlo envolviendo el almacenamiento.
 - **Entrada corrupta:** se descarta y se pide a la red, sin romper nada, también en silencio.
 - **`persisterGc()`** elimina las entradas caducadas, corruptas o de otro `buster`, pero necesita que el almacenamiento implemente `entries()`, que `localStorage` no tiene: se aporta en el adaptador.
-- **`ensureQueryData` devuelve datos caducados sin volver a pedirlos** (comprobado con 2 días de diferencia). Los loaders deben usar **`fetchQuery`**, que sí respeta `staleTime`. Corrijo en esta feature lo escrito antes sobre `ensureQueryData` en `AGENTS.md` y la constitución.
+- **`ensureQueryData` devuelve datos caducados sin volver a pedirlos** (comprobado con 2 días de diferencia). Los loaders deben usar **`queryClient.query`**, que sí respeta `staleTime` (`fetchQuery` y `ensureQueryData` están marcados `@deprecated` en la versión instalada, y `query` los sustituye). Corrijo en esta feature lo escrito antes sobre `ensureQueryData` en `AGENTS.md` y la constitución.
 - La API se llama `experimental_…` y podría cambiar. Se fija la versión y el test de integración detectaría una ruptura (riesgo abajo).
 
 ## Capas y piezas
@@ -111,7 +111,7 @@ Orden de trabajo: test primero (rojo) → implementación (verde) en cada pieza.
 ## Decisiones
 
 - **D1 — Persistencia por consulta (`experimental_createQueryPersister`) en lugar de una sola clave con el plugin de cliente completo.** Aprobada por el autor el 2026-12-21 tras la sonda. Ventajas: solo se reescribe la consulta que cambia (no toda la caché), un fallo de cuota afecta únicamente a esa entrada, el TTL es exacto por consulta, se restaura bajo demanda y bastan dos paquetes. Alternativa descartada: el persister síncrono o asíncrono de conjunto (`PersistQueryClientProvider`), que reescribe toda la caché tras cada cambio y la guarda en una única clave. Inconveniente asumido: la API es `experimental_`.
-- **D2 — Los loaders usarán `fetchQuery`, no `ensureQueryData`.** `ensureQueryData` no comprueba la caducidad (sonda). Aquí solo se deja preparado en `podcastQueries` (`queryOptions` con su `staleTime`); la integración con los loaders llega en las features 004-006.
+- **D2 — Los loaders usarán `queryClient.query`, no `ensureQueryData`.** `ensureQueryData` no comprueba la caducidad (sonda) y, junto con `fetchQuery`, está marcado `@deprecated` en 5.108.9; `query` respeta `staleTime` y es el método vigente. Aquí solo se deja preparado en `podcastQueries` (`queryOptions` con su `staleTime`); la integración con los loaders llega en las features 004-006.
 - **D3 — Las consultas se guardan por operación del repositorio y el detalle se compone con una función pura.** Así el top 100 se pide una sola vez para el listado y todos los detalles, y una URL directa solo añade una petición al listado si no estaba en caché. Alternativa descartada: una consulta «detalle» que pida ambas cosas, que duplicaría el top 100 dentro de cada detalle (63 KB más por entrada).
 - **D4 — La capa de aplicación son funciones puras, no casos de uso con I/O.** El spec mencionaba `getTopPodcasts` y `getPodcastDetail`; con caché por consulta serían envoltorios vacíos del repositorio. Se conservan `filterPodcasts`, `buildPodcastDetail` y `findEpisode`, que sí tienen lógica. Las consultas llaman al puerto desde `ui/queries`, que la regla de capas permite (la UI puede importar `domain`).
 - **D5 — Identificadores como `string`.** Los ids salen de la URL como texto y iTunes los entrega como número: se convierten a `string` en el mapper y todo el dominio usa `string`. Alternativa descartada: tipos con marca (`PodcastId`), que añaden fricción sin evitar un error real aquí.

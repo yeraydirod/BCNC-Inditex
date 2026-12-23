@@ -44,16 +44,16 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## G. Almacenamiento y persister
 
-- [ ] Crear `cacheConfig.ts` (`DAY_MS`, `CACHE_PREFIX`, `CACHE_BUSTER`).
-- [ ] Tests de `localStorageAdapter`: lee, escribe y borra; `entries()` devuelve solo las claves con el prefijo; funciona sin `localStorage` (ausente o con `SecurityError`); una escritura fallida se registra con `console.error` y no se propaga.
-- [ ] Implementar `localStorageAdapter.ts`.
-- [ ] Tests de `queryPersister`: una entrada corrupta se registra y se descarta, y una caducada o con otro `buster` se elimina con `persisterGc`.
-- [ ] Implementar `queryPersister.ts` sobre `experimental_createQueryPersister` (tipado con `<string>`).
+- [x] Crear `cacheConfig.ts` (`DAY_MS`, `CACHE_PREFIX`, `CACHE_BUSTER`).
+- [x] Tests de `localStorageAdapter`: lee, escribe y borra; `entries()` devuelve solo las claves con el prefijo; funciona sin `localStorage` (ausente o con `SecurityError`); una escritura fallida se registra con `console.error` y no se propaga.
+- [x] Implementar `localStorageAdapter.ts`.
+- [x] Tests de `queryPersister`: una entrada corrupta se registra y se descarta, y una caducada o con otro `buster` se elimina con `persisterGc`.
+- [x] Implementar `queryPersister.ts` sobre `experimental_createQueryPersister` (tipado con `<string>`).
 
 ## H. `QueryClient` de la app
 
-- [ ] Tests de `createAppQueryClient`: `staleTime` y `gcTime` de 24 h, `retry: false`, sin revalidación al enfocar ni al reconectar, y `QueryCache.onError` escribe mensaje y traza con `console.error`.
-- [ ] Implementar `src/app/queryClient.ts`.
+- [x] Tests de `createAppQueryClient`: `staleTime` y `gcTime` de 24 h, `retry: false`, sin revalidación al enfocar ni al reconectar, y `QueryCache.onError` escribe mensaje y traza con `console.error`.
+- [x] Implementar `src/app/queryClient.ts`.
 
 ## I. Contexto y consultas
 

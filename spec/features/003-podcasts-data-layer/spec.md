@@ -72,7 +72,7 @@ Son de implementación, no de producto: claves de consulta, forma de las funcion
 ## Fuera de alcance
 
 - Pantallas, componentes y hooks de datos por vista (`usePodcasts`, `usePodcastDetail`, `useEpisode`) → features 004-006.
-- Loaders de ruta que precargan con `fetchQuery` y la integración real con el indicador de navegación → features 004-006.
+- Loaders de ruta que precargan con `queryClient.query` y la integración real con el indicador de navegación → features 004-006.
 - Paginación en cliente, formato de fechas y duraciones → feature 005.
 - Descripciones en HTML saneadas con DOMPurify → feature 006.
 - Gestión de errores de cara al usuario (el enunciado no la pide).
