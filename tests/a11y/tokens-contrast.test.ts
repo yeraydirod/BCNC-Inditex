@@ -49,10 +49,13 @@ describe('contrast of the interface', () => {
     ).toBeGreaterThanOrEqual(UI);
   });
 
-  it('the focus color of the filter field reaches 3:1 against its background', () => {
-    expect(contrastRatio(color('color-primary'), color('color-surface'))).toBeGreaterThanOrEqual(
-      UI,
-    );
+  it('the focus ring reaches 3:1 on every surface it can appear on', () => {
+    for (const background of SURFACES) {
+      expect(
+        contrastRatio(color('color-focus'), color(background)),
+        `color-focus on ${background}`,
+      ).toBeGreaterThanOrEqual(UI);
+    }
   });
 });
 

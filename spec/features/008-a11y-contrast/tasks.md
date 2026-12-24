@@ -18,10 +18,10 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## C. Foco con el teclado y comparación visual
 
-- [ ] Recorrer con Tab las tres vistas en Chrome con datos reales (cabecera, tarjetas, filtro, enlaces de la tabla, paginación, barra lateral, reproductor) y anotar qué elementos no muestran un anillo de foco visible de 3:1.
-- [ ] Corregir solo lo que falle (si no falla nada, dejarlo anotado).
-- [ ] Comparar antes y después en las tres vistas (mismo tamaño y datos), incluidos el indicador de navegación, el hover de enlaces y botones y el borde del campo; ajustar `--color-primary-dark` solo si el hover no se distingue.
-- [ ] Verificar: `lint`, `typecheck`, `test` y `test:e2e` pasan.
+- [x] Recorrer con Tab las tres vistas en Chrome con datos reales (cabecera, tarjetas, filtro, enlaces de la tabla, paginación, barra lateral, reproductor) y anotar qué elementos no muestran un anillo de foco visible de 3:1.
+- [x] Corregir solo lo que falle (si no falla nada, dejarlo anotado).
+- [x] Comparar antes y después en las tres vistas (mismo tamaño y datos), incluidos el indicador de navegación, el hover de enlaces y botones y el borde del campo; ajustar `--color-primary-dark` solo si el hover no se distingue.
+- [x] Verificar: `lint`, `typecheck`, `test` y `test:e2e` pasan.
 
 ## D. Documentación
 

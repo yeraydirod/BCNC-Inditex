@@ -4,6 +4,8 @@
   --color-primary: #2e72ab;
   --color-primary-dark: #286090;
   --color-primary-light: #8bb8e0;
+  /* Keyboard focus ring: 3:1 against every surface. The browser default depends on the OS accent color. */
+  --color-focus: #286090;
   --color-text: #333333;
   --color-text-muted: #6e6e6e;
   --color-border: #e7e7e7;
