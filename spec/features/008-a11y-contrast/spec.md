@@ -35,7 +35,7 @@ Es el cambio de accesibilidad con mejor relación esfuerzo/beneficio: lo que hoy
 - [x] El diseño sigue siendo fiel al mockup: los cambios de color no son perceptibles como un rediseño (comparación visual antes y después en las tres vistas).
 - [x] Sin regresiones: `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `test:e2e` y `build` en verde, y la CI de la PR en verde.
 - [x] El README documenta los contrastes (se completa en la 009; aquí solo una nota en la sección de estilos si corresponde).
-- [ ] Esta feature se cierra con la release `v0.8.0` (tag en `main`), desplegada y comprobada en vivo.
+- [x] Esta feature se cierra con la release `v0.8.0` (tag en `main`), desplegada y comprobada en vivo.
 
 ## Decisiones abiertas (a cerrar con el autor antes del plan)
 

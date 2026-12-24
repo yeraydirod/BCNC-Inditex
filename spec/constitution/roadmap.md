@@ -31,11 +31,9 @@
 5. **005 · podcast-detail** (`v0.5.0`): detalle de podcast con barra lateral reutilizable, «Episodes: N», tabla de episodios (fecha y duración con formateadores puros en UTC), paginación en cliente de 20 en 20 con `?page=N`, carga en paralelo del listado y los episodios, 404 «Not found» para ids desconocidos (`RouteErrorBoundary`) y tests unitarios, de integración y E2E.
 6. **006 · episode-detail** (`v0.6.0`): detalle de episodio con la barra lateral enlazada al podcast, descripción en HTML interpretado y saneada con DOMPurify (`sanitizeHtml`/`SafeHtml`, lista cerrada de etiquetas y URL), reproductor `<audio>` nativo, «Not found» también para errores de dominio y tests unitarios, de integración (con ataques) y E2E.
 7. **007 · deploy-gh-pages** (`v0.7.0`): despliegue en GitHub Pages con el workflow `deploy.yml` (push a `main` y manual), `build:pages` con `404.html` (copia de `index.html`), `basename` de producción verificado con E2E bajo `/BCNC-Inditex/` y ensayo en vivo. Limitación aceptada: el `404.html` de Pages deja un 404 en la consola al recargar en una ruta interior.
+8. **008 · a11y-contrast** (`v0.8.0`): contrastes WCAG 2.2 AA en los tokens de color (texto atenuado, azul principal, borde del campo de filtro), anillo de foco global con token propio y test que lee `tokens.css` y mide cada par de color usado.
 
 ## Siguiente 🔜
-
-8. **008 · a11y-contrast** (`v0.8.0`): arreglos de contraste (WCAG 2.2 AA) en los tokens de color, comprobados con un test que lee `tokens.css`.
-   - **Tests:** contraste de los pares de color de los tokens y revisión del foco con el teclado.
 
 9. **009 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
    - README completo: arquitectura, decisiones, estrategia de caché, división en componentes y ejemplos de tests.
