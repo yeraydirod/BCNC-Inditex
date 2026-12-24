@@ -1,6 +1,6 @@
 # 008 · a11y-contrast
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado
 
 ## Qué hace
 
