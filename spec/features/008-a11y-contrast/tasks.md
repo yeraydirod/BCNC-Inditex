@@ -4,11 +4,11 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## A. Herramienta de contraste y test que mide
 
-- [ ] Tests de `contrastRatio` con valores de referencia de WCAG (blanco/negro = 21:1, mismo color = 1:1, simetría) y de `readTokens` (lee `--nombre: #hex;`, ignora comentarios y valores que no son colores).
-- [ ] Implementar `tests/utils/contrast.ts` (`contrastRatio`, `readTokens`).
-- [ ] Test `tests/a11y/tokens-contrast.test.ts` con los pares del plan; **comprobar que falla** con los tokens actuales y por la razón correcta (muted, primary sobre fila rayada y borde del campo).
-- [ ] Test de cobertura: todo token usado como `color:` en los CSS de los componentes está cubierto por algún par.
-- [ ] Verificar: `lint` y `typecheck` pasan; los tests nuevos fallan solo donde se espera.
+- [x] Tests de `contrastRatio` con valores de referencia de WCAG (blanco/negro = 21:1, mismo color = 1:1, simetría) y de `readTokens` (lee `--nombre: #hex;`, ignora comentarios y valores que no son colores).
+- [x] Implementar `tests/utils/contrast.ts` (`contrastRatio`, `readTokens`).
+- [x] Test `tests/a11y/tokens-contrast.test.ts` con los pares del plan; **comprobar que falla** con los tokens actuales y por la razón correcta (muted, primary sobre fila rayada y borde del campo).
+- [x] Test de cobertura: todo token usado como `color:` en los CSS de los componentes está cubierto por algún par.
+- [x] Verificar: `lint` y `typecheck` pasan; los tests nuevos fallan solo donde se espera.
 
 ## B. Tokens y campo de filtro
 
