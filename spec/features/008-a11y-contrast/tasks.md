@@ -30,7 +30,7 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## E. Cierre y release
 
-- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [x] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
 - [ ] PR a `develop`, CI en verde y merge con `--no-ff`.
 - [ ] Release `release/0.8.0` → `main`, tag `v0.8.0`, back-merge a `develop` y borrar ramas.
 - [ ] Comprobar el despliegue desde `main` y la URL pública (colores, foco, consola).
