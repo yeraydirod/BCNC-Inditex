@@ -4,12 +4,12 @@ _Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo
 
 ## A. Correcciones de pulido
 
-- [ ] Test de regresión de la tabla: cabeceras y celdas de Fecha y Duración con la misma alineación (falla con el código actual).
-- [ ] Alinear a la izquierda cabeceras y celdas (`EpisodeTable.module.css` y `EpisodeRow.module.css`).
-- [ ] Test de la cabecera pegajosa (`position: sticky`, `top: 0`, fondo opaco y `z-index`).
-- [ ] Hacer la cabecera pegajosa en `Header.module.css`.
-- [ ] Comprobar en Chrome que no tapa contenido al hacer scroll a un elemento (`useScrollIntoViewOnChange`), que el indicador se ve desde cualquier posición y que aguanta zoom 200 % y 400 %; añadir `scroll-margin-top` si hace falta.
-- [ ] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
+- [x] Test de regresión de la tabla (E2E `e2e/layout.spec.ts`, con el CSS real: un test de jsdom no ve los estilos): cabeceras y celdas de Fecha y Duración con la misma alineación (falla con el código actual).
+- [x] Alinear a la izquierda cabeceras y celdas (`EpisodeTable.module.css` y `EpisodeRow.module.css`).
+- [x] Test de la cabecera pegajosa (E2E: queda en `top: 0` tras hacer scroll).
+- [x] Hacer la cabecera pegajosa en `Header.module.css`.
+- [x] Comprobar en Chrome que no tapa contenido al hacer scroll a un elemento (`useScrollIntoViewOnChange`), que el indicador se ve desde cualquier posición y que aguanta zoom 200 % y 400 %; añadir `scroll-margin-top` si hace falta.
+- [x] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
 
 ## B. Herramientas y E2E
 

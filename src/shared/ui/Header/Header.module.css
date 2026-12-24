@@ -1,4 +1,10 @@
 .header {
+  /* Sticky, so the navigation indicator is in view wherever the page is scrolled. */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--header-height);
+  background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 }
 

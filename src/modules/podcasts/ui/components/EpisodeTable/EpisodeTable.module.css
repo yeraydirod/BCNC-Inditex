@@ -28,7 +28,3 @@
 .table tbody tr:nth-child(odd) {
   background-color: var(--color-row-alt);
 }
-
-.number {
-  text-align: right !important;
-}
