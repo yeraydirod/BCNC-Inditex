@@ -1,6 +1,6 @@
 # 009 · docs-and-polish — Plan
 
-**Estado:** propuesta (pendiente de aprobación). Respeta `constitution/` y el `spec.md` aprobado.
+**Estado:** propuesta revisada (pendiente de aprobación). Respeta `constitution/` y el `spec.md` aprobado.
 
 ## Enfoque
 
@@ -10,7 +10,7 @@ Todo lo anterior (features 001–008) está terminado y desplegado; la 009 descr
 
 ## Dependencias
 
-Ninguna nueva. **Lighthouse** (decisión 6 del spec) solo se ejecutaría con `npx lighthouse`, que **descarga y ejecuta un paquete de terceros** aunque no entre en el proyecto; por eso no lo hago sin tu «sí» expreso en ese momento (ver D8). Sin él no se escribirá ninguna puntuación.
+Ninguna nueva. **Lighthouse queda descartado** (decisión del autor tras analizarlo): no se ejecuta, no se cita ninguna puntuación y el README lo dice como mejora futura. La accesibilidad se defiende con la revisión manual y el test de contraste de la 008.
 
 ## Piezas
 
@@ -61,6 +61,9 @@ Nada de memoria. Cada dato lleva su comando o su fuente:
 
 ## Implementación
 
+0. **Dos correcciones surgidas de la revisión del autor** (cambios pequeños y locales, con test primero):
+   - **Tabla de episodios:** las cabeceras Fecha y Duración se alinean a la derecha (`EpisodeTable.module.css`) y sus celdas no (la clase `.number` de `EpisodeRow.module.css` es otra, por el ámbito de los CSS Modules), de modo que con títulos cortos no coinciden. Se alinean todas a la izquierda, como el mockup, con un test de regresión.
+   - **Cabecera fija:** el indicador de navegación solo se ve si la cabecera está en pantalla. Se mantiene el diseño y el indicador y se hace la cabecera **pegajosa** (`position: sticky; top: 0`, fondo opaco, sin ocupar espacio extra, de modo que el scroll no cambia). Hay que comprobar que no tapa el contenido al desplazar con `useScrollIntoViewOnChange` ni con los anclajes (`scroll-margin-top`) y que sigue bien a 200 % y 400 % de zoom.
 1. **Código pequeño:** `build:dev` (y sus ignores), metadatos de `package.json` y el E2E del recorrido completo, con su prueba primero.
 2. **Medidas** de la tabla anterior, anotadas en un fichero temporal fuera del repo.
 3. **Revisión responsive** de las tres vistas en 320, 375, 768, 1024, 1280 y 1920 px con datos reales sobre el build de producción servido en local; comprobación de desbordes horizontales por script y revisión visual; correcciones pequeñas y locales con su commit (si algo cambia el diseño de una vista, paro y consulto).
@@ -88,7 +91,9 @@ Nada de memoria. Cada dato lleva su comando o su fuente:
 - **D5 — `build:dev`** (decisión 3): `vite build --mode development --minify false --outDir dist-dev`. Antes de documentarlo se comprueba qué genera de verdad (el modo `development` puede cambiar `NODE_ENV` y con ello el _build_ de React) y se describe tal cual, sin suponer. La carpeta `dist-dev` se ignora en git, Prettier y ESLint.
 - **D6 — `package.json`:** solo `repository` y `homepage`; **no** se añade el nombre ni el correo del autor.
 - **D7 — Prefetch descartado** (decisión 4): queda como mejora futura en el README.
-- **D8 — Lighthouse (decisión 6):** se intenta solo con tu confirmación en el momento. Si no lo ejecuto, el README no cita puntuaciones y lo dice.
+- **D8 — Lighthouse: descartado.** No se ejecuta ni se cita; queda en las mejoras futuras del README.
+- **D11 — Tabla:** alineación a la izquierda en cabeceras y celdas (fiel al mockup) en vez de a la derecha para números.
+- **D12 — Cabecera pegajosa** en lugar de un spinner nuevo, barra de progreso o esqueletos: mantiene el indicador que pide el enunciado y lo hace visible siempre. Se descartan las otras alternativas por cambiar el alcance.
 - **D9 — GitHub Release** (decisión 5): se crea solo con tu confirmación en el momento, con notas basadas en el roadmap.
 - **D10 — Carpetas de proceso** (decisión 7): `spec/`, `AGENTS.md` y `CLAUDE.md` se quedan y el README las explica en la sección del flujo de trabajo.
 
@@ -96,6 +101,7 @@ Nada de memoria. Cada dato lleva su comando o su fuente:
 
 - **Documentar algo que no es cierto.** El mayor riesgo de esta feature. Mitigado con medir, copiar de ficheros reales y la última pasada de verificación.
 - **README demasiado largo.** Se compensa con el índice y con secciones cortas y con tablas; si resultara inabarcable se avisa antes de entregarlo.
+- **La cabecera pegajosa puede tapar contenido** al desplazarse a un elemento o en pantallas bajas; se comprueba a seis anchos y con zoom, y si ocupa demasiado en móvil se consulta antes de seguir.
 - **La revisión responsive puede descubrir un defecto grande.** Solo se arregla lo pequeño y local; lo demás se consulta, según la decisión 8 del spec.
 - **Cifras que cambian** (por ejemplo, el peso de las respuestas de iTunes o el número de episodios): se citan con la fecha de medición.
 - **`build:dev` con `development`** podría producir un _build_ distinto del esperado (React en modo desarrollo, más pesado). Se documenta lo que ocurre, no lo que uno supone.

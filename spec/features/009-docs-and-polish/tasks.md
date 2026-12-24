@@ -1,0 +1,41 @@
+# 009 · docs-and-polish — Tareas
+
+_Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo), implementación (verde) y, al cerrar, `lint`, `typecheck` y `test` en verde. Un commit Conventional por bloque._
+
+## A. Correcciones de pulido
+
+- [ ] Test de regresión de la tabla: cabeceras y celdas de Fecha y Duración con la misma alineación (falla con el código actual).
+- [ ] Alinear a la izquierda cabeceras y celdas (`EpisodeTable.module.css` y `EpisodeRow.module.css`).
+- [ ] Test de la cabecera pegajosa (`position: sticky`, `top: 0`, fondo opaco y `z-index`).
+- [ ] Hacer la cabecera pegajosa en `Header.module.css`.
+- [ ] Comprobar en Chrome que no tapa contenido al hacer scroll a un elemento (`useScrollIntoViewOnChange`), que el indicador se ve desde cualquier posición y que aguanta zoom 200 % y 400 %; añadir `scroll-margin-top` si hace falta.
+- [ ] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
+
+## B. Herramientas y E2E
+
+- [ ] Script `build:dev` (`vite build --mode development --minify false --outDir dist-dev`); comprobar qué genera de verdad y que no está minimizado; ignorarlo en git, Prettier y ESLint.
+- [ ] `repository` y `homepage` en `package.json` (sin nombre ni correo del autor).
+- [ ] E2E `e2e/journey.spec.ts` (primero rojo): listado → filtro → podcast → página 2 → episodio → vuelta al podcast por la barra lateral → vuelta al listado por la cabecera, sin recargar el documento y con la consola limpia.
+- [ ] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
+
+## C. Medidas y revisión
+
+- [ ] Medir y anotar fuera del repo: tests por nivel y cobertura, tamaño del build, peso de las respuestas de iTunes y peticiones evitadas por la caché (con fecha).
+- [ ] Revisión responsive de las tres vistas en 320, 375, 768, 1024, 1280 y 1920 px con datos reales sobre el build de producción: desbordes horizontales por script y revisión visual; correcciones solo pequeñas y locales (si algo cambia el diseño de una vista, parar y consultar).
+- [ ] Pasada manual de accesibilidad sobre el build final: teclado, orden de foco, nombres accesibles y zoom.
+
+## D. README y ficheros
+
+- [ ] Reescribir `README.md` con las 18 secciones del plan, las medidas y ejemplos copiados de ficheros reales, incluida la tabla de los 20 criterios con evidencia y los puntos débiles, y Lighthouse como mejora futura no realizada.
+- [ ] Comprobar lo escrito: script puntual de rutas y enlaces (no se versiona), cotejo de ejemplos con el código y última pasada de cada cifra.
+- [ ] Poner al día `AGENTS.md`, la plantilla de PR, la constitución y el roadmap; revisar `git ls-files` por sobrantes y `npm audit`.
+- [ ] Marcar los criterios de `spec.md` y pasar su estado a «implementado».
+
+## E. Cierre y release
+
+- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [ ] PR a `develop`, CI en verde y merge con `--merge`.
+- [ ] `release/1.0.0` → `main`, tag `v1.0.0`, back-merge a `develop` y borrar ramas.
+- [ ] Comprobar el despliegue desde `main` y la URL pública.
+- [ ] GitHub Release `v1.0.0` solo con confirmación del autor.
+- [ ] Mover la feature a «Hecho» en `../../constitution/roadmap.md`.
