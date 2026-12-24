@@ -20,9 +20,9 @@ _Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo
 
 ## C. Medidas y revisión
 
-- [ ] Medir y anotar fuera del repo: tests por nivel y cobertura, tamaño del build, peso de las respuestas de iTunes y peticiones evitadas por la caché (con fecha).
-- [ ] Revisión responsive de las tres vistas en 320, 375, 768, 1024, 1280 y 1920 px con datos reales sobre el build de producción: desbordes horizontales por script y revisión visual; correcciones solo pequeñas y locales (si algo cambia el diseño de una vista, parar y consultar).
-- [ ] Pasada manual de accesibilidad sobre el build final: teclado, orden de foco, nombres accesibles y zoom.
+- [x] Medir y anotar fuera del repo: tests por nivel y cobertura, tamaño del build, peso de las respuestas de iTunes y peticiones evitadas por la caché (con fecha).
+- [x] Revisión responsive de las tres vistas en 320, 375, 768, 1024, 1280 y 1920 px con datos reales sobre el build de producción: desbordes horizontales por script y revisión visual; correcciones solo pequeñas y locales (si algo cambia el diseño de una vista, parar y consultar).
+- [x] Pasada manual de accesibilidad sobre el build final: teclado, orden de foco, nombres accesibles y zoom.
 
 ## D. README y ficheros
 
