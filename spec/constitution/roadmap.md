@@ -34,7 +34,10 @@
 
 ## Siguiente 🔜
 
-8. **008 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
+8. **008 · a11y-contrast** (`v0.8.0`): arreglos de contraste (WCAG 2.2 AA) en los tokens de color, comprobados con un test que lee `tokens.css`.
+   - **Tests:** contraste de los pares de color de los tokens y revisión del foco con el teclado.
+
+9. **009 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
    - README completo: arquitectura, decisiones, estrategia de caché, división en componentes y ejemplos de tests.
    - Revisión responsive, consola limpia y E2E de los flujos completos.
    - Revisión final de cobertura y de la lista de 20 criterios.
@@ -43,3 +46,5 @@
 
 - **Build de desarrollo sin minificar** (`build:dev`): artefacto estático sin minimizar, además del dev server.
 - **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en TanStack Query.
+- **Migas de pan** para volver al listado desde las vistas de detalle (valorado y descartado por ahora: el título de la cabecera ya enlaza a `/`).
+- **Modo oscuro** opt-in con interruptor guardado (valorado y descartado por ahora: los mockups son claros y el indicador ocupa la esquina superior derecha).
