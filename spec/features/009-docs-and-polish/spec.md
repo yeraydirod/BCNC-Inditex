@@ -1,6 +1,6 @@
-# 008 · docs-and-polish
+# 009 · docs-and-polish
 
-**Estado:** propuesta (pendiente de aprobación)
+**Estado:** aprobado. Pasa de la 008 a la **009**: antes se hace `008 · a11y-contrast` (arreglos de contraste), para que el README describa el producto terminado.
 
 ## Qué hace
 
@@ -60,6 +60,7 @@ El enunciado dice que el README es la primera cosa que se mira y que se valora �
 
 ## Fuera de alcance
 
+- Migas de pan para volver al listado y modo oscuro: valorados y descartados por ahora (quedan en el _backlog_ del roadmap).
 - Nuevas funcionalidades (ordenación, favoritos, _prefetch_, SSR) y cambios de diseño.
 - Cambiar de hosting o la redirección del `404.html` (decisión ya tomada: aceptar y documentar).
 - Reescribir historia de git o limpiar commits ya publicados.
