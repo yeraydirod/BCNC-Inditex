@@ -14,12 +14,8 @@ export function EpisodeTable({ podcastId, episodes }: EpisodeTableProps) {
         <thead>
           <tr>
             <th scope="col">Title</th>
-            <th scope="col" className={styles.number}>
-              Date
-            </th>
-            <th scope="col" className={styles.number}>
-              Duration
-            </th>
+            <th scope="col">Date</th>
+            <th scope="col">Duration</th>
           </tr>
         </thead>
         <tbody>
