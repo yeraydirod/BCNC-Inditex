@@ -41,9 +41,9 @@ El enunciado dice que el README es la primera cosa que se mira y que se valora �
 - [x] Explica tecnologías, arquitectura (con diagrama y regla de dependencias), patrones, división en componentes, caché con sus mejoras, estrategia de tests con ejemplos reales, decisiones con alternativas y limitaciones.
 - [x] Incluye la tabla de los 20 criterios con el lugar exacto donde se cumple cada uno, y todo lo que afirma se ha comprobado (nada de cifras o rutas inventadas).
 - [x] Las tres vistas se ven bien y sin desbordes horizontales en 320, 375, 768, 1024, 1280 y 1920 px con datos reales; lo que se corrige tiene su test o su comprobación.
-- [ ] Consola limpia en `dev`, en `preview` y en la URL desplegada (salvo la limitación documentada del 404 al recargar en Pages).
+- [x] Consola limpia en `dev`, en `preview` y en la URL desplegada (salvo la limitación documentada del 404 al recargar en Pages).
 - [x] Hay un E2E del recorrido completo.
-- [ ] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `build`, `test:e2e` y `npm audit` en verde, y la CI de la PR en verde.
+- [x] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `build`, `test:e2e` y `npm audit` en verde, y la CI de la PR en verde.
 - [x] `package.json`, `AGENTS.md`, la plantilla de PR y la constitución están al día.
 - [ ] Esta feature se cierra con la release `v1.0.0` (tag en `main`) desplegada y comprobada en vivo.
 

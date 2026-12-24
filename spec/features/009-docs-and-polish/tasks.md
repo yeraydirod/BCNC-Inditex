@@ -33,7 +33,7 @@ _Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo
 
 ## E. Cierre y release
 
-- [ ] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
+- [x] `npm ci` limpio y `format:check`, `lint`, `typecheck`, `test:coverage`, `build` y `test:e2e` en verde.
 - [ ] PR a `develop`, CI en verde y merge con `--merge`.
 - [ ] `release/1.0.0` → `main`, tag `v1.0.0`, back-merge a `develop` y borrar ramas.
 - [ ] Comprobar el despliegue desde `main` y la URL pública.
