@@ -1,6 +1,6 @@
 # 008 · a11y-contrast
 
-**Estado:** aprobado
+**Estado:** implementado ✅ (v0.8.0)
 
 ## Qué hace
 
@@ -28,13 +28,13 @@ Es el cambio de accesibilidad con mejor relación esfuerzo/beneficio: lo que hoy
 
 ## Criterios de aceptación
 
-- [ ] Todos los pares de texto de los componentes cumplen al menos 4,5:1 sobre sus fondos reales (blanco y fila rayada); el texto grande, al menos 3:1.
-- [ ] El borde del campo de filtro cumple al menos 3:1 sobre su fondo; los botones y la insignia con texto blanco cumplen 4,5:1.
-- [ ] Todo elemento enfocable de las tres vistas muestra un anillo de foco visible (3:1) al navegar con el teclado, comprobado en Chrome.
-- [ ] Un test unitario de contraste lee los valores de `tokens.css` y cubre cada par de color usado; falla si un token se cambia a un valor que no cumple.
-- [ ] El diseño sigue siendo fiel al mockup: los cambios de color no son perceptibles como un rediseño (comparación visual antes y después en las tres vistas).
-- [ ] Sin regresiones: `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `test:e2e` y `build` en verde, y la CI de la PR en verde.
-- [ ] El README documenta los contrastes (se completa en la 009; aquí solo una nota en la sección de estilos si corresponde).
+- [x] Todos los pares de texto de los componentes cumplen al menos 4,5:1 sobre sus fondos reales (blanco y fila rayada); el texto grande, al menos 3:1.
+- [x] El borde del campo de filtro cumple al menos 3:1 sobre su fondo; los botones y la insignia con texto blanco cumplen 4,5:1.
+- [x] Todo elemento enfocable de las tres vistas muestra un anillo de foco visible (3:1) al navegar con el teclado, comprobado en Chrome.
+- [x] Un test unitario de contraste lee los valores de `tokens.css` y cubre cada par de color usado; falla si un token se cambia a un valor que no cumple.
+- [x] El diseño sigue siendo fiel al mockup: los cambios de color no son perceptibles como un rediseño (comparación visual antes y después en las tres vistas).
+- [x] Sin regresiones: `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `test:e2e` y `build` en verde, y la CI de la PR en verde.
+- [x] El README documenta los contrastes (se completa en la 009; aquí solo una nota en la sección de estilos si corresponde).
 - [ ] Esta feature se cierra con la release `v0.8.0` (tag en `main`), desplegada y comprobada en vivo.
 
 ## Decisiones abiertas (a cerrar con el autor antes del plan)

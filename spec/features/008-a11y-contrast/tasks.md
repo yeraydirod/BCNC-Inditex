@@ -25,8 +25,8 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## D. Documentación
 
-- [ ] Nota en el README (sección de estilos o calidad): contrastes medidos, tokens y test que los protege.
-- [ ] Marcar los criterios de `spec.md` y pasar su estado a «implementado».
+- [x] Nota en el README (sección de estilos o calidad): contrastes medidos, tokens y test que los protege.
+- [x] Marcar los criterios de `spec.md` y pasar su estado a «implementado».
 
 ## E. Cierre y release
 
