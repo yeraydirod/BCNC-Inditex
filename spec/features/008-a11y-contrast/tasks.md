@@ -12,9 +12,9 @@ _Checklist derivada de `plan.md`. En cada pieza: test primero (rojo), implementa
 
 ## B. Tokens y campo de filtro
 
-- [ ] Ajustar `--color-text-muted` (`#6e6e6e`) y `--color-primary` (`#2e72ab`) en `tokens.css`.
-- [ ] Añadir `--color-border-strong` (`#8a8a8a`) y usarlo en el borde del campo de filtro (`FilterInput.module.css`).
-- [ ] Verificar: el test de contraste pasa y la suite completa sigue en verde.
+- [x] Ajustar `--color-text-muted` (`#6e6e6e`) y `--color-primary` (`#2e72ab`) en `tokens.css`.
+- [x] Añadir `--color-border-strong` (`#8a8a8a`) y usarlo en el borde del campo de filtro (`FilterInput.module.css`).
+- [x] Verificar: el test de contraste pasa y la suite completa sigue en verde.
 
 ## C. Foco con el teclado y comparación visual
 
