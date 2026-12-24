@@ -201,6 +201,20 @@ spec/                     Spec Driven Development: constitución y features
 - **Tests**: unitarios con React Testing Library, integración con Vitest + MSW y E2E con Playwright.
 - **CI** (GitHub Actions) en cada PR: formato, lint, tipos, tests con cobertura, E2E, build y validación de Conventional Commits.
 
+### Accesibilidad: contraste y foco
+
+Los colores viven en `src/shared/ui/styles/tokens.css` y cumplen **WCAG 2.2 AA**; un test (`tests/a11y/tokens-contrast.test.ts`) lee esos tokens, calcula las razones de contraste y falla si alguno baja del mínimo. También falla si un CSS usa como color de texto un token que no está comprobado.
+
+| Par                                                       | Contraste       | Mínimo |
+| --------------------------------------------------------- | --------------- | ------ |
+| Texto atenuado (`#6e6e6e`) sobre blanco / fila rayada     | 5,10:1 / 4,84:1 | 4,5    |
+| Enlace azul (`#2e72ab`) sobre blanco / fila rayada        | 5,11:1 / 4,85:1 | 4,5    |
+| Blanco sobre el azul (insignia, página actual, `GO HOME`) | 5,11:1          | 4,5    |
+| Borde del campo de filtro (`#8a8a8a`) sobre blanco        | 3,45:1          | 3      |
+| Anillo de foco (`#286090`) sobre blanco / fila rayada     | 6,63:1 / 6,30:1 | 3      |
+
+El anillo de foco es un único estilo global (`:focus-visible`) y no el del navegador, cuyo color depende del color de acento del sistema (en una prueba salió naranja, a 2,4:1 sobre blanco). Se comprobó con Tab en las tres vistas que todos los elementos enfocables, incluido el reproductor, lo muestran. Los azules y grises son ligeramente más oscuros que los del mockup (`#337ab7` y `#777777`) para llegar al mínimo; el cambio no se aprecia como un rediseño.
+
 ### Nota sobre TypeScript 7 y 6
 
 El proyecto se compila y se comprueba con **TypeScript 7**, instalado como `typescript7`. Además, `typescript` es un alias de `@typescript/typescript6`: `typescript-eslint` todavía no soporta TypeScript 7 y necesita la API de compilador de la 6. Es la convivencia que propone el propio equipo de TypeScript.
