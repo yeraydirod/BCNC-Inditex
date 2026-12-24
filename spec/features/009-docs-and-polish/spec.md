@@ -1,6 +1,6 @@
 # 009 · docs-and-polish
 
-**Estado:** aprobado. Pasa de la 008 a la **009**: antes se hace `008 · a11y-contrast` (arreglos de contraste), para que el README describa el producto terminado.
+**Estado:** implementado ✅ (v1.0.0). Pasa de la 008 a la **009**: antes se hace `008 · a11y-contrast` (arreglos de contraste), para que el README describa el producto terminado.
 
 ## Qué hace
 
@@ -45,7 +45,7 @@ El enunciado dice que el README es la primera cosa que se mira y que se valora �
 - [x] Hay un E2E del recorrido completo.
 - [x] `format:check`, `lint` (0 avisos), `typecheck`, `test:coverage` (umbral del 80 %), `build`, `test:e2e` y `npm audit` en verde, y la CI de la PR en verde.
 - [x] `package.json`, `AGENTS.md`, la plantilla de PR y la constitución están al día.
-- [ ] Esta feature se cierra con la release `v1.0.0` (tag en `main`) desplegada y comprobada en vivo.
+- [x] Esta feature se cierra con la release `v1.0.0` (tag en `main`) desplegada y comprobada en vivo.
 
 ## Decisiones abiertas (a cerrar con el autor antes del plan)
 
