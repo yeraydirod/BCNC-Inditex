@@ -13,10 +13,10 @@ _Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo
 
 ## B. Herramientas y E2E
 
-- [ ] Script `build:dev` (`vite build --mode development --minify false --outDir dist-dev`); comprobar qué genera de verdad y que no está minimizado; ignorarlo en git, Prettier y ESLint.
-- [ ] `repository` y `homepage` en `package.json` (sin nombre ni correo del autor).
-- [ ] E2E `e2e/journey.spec.ts` (primero rojo): listado → filtro → podcast → página 2 → episodio → vuelta al podcast por la barra lateral → vuelta al listado por la cabecera, sin recargar el documento y con la consola limpia.
-- [ ] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
+- [x] Script `build:dev` (`vite build --mode development --minify false --outDir dist-dev`); comprobado: genera `dist-dev` sin minimizar, pero con React en modo desarrollo (1148 kB frente a 405 kB) y sin avisos en consola; ignorarlo en git, Prettier y ESLint.
+- [x] `repository` y `homepage` en `package.json` (sin nombre ni correo del autor).
+- [x] E2E `e2e/journey.spec.ts` (primero rojo): listado → filtro → podcast → página 2 → episodio → vuelta al podcast por la barra lateral → vuelta al listado por la cabecera, sin recargar el documento y con la consola limpia.
+- [x] Verificar: `lint`, `typecheck`, `test` y `test:e2e` en verde.
 
 ## C. Medidas y revisión
 

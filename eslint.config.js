@@ -27,6 +27,7 @@ export default tseslint.config(
     ignores: [
       'dist',
       'dist-pages',
+      'dist-dev',
       'coverage',
       'playwright-report',
       'test-results',
