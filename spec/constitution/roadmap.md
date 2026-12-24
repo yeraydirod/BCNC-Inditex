@@ -32,17 +32,12 @@
 6. **006 · episode-detail** (`v0.6.0`): detalle de episodio con la barra lateral enlazada al podcast, descripción en HTML interpretado y saneada con DOMPurify (`sanitizeHtml`/`SafeHtml`, lista cerrada de etiquetas y URL), reproductor `<audio>` nativo, «Not found» también para errores de dominio y tests unitarios, de integración (con ataques) y E2E.
 7. **007 · deploy-gh-pages** (`v0.7.0`): despliegue en GitHub Pages con el workflow `deploy.yml` (push a `main` y manual), `build:pages` con `404.html` (copia de `index.html`), `basename` de producción verificado con E2E bajo `/BCNC-Inditex/` y ensayo en vivo. Limitación aceptada: el `404.html` de Pages deja un 404 en la consola al recargar en una ruta interior.
 8. **008 · a11y-contrast** (`v0.8.0`): contrastes WCAG 2.2 AA en los tokens de color (texto atenuado, azul principal, borde del campo de filtro), anillo de foco global con token propio y test que lee `tokens.css` y mide cada par de color usado.
-
-## Siguiente 🔜
-
-9. **009 · docs-and-polish** (`v1.0.0`): cierre de la entrega.
-   - README completo: arquitectura, decisiones, estrategia de caché, división en componentes y ejemplos de tests.
-   - Revisión responsive, consola limpia y E2E de los flujos completos.
-   - Revisión final de cobertura y de la lista de 20 criterios.
+9. **009 · docs-and-polish** (`v1.0.0`): cierre de la entrega: README reescrito (arquitectura, SOLID, componentes, caché medida, tests con ejemplos, decisiones y tabla de los 20 criterios), tabla alineada y cabecera fija para que el indicador se vea siempre, `build:dev`, E2E del recorrido completo y revisión responsive en seis anchos.
 
 ## Backlog / ideas 💡
 
-- **Build de desarrollo sin minificar** (`build:dev`): artefacto estático sin minimizar, además del dev server.
 - **Prefetch al pasar el ratón** por una tarjeta: precarga del detalle en TanStack Query.
+- **Lighthouse** (valorado y descartado: las puntuaciones de rendimiento dependen de la máquina y de la red).
+- **Esqueletos de carga** en la página de destino en lugar de esperar a los datos antes de navegar.
 - **Migas de pan** para volver al listado desde las vistas de detalle (valorado y descartado por ahora: el título de la cabecera ya enlaza a `/`).
 - **Modo oscuro** opt-in con interruptor guardado (valorado y descartado por ahora: los mockups son claros y el indicador ocupa la esquina superior derecha).

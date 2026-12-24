@@ -97,9 +97,9 @@ develop ──► feature/NNN-slug
 
 ## 6. Comandos
 
-_Disponibles desde la feature 001. Detalle en el README._
+_Detalle en el README._
 
-`npm run dev` · `npm run build` · `npm run preview` · `npm run lint` · `npm run format` · `npm run typecheck` · `npm test` · `npm run test:coverage` · `npm run test:e2e`
+`npm run dev` · `npm run build` · `npm run build:dev` (sin minimizar, con React en modo desarrollo) · `npm run build:pages` · `npm run preview` · `npm run lint` · `npm run format` · `npm run typecheck` · `npm test` · `npm run test:coverage` · `npm run test:e2e`
 
 **Trampa de TypeScript:** `node_modules/.bin/tsc` es TypeScript 6 (alias solo para `typescript-eslint`). El compilador del proyecto es `node_modules/typescript7/bin/tsc`; usa siempre `npm run typecheck`.
 
@@ -109,5 +109,6 @@ _Disponibles desde la feature 001. Detalle en el README._
 - En la respuesta del lookup, `results[0]` es el podcast (`wrapperType: "track"`, `kind: "podcast"`) y el resto son episodios (`wrapperType: "podcastEpisode"`). `trackTimeMillis` puede faltar.
 - `trackCount`, el total real del podcast, es mayor que el número de episodios recibidos (máximo 200).
 - La descripción del podcast solo viene en el feed del top 100, no en el lookup: el detalle combina ambas fuentes.
-- Cada detalle de 200 episodios pesa unos 330 KB y cada consulta persiste en su propia clave de localStorage (cuota ~5 MB en total). Si una escritura falla, la app sigue con la caché en memoria y lo registra en consola; no hay desalojo.
+- Cada detalle de 200 episodios ocupa unos 250–330 KB en `localStorage` y cada consulta persiste en su propia clave de localStorage (cuota ~5 MB en total). Si una escritura falla, la app sigue con la caché en memoria y lo registra en consola; no hay desalojo.
+- La cabecera es `sticky`: lo que se desplaza hasta la vista (`scroll-margin-top`) y el foco del teclado (`scroll-padding-top`) deben dejar sitio con `--header-height`.
 - GitHub Pages necesita `404.html` (copia de `index.html`) para que funcionen las URLs limpias, además del `basename` del repo.

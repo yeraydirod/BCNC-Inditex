@@ -21,3 +21,4 @@
 - [ ] `npm run lint`, `npm run typecheck`, `npm run test:coverage` y `npm run build` pasan en local.
 - [ ] La consola del navegador está limpia (sin errores ni avisos).
 - [ ] `spec/` y `roadmap.md` están actualizados.
+- [ ] El `README` sigue siendo cierto si el cambio afecta a algo que describe.
