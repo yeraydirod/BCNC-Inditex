@@ -26,10 +26,10 @@ _Checklist derivada de `plan.md`. En cada bloque con código: test primero (rojo
 
 ## D. README y ficheros
 
-- [ ] Reescribir `README.md` con las 18 secciones del plan, las medidas y ejemplos copiados de ficheros reales, incluida la tabla de los 20 criterios con evidencia y los puntos débiles, y Lighthouse como mejora futura no realizada.
-- [ ] Comprobar lo escrito: script puntual de rutas y enlaces (no se versiona), cotejo de ejemplos con el código y última pasada de cada cifra.
-- [ ] Poner al día `AGENTS.md`, la plantilla de PR, la constitución y el roadmap; revisar `git ls-files` por sobrantes y `npm audit`.
-- [ ] Marcar los criterios de `spec.md` y pasar su estado a «implementado».
+- [x] Reescribir `README.md` con las 18 secciones del plan, las medidas y ejemplos copiados de ficheros reales, incluida la tabla de los 20 criterios con evidencia y los puntos débiles, y Lighthouse como mejora futura no realizada.
+- [x] Comprobar lo escrito: script puntual de rutas y enlaces (no se versiona), cotejo de ejemplos con el código y última pasada de cada cifra.
+- [x] Poner al día `AGENTS.md`, la plantilla de PR, la constitución y el roadmap; revisar `git ls-files` por sobrantes y `npm audit`.
+- [x] Marcar los criterios de `spec.md` y pasar su estado a «implementado».
 
 ## E. Cierre y release
 
